@@ -45,12 +45,12 @@ sequenceDiagram
     Browser->>App: POST /api/listen (audio, Romanized target)
     App->>STT: Transcribe in transliteration mode
     STT-->>App: Romanized transcript
-    App->>App: Normalize transcript and target; calculate text similarity
+    App->>App: Normalize transcript and target, then calculate text similarity
     App->>Tutor: Request a gentle pronunciation cue
     Tutor-->>App: Short text feedback
     App-->>Browser: Score, transcript, pass state, and feedback
     alt Similarity is at least 30%
-        Browser->>Learner: Show cue and reveal Telugu script
+        Browser->>Learner: Show cue and reveal target script
     else Similarity is below 30%
         Browser->>Learner: Show cue and allow another try
     end
