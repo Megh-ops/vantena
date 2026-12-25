@@ -19,18 +19,20 @@ than a prerequisite for beginning.
 
 ## Current lesson flow
 
-1. A fixed lesson supplies Telugu phrases, Hindi meanings, and Romanized
-   sound targets.
-2. Sarvam's transliteration API renders each Telugu phrase in the
-   configured learner script.
+1. A fixed lesson supplies Telugu phrases, Hindi meanings, Romanized
+   sound targets, and reviewed Hindi-script pronunciation hints.
+2. The pronunciation hint is shown from lesson data. This avoids relying
+   on an inaccurate automatic Romanized-to-Hindi rendering for these
+   fixed phrases.
 3. Bulbul speaks the Telugu phrase.
 4. The learner records a short response; Saaras transcribes it in
    transliteration mode.
 5. The prototype compares the normalized transcript with the lesson's
-   Romanized target. A match at or above 30%, or three attempts, reveals
-   the Telugu script and advances to the next phrase.
-6. A below-threshold attempt receives a short, encouraging text tip
-   from Sarvam 105B Conversations.
+   Romanized target. A match at or above 30% reveals the Telugu script.
+6. Every attempt receives a short, encouraging pronunciation cue from
+   Sarvam 105B Conversations. The learner can use Previous and Next to
+   navigate at any time; attempts are not capped and phrases do not
+   auto-advance.
 
 See [BLUEPRINT.md](./BLUEPRINT.md) for Mermaid diagrams of the current
 browser, backend, and Sarvam request flows.
@@ -39,10 +41,12 @@ browser, backend, and Sarvam request flows.
 
 - **Bulbul:** target-phrase text-to-speech.
 - **Saaras v4:** speech-to-text in Romanized transliteration mode.
-- **Transliteration API:** target phrase rendered in the learner's
-  configured script.
-- **Sarvam 105B Conversations:** short corrective text feedback after
-  a below-threshold response.
+- **Transliteration API:** the backend helper supports transliteration,
+  including Indic-to-Indic requests chained through English. The
+  current lesson uses reviewed pronunciation hints because automatic
+  Romanized-to-Hindi results were inconsistent.
+- **Sarvam 105B Conversations:** a short, encouraging pronunciation cue
+  on every attempt, including before a phrase advances.
 - **Mayura:** a helper exists in the client module, but is not yet
   connected to the web application; lesson meanings currently come
   from fixed data.
@@ -59,8 +63,9 @@ language identification, not pronunciation correctness.
 
 - One fixed pair: Hindi to Telugu.
 - One Greetings unit containing five phrases.
-- One phrase displayed at a time.
-- Listen, speak, script reveal, retry limit, and automatic progression.
+- One phrase displayed at a time, with manual Previous/Next controls.
+- Listen, speak, encouraging feedback, and target-script reveal after a
+  qualifying transcript match.
 
 Additional units, selectable language pairs, XP/unlocking, listening
 choice, phrase building, spoken feedback, and image-based lessons are
@@ -94,7 +99,8 @@ python -m unittest discover -s tests -v
 ```
 
 The tests cover transcript matching and the listen endpoint without
-making live Sarvam API calls.
+making live Sarvam API calls. They also verify voice selection and the
+Indic-to-Indic transliteration helper.
 
 ## Project brief
 

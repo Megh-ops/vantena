@@ -6,8 +6,11 @@ body{font-family:system-ui,sans-serif;margin:0;background:#fdf6ec;color:#2b2118}
 main{max-width:640px;margin:auto;padding:24px}
 .node{background:#fff;border:1px solid #ead9bf;border-radius:16px;padding:18px;margin:12px 0}
 .big{font-size:28px}.translit{font-size:22px;color:#7c4a21}.meaning{color:#7a6a58}
+.pronunciation-label{font-size:14px;color:#7a6a58;margin-bottom:4px}
+.phrase-navigation{display:flex;justify-content:space-between;margin-top:16px}
 .target-script{opacity:.25;transition:opacity .6s}.revealed{opacity:1}
 button{border:1px solid #d8c3a5;background:#fff;border-radius:999px;padding:8px 16px;margin:4px;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
 </style></head><body><main>
 <h1>Vantena</h1>
 <p>Listen first. Say it back. Script comes later.</p>
@@ -19,9 +22,7 @@ let LESSONS;
 let lessonNodes = [];
 let nodeCards = [];
 let currentNodeIndex = 0;
-const attemptsByNode = new Map();
-let advancing = false;
-const MAX_ATTEMPTS = 3;
+const TELUGU_SPEAKERS = ['tarun_te_narration', 'kavitha_te_conversation'];
 
 async function load(){
   LESSONS = await (await fetch('/api/lessons')).json();
@@ -31,19 +32,19 @@ async function load(){
     const div = document.createElement('div'); div.className='node';
     div.id = `node-${node.id}`;
     div.hidden = index !== 0;
-    div.innerHTML = `<div class="translit" id="t-${node.id}">…</div>
+    div.innerHTML = `<div class="pronunciation-label">Pronunciation guide</div>
+      <div class="translit" id="t-${node.id}">${node.pronunciation_hint || node.sound_focus}</div>
       <div class="meaning">${node.meaning}</div>
       <div class="big target-script" id="s-${node.id}">${node.target_text}</div>
       <button onclick="play('${node.id}')">▶ Listen</button>
       <button onclick="record('${node.id}')">🎤 Say it back</button>
+      <div class="phrase-navigation">
+        <button id="prev-${node.id}" onclick="navigatePhrase(-1)">← Previous</button>
+        <button id="next-${node.id}" onclick="navigatePhrase(1)">Next →</button>
+      </div>
       <span id="f-${node.id}"></span>`;
     wrap.appendChild(div);
     nodeCards.push(div);
-    // transliteration into mother-tongue script - the core trick
-    const r = await (await fetch('/api/transliterate',{method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({text:node.target_text,source:LESSONS.target,target:LESSONS.mother_tongue})})).json();
-    document.getElementById('t-'+node.id).textContent = r.text;
   }
   updateProgress();
 }
@@ -52,45 +53,52 @@ function updateProgress(){
   progress.textContent = currentNodeIndex < lessonNodes.length
     ? `Phrase ${currentNodeIndex + 1} of ${lessonNodes.length}`
     : 'All phrases complete! Great work.';
+  const currentNode = lessonNodes[currentNodeIndex];
+  if(currentNode){
+    document.getElementById(`prev-${currentNode.id}`).disabled = currentNodeIndex === 0;
+    document.getElementById(`next-${currentNode.id}`).disabled =
+      currentNodeIndex === lessonNodes.length - 1;
+  }
 }
 function findNode(id){ for(const u of LESSONS.units) for(const n of u.nodes) if(n.id===id) return n; }
+function navigatePhrase(offset){
+  const nextIndex = currentNodeIndex + offset;
+  if(nextIndex < 0 || nextIndex >= nodeCards.length) return;
+  nodeCards[currentNodeIndex].hidden = true;
+  currentNodeIndex = nextIndex;
+  nodeCards[currentNodeIndex].hidden = false;
+  updateProgress();
+}
 async function play(id){
-  if(advancing) return;
   const node=findNode(id);
-  const r=await (await fetch('/api/speak',{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({text:node.target_text,language_code:LESSONS.target})})).json();
+  const nodeIndex = lessonNodes.findIndex(phrase => phrase.id === id);
+  const speaker = TELUGU_SPEAKERS[nodeIndex % TELUGU_SPEAKERS.length];
+  const response=await fetch('/api/speak',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+      text:node.target_text,
+      language_code:LESSONS.target,
+      speaker
+    })
+  });
+  if(!response.ok) throw new Error(`Speech generation failed (${response.status})`);
+  const r=await response.json();
   new Audio('data:audio/wav;base64,'+r.audio_b64).play();
 }
 function handleListenResult(id, result){
-  if(advancing || lessonNodes[currentNodeIndex]?.id !== id) return;
-  const attempts = (attemptsByNode.get(id) || 0) + 1;
-  attemptsByNode.set(id, attempts);
+  if(lessonNodes[currentNodeIndex]?.id !== id) return;
   const passed = result.passed;
-  const outOfAttempts = attempts >= MAX_ATTEMPTS;
   const feedback = document.getElementById('f-'+id);
 
   if(passed){
     document.getElementById('s-'+id).classList.add('revealed');
-    feedback.textContent = '✓ Nice work! Moving on...';
-  } else if(outOfAttempts){
-    document.getElementById('s-'+id).classList.add('revealed');
-    feedback.textContent = `Good effort! Here is the phrase. ${result.feedback || ''} Moving on...`;
+    feedback.textContent = `✓ Nice work! ${result.feedback}`;
   } else {
-    feedback.textContent = `Try ${attempts} of ${MAX_ATTEMPTS}. Heard: ${result.heard} — ${result.feedback || ''}`;
-    return;
+    feedback.textContent = `Heard: ${result.heard} — ${result.feedback}`;
   }
-
-  advancing = true;
-  setTimeout(()=>{
-    nodeCards[currentNodeIndex].hidden = true;
-    currentNodeIndex += 1;
-    if(currentNodeIndex < nodeCards.length) nodeCards[currentNodeIndex].hidden = false;
-    updateProgress();
-    advancing = false;
-  }, 1400);
 }
 async function record(id){
-  if(advancing) return;
   const node=findNode(id);
   const stream=await navigator.mediaDevices.getUserMedia({audio:true});
   const rec=new MediaRecorder(stream); const chunks=[];
@@ -99,9 +107,18 @@ async function record(id){
     try {
       const fd=new FormData();
       fd.append('file',new Blob(chunks,{type:'audio/webm'}),'clip.webm');
-      const r=await (await fetch(`/api/listen?target=${encodeURIComponent(node.sound_focus)}`,
-        {method:'POST',body:fd})).json();
+      const response=await fetch(`/api/listen?target=${encodeURIComponent(node.sound_focus)}`,
+        {method:'POST',body:fd});
+      if(!response.ok) throw new Error(`Speech check failed (${response.status})`);
+      const r=await response.json();
+      if(typeof r.passed !== 'boolean' || typeof r.feedback !== 'string' || !r.feedback.trim()) {
+        throw new Error('Speech check returned an invalid result');
+      }
       handleListenResult(id, r);
+    } catch(error) {
+      console.error(`Could not check pronunciation for ${id}`, error);
+      document.getElementById('f-'+id).textContent =
+        'Could not check this recording. Please try again.';
     } finally {
       stream.getTracks().forEach(track=>track.stop());
     }

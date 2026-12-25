@@ -12,6 +12,7 @@ PASS_THRESHOLD = 0.30
 class SpeakReq(BaseModel):
     text: str
     language_code: str
+    speaker: str
 
 class TranslitReq(BaseModel):
     text: str
@@ -34,7 +35,7 @@ def lessons():
 
 @app.post("/api/speak")
 def speak(req: SpeakReq):
-    return {"audio_b64": sarvam.speak(req.text, req.language_code)}
+    return {"audio_b64": sarvam.speak(req.text, req.language_code, req.speaker)}
 
 @app.post("/api/transliterate")
 def transliterate(req: TranslitReq):
@@ -45,7 +46,7 @@ async def listen(file: UploadFile, target: str, mother_tongue: str = "Hindi"):
     heard = sarvam.listen(file.file)
     score = speech_match_score(heard, target)
     passed = score >= PASS_THRESHOLD
-    feedback = None if passed else sarvam.tutor_feedback(target, heard, mother_tongue)
+    feedback = sarvam.tutor_feedback(target, heard, mother_tongue, passed)
     return {"heard": heard, "score": score, "passed": passed, "feedback": feedback}
 
 app.mount("/", StaticFiles(directory="static", html=True), name="static")

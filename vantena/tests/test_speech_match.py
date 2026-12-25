@@ -11,6 +11,26 @@ app_module = importlib.import_module("app")
 
 
 class SpeechMatchScoreTests(unittest.TestCase):
+    def test_speak_endpoint_passes_selected_telugu_voice_to_bulbul(self):
+        with (
+            patch("app.sarvam.speak", return_value="audio-data") as speak,
+            TestClient(app_module.app) as client,
+        ):
+            response = client.post(
+                "/api/speak",
+                json={
+                    "text": "నమస్కారం",
+                    "language_code": "te-IN",
+                    "speaker": "tarun_te_narration",
+                },
+            )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), {"audio_b64": "audio-data"})
+        speak.assert_called_once_with(
+            "నమస్కారం", "te-IN", "tarun_te_narration"
+        )
+
     def test_exact_match_ignores_case_and_punctuation(self):
         self.assertEqual(app_module.speech_match_score("Namaskaaram!", "namaskaaram"), 1.0)
 
@@ -27,10 +47,10 @@ class SpeechMatchScoreTests(unittest.TestCase):
         )
         self.assertEqual(app_module.speech_match_score("", "namaskaaram"), 0.0)
 
-    def test_listen_endpoint_passes_lenient_match_without_feedback(self):
+    def test_listen_endpoint_passes_lenient_match_with_feedback(self):
         with (
             patch("app.sarvam.listen", return_value="na"),
-            patch("app.sarvam.tutor_feedback") as feedback,
+            patch("app.sarvam.tutor_feedback", return_value="Good pronunciation cue") as feedback,
             TestClient(app_module.app) as client,
         ):
             response = client.post(
@@ -41,8 +61,8 @@ class SpeechMatchScoreTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertGreaterEqual(response.json()["score"], app_module.PASS_THRESHOLD)
         self.assertTrue(response.json()["passed"])
-        self.assertIsNone(response.json()["feedback"])
-        feedback.assert_not_called()
+        self.assertEqual(response.json()["feedback"], "Good pronunciation cue")
+        feedback.assert_called_once_with("namaskaaram", "na", "Hindi", True)
 
     def test_listen_endpoint_returns_feedback_below_threshold(self):
         with (
@@ -59,7 +79,7 @@ class SpeechMatchScoreTests(unittest.TestCase):
         self.assertLess(response.json()["score"], app_module.PASS_THRESHOLD)
         self.assertFalse(response.json()["passed"])
         self.assertEqual(response.json()["feedback"], "Gentle tip")
-        feedback.assert_called_once()
+        feedback.assert_called_once_with("namaskaaram", "hello", "Hindi", False)
 
 
 if __name__ == "__main__":

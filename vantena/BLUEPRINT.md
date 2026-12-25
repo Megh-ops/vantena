@@ -10,24 +10,23 @@ with five phrases.
 flowchart TD
     A["Open Vantena"] --> B["GET /api/lessons"]
     B --> C["Load fixed phrase data"]
-    C --> D["POST /api/transliterate for each phrase"]
-    D --> E["Show phrase 1 of 5"]
+    C --> D["Render all phrase cards with reviewed pronunciation hints"]
+    D --> E["Show current phrase; start at 1 of 5"]
     E --> F{"Learner action"}
-    F -->|Listen| G["POST /api/speak"]
-    G --> H["Bulbul returns phrase audio"]
-    F -->|Say it back| I["Record microphone for 3 seconds"]
-    I --> J["POST /api/listen with audio and sound target"]
-    J --> K["Saaras returns Romanized transcript"]
-    K --> L{"Transcript similarity >= 30%?"}
-    L -->|Yes| M["Reveal Telugu script; wait briefly"]
-    L -->|No, attempts 1 or 2| N["Show transcript and 105B text tip"]
-    N --> F
-    L -->|No, attempt 3| O["Reveal Telugu script; wait briefly"]
-    M --> P{"Another phrase?"}
-    O --> P
-    P -->|Yes| Q["Show next phrase"]
+    F -->|Listen| H["POST /api/speak"]
+    H --> I["Bulbul returns phrase audio"]
+    F -->|Say it back| J["Record microphone for 3 seconds"]
+    J --> K["POST /api/listen with audio and sound target"]
+    K --> L["Saaras returns Romanized transcript"]
+    L --> M["Calculate normalized transcript similarity"]
+    M --> N["105B returns pronunciation cue"]
+    N --> O{"Similarity >= 30%?"}
+    O -->|Yes| P["Reveal Telugu script; keep phrase visible"]
+    O -->|No| Q["Show transcript and cue; allow unlimited retry"]
     Q --> F
-    P -->|No| R["Show lesson complete"]
+    P --> F
+    F -->|Previous or Next| R["Show selected adjacent phrase"]
+    R --> E
 ```
 
 ## Speaking and feedback request
@@ -45,19 +44,16 @@ sequenceDiagram
     App->>STT: Transcribe in transliteration mode
     STT-->>App: Romanized transcript
     App->>App: Normalize transcript and target; calculate text similarity
+    App->>Tutor: Request a gentle pronunciation cue
+    Tutor-->>App: Short text feedback
+    App-->>Browser: Score, transcript, pass state, and feedback
     alt Similarity is at least 30%
-        App-->>Browser: Score and transcript; no tutor call
-        Browser->>Browser: Reveal Telugu script and advance
+        Browser->>Learner: Show cue and reveal Telugu script
     else Similarity is below 30%
-        App->>Tutor: Request one gentle corrective tip
-        Tutor-->>App: Short text feedback
-        App-->>Browser: Score, transcript, and feedback
-        alt Fewer than 3 attempts
-            Browser->>Learner: Show feedback and allow another try
-        else Third attempt
-            Browser->>Browser: Reveal Telugu script and advance
-        end
+        Browser->>Learner: Show cue and allow another try
     end
+    Learner->>Browser: Choose Previous or Next
+    Browser->>Browser: Navigate without a retry limit
 ```
 
 ## Assessment boundary
@@ -73,11 +69,19 @@ probability is confidence in the detected language, not confidence that
 the learner pronounced the phrase correctly. The current adapter uses
 the transcript and does not use `language_probability`.
 
+The current lesson stores `pronunciation_hint` values in its fixed data
+instead of generating them from Romanized text at runtime. Experiments
+with Sarvam's transliteration API produced inconsistent Hindi-script
+pronunciations for these phrases. The API helper remains available, but
+future lesson pairs should treat generated transliterations as drafts
+for review by a fluent speaker before teaching them.
+
 ## Implemented versus planned
 
-Implemented: fixed lesson data, transliteration, Bulbul phrase playback,
-Saaras transcription, text-based matching, retry/progression behavior,
-and 105B text feedback after misses.
+Implemented: fixed lesson data, Hindi-script pronunciation hints,
+alternating Telugu Bulbul speakers, Saaras transcription, text-based
+matching, unlimited retries, and 105B pronunciation cues on every
+attempt. Manual navigation is available between phrases.
 
 Not yet connected to the lesson flow: Mayura translations. Also planned
 but not implemented: additional units and pairs, choice/build exercises,

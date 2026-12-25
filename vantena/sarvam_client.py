@@ -6,10 +6,16 @@ from sarvamai import SarvamAI
 load_dotenv()
 client = SarvamAI(api_subscription_key=os.environ["SARVAM_API_KEY"])
 
-def speak(text, language_code):
-    """Bulbul TTS -> base64 audio string."""
+def speak(text, language_code, speaker):
+    """Bulbul v4 Flash TTS -> base64 audio string."""
     resp = client.text_to_speech.convert(
-        text=text, language_code=language_code, model="bulbul:v4-flash")
+        text=text,
+        language_code=language_code,
+        model="bulbul:v4-flash",
+        speaker=speaker,
+        temperature=0.8,
+        pace=0.95,
+    )
     return resp.audios[0]
 
 def listen(audio_file, language_code="unknown"):
@@ -21,6 +27,18 @@ def listen(audio_file, language_code="unknown"):
 
 def transliterate(text, source, target):
     """Write target-language text in the learner's mother-tongue script."""
+    if source == target:
+        return text
+
+    if source != "en-IN" and target != "en-IN":
+        romanized = client.text.transliterate(
+            input=text,
+            source_language_code=source,
+            target_language_code="en-IN",
+        ).transliterated_text
+        text = romanized
+        source = "en-IN"
+
     resp = client.text.transliterate(
         input=text, source_language_code=source, target_language_code=target)
     return resp.transliterated_text
@@ -32,19 +50,21 @@ def translate(text, source, target):
         model="mayura:v1", mode="modern-colloquial")
     return resp.translated_text
 
-def tutor_feedback(target, heard, mother_tongue_name):
-    """105B Conversations explains the miss in the mother tongue. One line."""
+def tutor_feedback(target, heard, mother_tongue_name, passed):
+    """105B Conversations gives a brief pronunciation cue in the learner's language."""
     resp = client.chat.completions(
         model="sarvam-105b-conversations",
         messages=[
             {"role": "system", "content":
              f"You are a warm, patient language tutor. Reply in {mother_tongue_name} "
              "with one short, natural sentence. Start by acknowledging the learner's "
-             "effort, then give at most one gentle, specific sound tip. Describe a "
-             "small adjustment without criticizing or ordering the learner. Never "
-             "say 'more clearly' or use harsh or discouraging wording. If the "
-             "transcript is uncertain, encourage another try instead of guessing."},
+             "effort, then give one gentle pronunciation cue based on the target. "
+             "If the learner did well, affirm that and model the target pronunciation. "
+             "If they need another try, give at most one specific sound adjustment. "
+             "Never criticize, order the learner, or say 'more clearly'. If the "
+             "transcript is uncertain, say so kindly rather than guessing."},
             {"role": "user", "content":
              f"Learner tried to say: {target}. We heard: {heard}. "
-             "Give one supportive tip in the requested language."}])
+             f"The attempt {'meets' if passed else 'does not meet'} the practice threshold. "
+             "Give one supportive pronunciation cue in the requested language."}])
     return resp.choices[0].message.content

@@ -3,11 +3,11 @@
   "target": "te-IN",
   "units": [
     {"id": "greetings", "title": "Greetings", "nodes": [
-      {"id": "g1", "target_text": "నమస్కారం", "meaning": "नमस्ते", "sound_focus": "namaskaaram"},
-      {"id": "g2", "target_text": "మీరు ఎలా ఉన్నారు?", "meaning": "आप कैसे हैं?", "sound_focus": "meeru elaa unnaaru"},
-      {"id": "g3", "target_text": "నేను బాగున్నాను", "meaning": "मैं ठीक हूँ", "sound_focus": "nenu baagunnaanu"},
-      {"id": "g4", "target_text": "ధన్యవాదాలు", "meaning": "धन्यवाद", "sound_focus": "dhanyavaadaalu"},
-      {"id": "g5", "target_text": "మీ పేరు ఏమిటి?", "meaning": "आपका नाम क्या है?", "sound_focus": "mee peru emiti"}
+      {"id": "g1", "target_text": "నమస్కారం", "meaning": "नमस्ते", "sound_focus": "namaskaaram", "pronunciation_hint": "नमस्कारम्"},
+      {"id": "g2", "target_text": "మీరు ఎలా ఉన్నారు?", "meaning": "आप कैसे हैं?", "sound_focus": "meeru elaa unnaaru", "pronunciation_hint": "मीरु एला उन्नारु"},
+      {"id": "g3", "target_text": "నేను బాగున్నాను", "meaning": "मैं ठीक हूँ", "sound_focus": "nenu baagunnaanu", "pronunciation_hint": "नेनु बागुन्नानु"},
+      {"id": "g4", "target_text": "ధన్యవాదాలు", "meaning": "धन्यवाद", "sound_focus": "dhanyavaadaalu", "pronunciation_hint": "धन्यवादालु"},
+      {"id": "g5", "target_text": "మీ పేరు ఏమిటి?", "meaning": "आपका नाम क्या है?", "sound_focus": "mee peru emiti", "pronunciation_hint": "मी पेरु एमिटी"}
     ]}
   ]
 }
