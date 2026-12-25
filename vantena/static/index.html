@@ -11,15 +11,26 @@ button{border:1px solid #d8c3a5;background:#fff;border-radius:999px;padding:8px 
 </style></head><body><main>
 <h1>Vantena</h1>
 <p>Listen first. Say it back. Script comes later.</p>
+<p id="progress" aria-live="polite"></p>
 <div id="nodes"></div>
 </main>
 <script>
 let LESSONS;
+let lessonNodes = [];
+let nodeCards = [];
+let currentNodeIndex = 0;
+const attemptsByNode = new Map();
+let advancing = false;
+const MAX_ATTEMPTS = 3;
+
 async function load(){
   LESSONS = await (await fetch('/api/lessons')).json();
   const wrap = document.getElementById('nodes');
-  for (const unit of LESSONS.units) for (const node of unit.nodes){
+  lessonNodes = LESSONS.units.flatMap(unit => unit.nodes);
+  for (const [index, node] of lessonNodes.entries()){
     const div = document.createElement('div'); div.className='node';
+    div.id = `node-${node.id}`;
+    div.hidden = index !== 0;
     div.innerHTML = `<div class="translit" id="t-${node.id}">…</div>
       <div class="meaning">${node.meaning}</div>
       <div class="big target-script" id="s-${node.id}">${node.target_text}</div>
@@ -27,33 +38,73 @@ async function load(){
       <button onclick="record('${node.id}')">🎤 Say it back</button>
       <span id="f-${node.id}"></span>`;
     wrap.appendChild(div);
+    nodeCards.push(div);
     // transliteration into mother-tongue script - the core trick
     const r = await (await fetch('/api/transliterate',{method:'POST',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({text:node.target_text,source:LESSONS.target,target:LESSONS.mother_tongue})})).json();
     document.getElementById('t-'+node.id).textContent = r.text;
   }
+  updateProgress();
+}
+function updateProgress(){
+  const progress = document.getElementById('progress');
+  progress.textContent = currentNodeIndex < lessonNodes.length
+    ? `Phrase ${currentNodeIndex + 1} of ${lessonNodes.length}`
+    : 'All phrases complete! Great work.';
 }
 function findNode(id){ for(const u of LESSONS.units) for(const n of u.nodes) if(n.id===id) return n; }
 async function play(id){
+  if(advancing) return;
   const node=findNode(id);
   const r=await (await fetch('/api/speak',{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({text:node.target_text,language_code:LESSONS.target})})).json();
   new Audio('data:audio/wav;base64,'+r.audio_b64).play();
 }
+function handleListenResult(id, result){
+  if(advancing || lessonNodes[currentNodeIndex]?.id !== id) return;
+  const attempts = (attemptsByNode.get(id) || 0) + 1;
+  attemptsByNode.set(id, attempts);
+  const passed = result.passed;
+  const outOfAttempts = attempts >= MAX_ATTEMPTS;
+  const feedback = document.getElementById('f-'+id);
+
+  if(passed){
+    document.getElementById('s-'+id).classList.add('revealed');
+    feedback.textContent = '✓ Nice work! Moving on...';
+  } else if(outOfAttempts){
+    document.getElementById('s-'+id).classList.add('revealed');
+    feedback.textContent = `Good effort! Here is the phrase. ${result.feedback || ''} Moving on...`;
+  } else {
+    feedback.textContent = `Try ${attempts} of ${MAX_ATTEMPTS}. Heard: ${result.heard} — ${result.feedback || ''}`;
+    return;
+  }
+
+  advancing = true;
+  setTimeout(()=>{
+    nodeCards[currentNodeIndex].hidden = true;
+    currentNodeIndex += 1;
+    if(currentNodeIndex < nodeCards.length) nodeCards[currentNodeIndex].hidden = false;
+    updateProgress();
+    advancing = false;
+  }, 1400);
+}
 async function record(id){
+  if(advancing) return;
   const node=findNode(id);
   const stream=await navigator.mediaDevices.getUserMedia({audio:true});
   const rec=new MediaRecorder(stream); const chunks=[];
   rec.ondataavailable=e=>chunks.push(e.data);
   rec.onstop=async()=>{
-    const fd=new FormData();
-    fd.append('file',new Blob(chunks,{type:'audio/webm'}),'clip.webm');
-    const r=await (await fetch(`/api/listen?target=${encodeURIComponent(node.sound_focus)}`,
-      {method:'POST',body:fd})).json();
-    document.getElementById('f-'+id).textContent =
-      r.score===1 ? '✓ ' : `Heard: ${r.heard} — ${r.feedback||''}`;
-    if(r.score===1) document.getElementById('s-'+id).classList.add('revealed');
+    try {
+      const fd=new FormData();
+      fd.append('file',new Blob(chunks,{type:'audio/webm'}),'clip.webm');
+      const r=await (await fetch(`/api/listen?target=${encodeURIComponent(node.sound_focus)}`,
+        {method:'POST',body:fd})).json();
+      handleListenResult(id, r);
+    } finally {
+      stream.getTracks().forEach(track=>track.stop());
+    }
   };
   rec.start(); setTimeout(()=>rec.stop(),3000); // TODO: tap-to-stop
 }

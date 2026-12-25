@@ -1,4 +1,5 @@
 import json, re
+from difflib import SequenceMatcher
 from fastapi import FastAPI, UploadFile
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -6,6 +7,7 @@ import sarvam_client as sarvam
 
 app = FastAPI()
 LESSONS = json.load(open("data/lessons.json", encoding="utf-8"))
+PASS_THRESHOLD = 0.30
 
 class SpeakReq(BaseModel):
     text: str
@@ -15,6 +17,16 @@ class TranslitReq(BaseModel):
     text: str
     source: str
     target: str
+
+def speech_match_score(heard, target):
+    normalize = lambda text: re.sub(r"[^a-z]", "", text.lower())
+    heard_normalized = normalize(heard)
+    target_normalized = normalize(target)
+    if not heard_normalized or not target_normalized:
+        return 0.0
+    return SequenceMatcher(
+        None, heard_normalized, target_normalized, autojunk=False
+    ).ratio()
 
 @app.get("/api/lessons")
 def lessons():
@@ -31,9 +43,9 @@ def transliterate(req: TranslitReq):
 @app.post("/api/listen")
 async def listen(file: UploadFile, target: str, mother_tongue: str = "Hindi"):
     heard = sarvam.listen(file.file)
-    norm = lambda s: re.sub(r"[^a-z]", "", s.lower())
-    score = 1.0 if norm(heard) == norm(target) else 0.0  # TODO: sound-level diff
-    feedback = None if score == 1.0 else sarvam.tutor_feedback(target, heard, mother_tongue)
-    return {"heard": heard, "score": score, "feedback": feedback}
+    score = speech_match_score(heard, target)
+    passed = score >= PASS_THRESHOLD
+    feedback = None if passed else sarvam.tutor_feedback(target, heard, mother_tongue)
+    return {"heard": heard, "score": score, "passed": passed, "feedback": feedback}
 
 app.mount("/", StaticFiles(directory="static", html=True), name="static")

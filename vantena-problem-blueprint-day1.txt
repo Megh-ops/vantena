@@ -1,113 +1,89 @@
-Vantena - day 1 notes
-Track: Learn a New Skill
+VANTENA
+A mother-tongue bridge to learning Indian languages
 
-The idea in one line: Duolingo, but for learning one Indian language
-from another Indian language. Speaking and listening first. Script later.
+PROJECT OVERVIEW
 
-Why I want to build this:
-Most language apps teach Indian languages like the learner is a foreigner
-starting from English. And they start with the script. I ran into this
-myself learning Chinese - the characters were the biggest hurdle, even
-though I could pick up sounds and phrases much faster if I wasn't stuck
-trying to read first.
+Vantena is a speaking-first language-learning prototype for learners who
+want to learn an Indian language through a language they already know.
+The hackathon prototype focuses on Hindi speakers learning Telugu.
 
-In India this feels even more unnecessary. If you speak Hindi, you
-already have most of the sounds Telugu or Kannada needs. The varga
-system is shared - ka kha ga gha, cha chha ja jha, and so on. The
-problem is not the sounds, it's that the script looks completely new,
-so people assume the language is completely new too.
+THE PROBLEM
 
-So the app should use your mother tongue as the bridge. You hear the
-phrase, you see it written in your own script (transliterated), you
-understand the meaning in your language, you say it back. Only once
-you can actually say it does the target script show up. Script should
-feel like a reward, not a gate.
+Many language-learning experiences introduce a new language through
+English and ask learners to master its script before they can use the
+language. For learners who already speak an Indian language, that can
+make a familiar set of sounds feel like an entirely unfamiliar subject.
 
-How a lesson would work:
-1. Pick your mother tongue and the language you want to learn.
-   For the hackathon I'm thinking Hindi -> Telugu first, since that's
-   probably the biggest group of learners and I already have some
-   Telugu data from an earlier prototype. But I want the design to be
-   pair-agnostic so Kannada/Tamil can be added later without rewriting.
-2. Bulbul speaks a phrase, say a greeting.
-3. On screen you see the phrase transliterated into Devanagari, plus
-   the meaning in Hindi. Telugu script is hidden or very faint.
-4. You tap the mic and repeat it.
-5. Saaras transcribes what you said (translit mode), we compare it
-   against the target sounds. This is where it can catch things like
-   dental ta vs retroflex Ta, which is exactly the kind of mistake
-   learners make.
-6. Feedback comes back in your mother tongue - what went wrong, in
-   one line, spoken by Bulbul. Sarvam 105B can generate that
-   explanation. I don't want the LLM inventing the curriculum though,
-   lessons should be fixed data so they stay reliable. The LLM only
-   reacts and explains.
-7. If you get it right, the Telugu script fades in over the sounds
-   you just learnt. XP, next node unlocks, same as Duolingo.
+Vantena treats the target script as a later learning milestone. Learners
+first hear and repeat a phrase, see a transliteration in the familiar
+script, and read its meaning in Hindi. The Telugu script is revealed
+after the speaking exercise.
 
-Order of learning inside a unit:
-listening (hear it, pick the meaning) -> speaking (repeat, then
-answer) -> sound mapping between the two scripts -> script reveal ->
-reading short words -> small code-mixed conversation with the tutor.
+THE LEARNING EXPERIENCE
 
-Where Sarvam is actually used (this is important, I don't want a
-static app with one API call bolted on):
-- Bulbul for speaking phrases and feedback, in both languages
-- Saaras for hearing the learner, including code-mixed speech
-- Transliteration API to write the target language in the learner's
-  script - this is the core trick, and it's not feasible to hand-write
-  for every language pair
-- Mayura for meanings and example sentences in colloquial register,
-  not textbook formal
-- Sarvam 105B Conversations as the tutor that explains mistakes in
-  the mother tongue
+1. The learner opens a fixed lesson of Telugu phrases.
+2. The phrase appears with its Hindi meaning and a transliteration
+   requested from Sarvam's transliteration API.
+3. Bulbul generates spoken audio for the Telugu phrase.
+4. The learner records a short spoken response.
+5. Saaras transcribes the audio in Romanized text. The prototype
+   compares that transcript with the lesson's Romanized sound target.
+6. If the response passes the current prototype threshold, or the
+   learner has tried three times, the Telugu script is revealed and
+   the app advances to the next phrase.
+7. On a below-threshold attempt, Sarvam 105B Conversations provides a
+   short, encouraging text tip. The curriculum itself remains fixed
+   lesson data; the model does not generate lesson content.
 
-If you remove Sarvam, basically nothing is left. Good.
+WHY SARVAM AI
 
-Scope for the 5 days (solo, so being realistic):
-- One pair done properly: Hindi -> Telugu
-- About 3 units, 5 nodes each: greetings, introductions, food/market
-- Exercise types: listen and choose, say it back, build the phrase,
-  script matching only in later units
-- XP and unlocking, I have a rough shell for this already
-- Stretch only if the core works: photo of a signboard becomes a
-  lesson (Sarvam Vision). Will cut if it parses badly.
+Sarvam services support multiple steps in the prototype rather than
+being limited to a single demonstration call:
 
-Cut lines, deciding now so I don't panic later:
-- If the voice loop isn't working by end of day 2, drop the 105B
-  feedback and keep Saaras diff + simple encouragement messages.
-- One language pair only. Second pair shows up just as a
-  transliteration flip in the demo, if at all.
-- Reading unit shrinks first. Speaking loop does not get cut.
+- Bulbul text-to-speech speaks target-language phrases.
+- Saaras speech-to-text transcribes learner audio in transliteration
+  mode.
+- Sarvam's transliteration API renders Telugu phrases in the learner's
+  configured script.
+- Sarvam 105B Conversations generates brief corrective feedback after
+  a below-threshold response.
 
-What needs to be submitted (checked the official page, 25 Dec):
-- Public GitHub repo, commit daily. They check which Sarvam products
-  the code actually uses and how many days you commit.
-- Progress posts on social media tagging @SarvamAI and
-  @SarvamForDevs, and add each post through their form.
-- Leaderboard update form whenever there's progress, using the email
-  I registered with. That form is not the final submission.
-- Final submission details will be shared on Discord before Dec 30.
-  Submissions close Dec 30, so I'm treating 30 Dec 12am IST as the
-  deadline and 29th as the last full build day.
-- Leaderboard is 10% of the score, judges' review is 90%. One winner
-  per track, I pick Learn a New Skill at submission.
-- Every project needs at least one Sarvam product, mixing a few gets
-  more points. Solo or team up to 4, I'm doing this solo.
+The current prototype also contains a Mayura translation helper, but
+the web application does not call it yet. Meanings currently come from
+the fixed lesson data.
 
-Day 1 checklist (tonight):
-[ ] Indus login + API key, keep the key out of the public repo
-[ ] Create public GitHub repo, README with this problem statement,
-    first commit today
-[ ] Smoke test the four core calls with the real key: Bulbul speak,
-    Saaras translit on a recorded clip, transliteration
-    Telugu -> Devanagari, Mayura colloquial translation
-[ ] Lesson data format + first unit (greetings) written as data
-[ ] One progress post + leaderboard update form
+CURRENT PROTOTYPE
 
-Rest of the week, roughly:
-26th - voice loop working end to end inside the lesson shell
-27th - units 2 and 3, 105B feedback in mother tongue, script fade-in
-28th - polish, demo flip to a second script, record backup demo video
-29th - freeze features, final README, rehearse demo, watch Discord
-       for final submission details, submit early
+- Language pair: Hindi to Telugu.
+- Curriculum: one Greetings unit with five fixed phrases.
+- Interaction: one phrase at a time, with listen and speak actions.
+- Progression: a normalized transcript-similarity threshold or a
+  maximum of three attempts reveals the target script and advances.
+- Assessment limitation: Saaras currently supplies a transcript, not a
+  pronunciation score. The prototype uses normalized text similarity
+  as an early matching heuristic; it is not phonetic assessment.
+- Feedback limitation: generated feedback is text in the current web
+  flow. It is not yet spoken aloud.
+
+The score threshold and retry limit are prototype settings, not a claim
+that transcription similarity measures pronunciation quality. A future
+iteration can replace this heuristic if a suitable pronunciation
+assessment signal becomes available.
+
+DESIGN PRINCIPLES
+
+- Keep lessons as reviewed, fixed data so a generative model cannot
+  invent or reorder the curriculum.
+- Use the learner's familiar language as a bridge to the target.
+- Introduce the target script after listening and speaking practice.
+- Make retries supportive and keep learners moving through the lesson.
+- Keep the first release focused on one language pair and a working
+  voice loop before expanding the curriculum.
+
+NEXT STEPS
+
+The next iterations can expand the Hindi-to-Telugu curriculum, improve
+speech assessment beyond text matching, add listening-choice and
+phrase-building exercises, and explore XP and lesson unlocking. A
+second language pair or image-based sign lesson is an optional stretch
+goal after the core learning loop is reliable.

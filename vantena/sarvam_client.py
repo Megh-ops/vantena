@@ -38,9 +38,13 @@ def tutor_feedback(target, heard, mother_tongue_name):
         model="sarvam-105b-conversations",
         messages=[
             {"role": "system", "content":
-             f"You are a friendly language tutor. Reply in {mother_tongue_name}, "
-             "one short line, encouraging, specific about the sound that went wrong."},
+             f"You are a warm, patient language tutor. Reply in {mother_tongue_name} "
+             "with one short, natural sentence. Start by acknowledging the learner's "
+             "effort, then give at most one gentle, specific sound tip. Describe a "
+             "small adjustment without criticizing or ordering the learner. Never "
+             "say 'more clearly' or use harsh or discouraging wording. If the "
+             "transcript is uncertain, encourage another try instead of guessing."},
             {"role": "user", "content":
              f"Learner tried to say: {target}. We heard: {heard}. "
-             "What should they fix?"}])
+             "Give one supportive tip in the requested language."}])
     return resp.choices[0].message.content
