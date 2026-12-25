@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vantena</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#fdf6ec;color:#2b2118}
+main{max-width:640px;margin:auto;padding:24px}
+.node{background:#fff;border:1px solid #ead9bf;border-radius:16px;padding:18px;margin:12px 0}
+.big{font-size:28px}.translit{font-size:22px;color:#7c4a21}.meaning{color:#7a6a58}
+.target-script{opacity:.25;transition:opacity .6s}.revealed{opacity:1}
+button{border:1px solid #d8c3a5;background:#fff;border-radius:999px;padding:8px 16px;margin:4px;cursor:pointer}
+</style></head><body><main>
+<h1>Vantena</h1>
+<p>Listen first. Say it back. Script comes later.</p>
+<div id="nodes"></div>
+</main>
+<script>
+let LESSONS;
+async function load(){
+  LESSONS = await (await fetch('/api/lessons')).json();
+  const wrap = document.getElementById('nodes');
+  for (const unit of LESSONS.units) for (const node of unit.nodes){
+    const div = document.createElement('div'); div.className='node';
+    div.innerHTML = `<div class="translit" id="t-${node.id}">…</div>
+      <div class="meaning">${node.meaning}</div>
+      <div class="big target-script" id="s-${node.id}">${node.target_text}</div>
+      <button onclick="play('${node.id}')">▶ Listen</button>
+      <button onclick="record('${node.id}')">🎤 Say it back</button>
+      <span id="f-${node.id}"></span>`;
+    wrap.appendChild(div);
+    // transliteration into mother-tongue script - the core trick
+    const r = await (await fetch('/api/transliterate',{method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({text:node.target_text,source:LESSONS.target,target:LESSONS.mother_tongue})})).json();
+    document.getElementById('t-'+node.id).textContent = r.text;
+  }
+}
+function findNode(id){ for(const u of LESSONS.units) for(const n of u.nodes) if(n.id===id) return n; }
+async function play(id){
+  const node=findNode(id);
+  const r=await (await fetch('/api/speak',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({text:node.target_text,language_code:LESSONS.target})})).json();
+  new Audio('data:audio/wav;base64,'+r.audio_b64).play();
+}
+async function record(id){
+  const node=findNode(id);
+  const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  const rec=new MediaRecorder(stream); const chunks=[];
+  rec.ondataavailable=e=>chunks.push(e.data);
+  rec.onstop=async()=>{
+    const fd=new FormData();
+    fd.append('file',new Blob(chunks,{type:'audio/webm'}),'clip.webm');
+    const r=await (await fetch(`/api/listen?target=${encodeURIComponent(node.sound_focus)}`,
+      {method:'POST',body:fd})).json();
+    document.getElementById('f-'+id).textContent =
+      r.score===1 ? '✓ ' : `Heard: ${r.heard} — ${r.feedback||''}`;
+    if(r.score===1) document.getElementById('s-'+id).classList.add('revealed');
+  };
+  rec.start(); setTimeout(()=>rec.stop(),3000); // TODO: tap-to-stop
+}
+load();
+</script></body></html>
