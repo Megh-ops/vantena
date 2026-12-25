@@ -1,0 +1,113 @@
+Vantena - day 1 notes
+Track: Learn a New Skill
+
+The idea in one line: Duolingo, but for learning one Indian language
+from another Indian language. Speaking and listening first. Script later.
+
+Why I want to build this:
+Most language apps teach Indian languages like the learner is a foreigner
+starting from English. And they start with the script. I ran into this
+myself learning Chinese - the characters were the biggest hurdle, even
+though I could pick up sounds and phrases much faster if I wasn't stuck
+trying to read first.
+
+In India this feels even more unnecessary. If you speak Hindi, you
+already have most of the sounds Telugu or Kannada needs. The varga
+system is shared - ka kha ga gha, cha chha ja jha, and so on. The
+problem is not the sounds, it's that the script looks completely new,
+so people assume the language is completely new too.
+
+So the app should use your mother tongue as the bridge. You hear the
+phrase, you see it written in your own script (transliterated), you
+understand the meaning in your language, you say it back. Only once
+you can actually say it does the target script show up. Script should
+feel like a reward, not a gate.
+
+How a lesson would work:
+1. Pick your mother tongue and the language you want to learn.
+   For the hackathon I'm thinking Hindi -> Telugu first, since that's
+   probably the biggest group of learners and I already have some
+   Telugu data from an earlier prototype. But I want the design to be
+   pair-agnostic so Kannada/Tamil can be added later without rewriting.
+2. Bulbul speaks a phrase, say a greeting.
+3. On screen you see the phrase transliterated into Devanagari, plus
+   the meaning in Hindi. Telugu script is hidden or very faint.
+4. You tap the mic and repeat it.
+5. Saaras transcribes what you said (translit mode), we compare it
+   against the target sounds. This is where it can catch things like
+   dental ta vs retroflex Ta, which is exactly the kind of mistake
+   learners make.
+6. Feedback comes back in your mother tongue - what went wrong, in
+   one line, spoken by Bulbul. Sarvam 105B can generate that
+   explanation. I don't want the LLM inventing the curriculum though,
+   lessons should be fixed data so they stay reliable. The LLM only
+   reacts and explains.
+7. If you get it right, the Telugu script fades in over the sounds
+   you just learnt. XP, next node unlocks, same as Duolingo.
+
+Order of learning inside a unit:
+listening (hear it, pick the meaning) -> speaking (repeat, then
+answer) -> sound mapping between the two scripts -> script reveal ->
+reading short words -> small code-mixed conversation with the tutor.
+
+Where Sarvam is actually used (this is important, I don't want a
+static app with one API call bolted on):
+- Bulbul for speaking phrases and feedback, in both languages
+- Saaras for hearing the learner, including code-mixed speech
+- Transliteration API to write the target language in the learner's
+  script - this is the core trick, and it's not feasible to hand-write
+  for every language pair
+- Mayura for meanings and example sentences in colloquial register,
+  not textbook formal
+- Sarvam 105B Conversations as the tutor that explains mistakes in
+  the mother tongue
+
+If you remove Sarvam, basically nothing is left. Good.
+
+Scope for the 5 days (solo, so being realistic):
+- One pair done properly: Hindi -> Telugu
+- About 3 units, 5 nodes each: greetings, introductions, food/market
+- Exercise types: listen and choose, say it back, build the phrase,
+  script matching only in later units
+- XP and unlocking, I have a rough shell for this already
+- Stretch only if the core works: photo of a signboard becomes a
+  lesson (Sarvam Vision). Will cut if it parses badly.
+
+Cut lines, deciding now so I don't panic later:
+- If the voice loop isn't working by end of day 2, drop the 105B
+  feedback and keep Saaras diff + simple encouragement messages.
+- One language pair only. Second pair shows up just as a
+  transliteration flip in the demo, if at all.
+- Reading unit shrinks first. Speaking loop does not get cut.
+
+What needs to be submitted (checked the official page, 25 Dec):
+- Public GitHub repo, commit daily. They check which Sarvam products
+  the code actually uses and how many days you commit.
+- Progress posts on social media tagging @SarvamAI and
+  @SarvamForDevs, and add each post through their form.
+- Leaderboard update form whenever there's progress, using the email
+  I registered with. That form is not the final submission.
+- Final submission details will be shared on Discord before Dec 30.
+  Submissions close Dec 30, so I'm treating 30 Dec 12am IST as the
+  deadline and 29th as the last full build day.
+- Leaderboard is 10% of the score, judges' review is 90%. One winner
+  per track, I pick Learn a New Skill at submission.
+- Every project needs at least one Sarvam product, mixing a few gets
+  more points. Solo or team up to 4, I'm doing this solo.
+
+Day 1 checklist (tonight):
+[ ] Indus login + API key, keep the key out of the public repo
+[ ] Create public GitHub repo, README with this problem statement,
+    first commit today
+[ ] Smoke test the four core calls with the real key: Bulbul speak,
+    Saaras translit on a recorded clip, transliteration
+    Telugu -> Devanagari, Mayura colloquial translation
+[ ] Lesson data format + first unit (greetings) written as data
+[ ] One progress post + leaderboard update form
+
+Rest of the week, roughly:
+26th - voice loop working end to end inside the lesson shell
+27th - units 2 and 3, 105B feedback in mother tongue, script fade-in
+28th - polish, demo flip to a second script, record backup demo video
+29th - freeze features, final README, rehearse demo, watch Discord
+       for final submission details, submit early
