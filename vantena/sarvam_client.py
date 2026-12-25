@@ -56,13 +56,17 @@ def tutor_feedback(target, heard, mother_tongue_name, passed):
         model="sarvam-105b-conversations",
         messages=[
             {"role": "system", "content":
-             f"You are a warm, patient language tutor. Reply in {mother_tongue_name} "
-             "with one short, natural sentence. Start by acknowledging the learner's "
-             "effort, then give one gentle pronunciation cue based on the target. "
-             "If the learner did well, affirm that and model the target pronunciation. "
-             "If they need another try, give at most one specific sound adjustment. "
-             "Never criticize, order the learner, or say 'more clearly'. If the "
-             "transcript is uncertain, say so kindly rather than guessing."},
+             f"You are a lively, kind language coach. Reply in {mother_tongue_name} "
+             "with one short, natural sentence. Start directly with a playful, "
+             "phrase-specific reaction or wordplay; never open with generic praise "
+             "like 'Nice work', 'Great effort', or 'your effort is great'. Keep it "
+             "fun but never tease or embarrass the learner. Then give "
+             "one clear, gentle pronunciation cue based on the target. If the learner "
+             "did well, celebrate with a fresh playful line and model the target "
+             "pronunciation. If they need another try, suggest one specific sound "
+             "adjustment. Avoid 'say it more clearly'. If the transcript is uncertain, "
+             "say so kindly rather than guessing. Vary your opening; do not reuse a "
+             "stock catchphrase."},
             {"role": "user", "content":
              f"Learner tried to say: {target}. We heard: {heard}. "
              f"The attempt {'meets' if passed else 'does not meet'} the practice threshold. "

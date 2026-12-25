@@ -11,6 +11,15 @@ app_module = importlib.import_module("app")
 
 
 class SpeechMatchScoreTests(unittest.TestCase):
+    def test_lessons_endpoint_can_select_reverse_language_pair(self):
+        with TestClient(app_module.app) as client:
+            response = client.get("/api/lessons?target=hi-IN")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["mother_tongue"], "te-IN")
+        self.assertEqual(response.json()["target"], "hi-IN")
+        self.assertEqual(response.json()["target_name"], "Hindi")
+
     def test_speak_endpoint_passes_selected_telugu_voice_to_bulbul(self):
         with (
             patch("app.sarvam.speak", return_value="audio-data") as speak,
@@ -63,6 +72,23 @@ class SpeechMatchScoreTests(unittest.TestCase):
         self.assertTrue(response.json()["passed"])
         self.assertEqual(response.json()["feedback"], "Good pronunciation cue")
         feedback.assert_called_once_with("namaskaaram", "na", "Hindi", True)
+
+    def test_listen_endpoint_uses_selected_target_and_feedback_languages(self):
+        with (
+            patch("app.sarvam.listen", return_value="namaste") as listen,
+            patch("app.sarvam.tutor_feedback", return_value="చక్కగా చెప్పారు") as feedback,
+            TestClient(app_module.app) as client,
+        ):
+            response = client.post(
+                "/api/listen?target=namaste&target_language=hi-IN&mother_tongue=te-IN",
+                files={"file": ("clip.webm", b"audio", "audio/webm")},
+            )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["feedback"], "చక్కగా చెప్పారు")
+        listen.assert_called_once()
+        self.assertEqual(listen.call_args.args[1], "hi-IN")
+        feedback.assert_called_once_with("namaste", "namaste", "Telugu", True)
 
     def test_listen_endpoint_returns_feedback_below_threshold(self):
         with (

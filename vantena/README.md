@@ -3,8 +3,9 @@
 **Learn a new Indian language through one you already know. Speaking first; script later.**
 
 Vantena (వంతెన, “bridge” in Telugu) is a Sarvam AI Hackathon prototype
-for learning Indian languages through a familiar language. The current
-demo focuses on Hindi speakers learning Telugu.
+for learning Indian languages through a familiar language. The demo
+supports Hindi speakers learning Telugu and Telugu speakers learning
+Hindi.
 
 ## Why Vantena
 
@@ -19,27 +20,34 @@ than a prerequisite for beginning.
 
 ## Current lesson flow
 
-1. A fixed lesson supplies Telugu phrases, Hindi meanings, Romanized
-   sound targets, and reviewed Hindi-script pronunciation hints.
+1. A fixed lesson supplies target phrases, mother-tongue meanings,
+   Romanized sound targets, and reviewed pronunciation hints in the
+   learner's script.
 2. The pronunciation hint is shown from lesson data. This avoids relying
-   on an inaccurate automatic Romanized-to-Hindi rendering for these
-   fixed phrases.
-3. Bulbul speaks the Telugu phrase.
+   on inconsistent automatic transliteration for these fixed phrases.
+3. Bulbul speaks the target phrase using voices selected for that
+   language.
 4. The learner records a short response; Saaras transcribes it in
    transliteration mode.
 5. The prototype compares the normalized transcript with the lesson's
-   Romanized target. A match at or above 30% reveals the Telugu script.
+   Romanized target. A match at or above 30% reveals the target script.
 6. Every attempt receives a short, encouraging pronunciation cue from
    Sarvam 105B Conversations. The learner can use Previous and Next to
    navigate at any time; attempts are not capped and phrases do not
-   auto-advance.
+   auto-advance. A button can read the feedback aloud in the learner's
+   language using Bulbul.
+
+Use **Switch language pair** to move between Hindi → Telugu and
+Telugu → Hindi.
 
 See [BLUEPRINT.md](./BLUEPRINT.md) for Mermaid diagrams of the current
 browser, backend, and Sarvam request flows.
 
 ## Sarvam AI integration
 
-- **Bulbul:** target-phrase text-to-speech.
+- **Bulbul v4 Flash:** target-phrase text-to-speech. Telugu uses Tarun
+  and Kavitha; Hindi rotates through Simran, Suman, Roopa, Ratan Social,
+  and Shubh Stories Mixed.
 - **Saaras v4:** speech-to-text in Romanized transliteration mode.
 - **Transliteration API:** the backend helper supports transliteration,
   including Indic-to-Indic requests chained through English. The
@@ -61,15 +69,15 @@ language identification, not pronunciation correctness.
 
 ## Prototype scope
 
-- One fixed pair: Hindi to Telugu.
-- One Greetings unit containing five phrases.
+- Two fixed pairs: Hindi to Telugu and Telugu to Hindi.
+- One Greetings unit containing five phrases per pair.
 - One phrase displayed at a time, with manual Previous/Next controls.
-- Listen, speak, encouraging feedback, and target-script reveal after a
-  qualifying transcript match.
+- Listen, speak, encouraging text feedback with optional audio playback,
+  and target-script reveal after a qualifying transcript match.
 
-Additional units, selectable language pairs, XP/unlocking, listening
-choice, phrase building, spoken feedback, and image-based lessons are
-future work, not implemented features.
+Additional units and language pairs, XP/unlocking, listening choice,
+phrase building, and image-based lessons are future work, not
+implemented features.
 
 ## Run locally
 

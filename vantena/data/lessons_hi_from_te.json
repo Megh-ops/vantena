@@ -1,0 +1,15 @@
+{
+  "mother_tongue": "te-IN",
+  "mother_tongue_name": "Telugu",
+  "target": "hi-IN",
+  "target_name": "Hindi",
+  "units": [
+    {"id": "greetings", "title": "Greetings", "nodes": [
+      {"id": "hi1", "target_text": "नमस्ते", "meaning": "నమస్కారం", "sound_focus": "namaste", "pronunciation_hint": "నమస్తే"},
+      {"id": "hi2", "target_text": "आप कैसे हैं?", "meaning": "మీరు ఎలా ఉన్నారు?", "sound_focus": "aap kaise hain", "pronunciation_hint": "ఆప్ కైసే హైం"},
+      {"id": "hi3", "target_text": "मैं ठीक हूँ", "meaning": "నేను బాగున్నాను", "sound_focus": "main theek hoon", "pronunciation_hint": "మైం ఠీక్ హూం"},
+      {"id": "hi4", "target_text": "धन्यवाद", "meaning": "ధన్యవాదాలు", "sound_focus": "dhanyavaad", "pronunciation_hint": "ధన్యవాద్"},
+      {"id": "hi5", "target_text": "आपका नाम क्या है?", "meaning": "మీ పేరు ఏమిటి?", "sound_focus": "aapka naam kya hai", "pronunciation_hint": "ఆప్కా నామ్ క్యా హై"}
+    ]}
+  ]
+}

@@ -1,32 +1,33 @@
 # Vantena: current flow blueprint
 
 This document describes the implemented prototype, not the full product
-roadmap. The current lesson is a fixed Hindi-to-Telugu Greetings unit
-with five phrases.
+roadmap. It supports fixed Hindi-to-Telugu and Telugu-to-Hindi Greetings
+units, each with five phrases.
 
 ## Page and lesson loading
 
 ```mermaid
 flowchart TD
-    A["Open Vantena"] --> B["GET /api/lessons"]
-    B --> C["Load fixed phrase data"]
-    C --> D["Render all phrase cards with reviewed pronunciation hints"]
-    D --> E["Show current phrase; start at 1 of 5"]
-    E --> F{"Learner action"}
-    F -->|Listen| H["POST /api/speak"]
-    H --> I["Bulbul returns phrase audio"]
-    F -->|Say it back| J["Record microphone for 3 seconds"]
+    A["Open Vantena"] --> B["Choose a language pair"]
+    B --> C["GET /api/lessons?target=selected-language"]
+    C --> D["Load fixed phrase data"]
+    D --> E["Render cards with reviewed pronunciation hints"]
+    E --> F["Show selected phrase"]
+    F --> G{"Learner action"}
+    G -->|Listen| H["POST /api/speak"]
+    H --> I["Bulbul returns target-language audio"]
+    G -->|Say it back| J["Record microphone for 3 seconds"]
     J --> K["POST /api/listen with audio and sound target"]
     K --> L["Saaras returns Romanized transcript"]
     L --> M["Calculate normalized transcript similarity"]
     M --> N["105B returns pronunciation cue"]
     N --> O{"Similarity >= 30%?"}
-    O -->|Yes| P["Reveal Telugu script; keep phrase visible"]
+    O -->|Yes| P["Reveal target script; keep phrase visible"]
     O -->|No| Q["Show transcript and cue; allow unlimited retry"]
-    Q --> F
-    P --> F
-    F -->|Previous or Next| R["Show selected adjacent phrase"]
-    R --> E
+    Q --> G
+    P --> G
+    G -->|Previous or Next| R["Show selected adjacent phrase"]
+    R --> F
 ```
 
 ## Speaking and feedback request
@@ -38,6 +39,7 @@ sequenceDiagram
     participant App as FastAPI app
     participant STT as Sarvam Saaras
     participant Tutor as Sarvam 105B Conversations
+    participant TTS as Sarvam Bulbul
 
     Learner->>Browser: Record a 3-second response
     Browser->>App: POST /api/listen (audio, Romanized target)
@@ -54,6 +56,14 @@ sequenceDiagram
     end
     Learner->>Browser: Choose Previous or Next
     Browser->>Browser: Navigate without a retry limit
+    opt Learner requests spoken feedback
+        Learner->>Browser: Select Play feedback
+        Browser->>App: POST /api/speak with feedback and learner language
+        App->>TTS: Synthesize using a learner-language voice
+        TTS-->>App: Base64 WAV audio
+        App-->>Browser: Audio payload
+        Browser->>Learner: Play feedback audio
+    end
 ```
 
 ## Assessment boundary
@@ -69,20 +79,20 @@ probability is confidence in the detected language, not confidence that
 the learner pronounced the phrase correctly. The current adapter uses
 the transcript and does not use `language_probability`.
 
-The current lesson stores `pronunciation_hint` values in its fixed data
+Both lessons store `pronunciation_hint` values in their fixed data
 instead of generating them from Romanized text at runtime. Experiments
-with Sarvam's transliteration API produced inconsistent Hindi-script
-pronunciations for these phrases. The API helper remains available, but
-future lesson pairs should treat generated transliterations as drafts
-for review by a fluent speaker before teaching them.
+with Sarvam's transliteration API produced inconsistent results for
+these phrases. The API helper remains available, but future lesson pairs
+should treat generated transliterations as drafts for review by a
+fluent speaker before teaching them.
 
 ## Implemented versus planned
 
-Implemented: fixed lesson data, Hindi-script pronunciation hints,
-alternating Telugu Bulbul speakers, Saaras transcription, text-based
-matching, unlimited retries, and 105B pronunciation cues on every
-attempt. Manual navigation is available between phrases.
+Implemented: both fixed lesson pairs, pronunciation hints in each
+learner's script, language-matched Bulbul voices, Saaras transcription,
+text-based matching, unlimited retries, manual navigation, and 105B
+pronunciation cues with optional Bulbul audio playback.
 
 Not yet connected to the lesson flow: Mayura translations. Also planned
-but not implemented: additional units and pairs, choice/build exercises,
-XP and unlocks, spoken corrective feedback, and image-based lessons.
+but not implemented: additional units, choice/build exercises, XP and
+unlocks, and image-based lessons.

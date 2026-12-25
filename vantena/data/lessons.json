@@ -1,6 +1,8 @@
 {
   "mother_tongue": "hi-IN",
+  "mother_tongue_name": "Hindi",
   "target": "te-IN",
+  "target_name": "Telugu",
   "units": [
     {"id": "greetings", "title": "Greetings", "nodes": [
       {"id": "g1", "target_text": "నమస్కారం", "meaning": "नमस्ते", "sound_focus": "namaskaaram", "pronunciation_hint": "नमस्कारम्"},

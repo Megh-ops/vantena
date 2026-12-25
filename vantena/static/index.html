@@ -14,6 +14,8 @@ button:disabled{opacity:.45;cursor:not-allowed}
 </style></head><body><main>
 <h1>Vantena</h1>
 <p>Listen first. Say it back. Script comes later.</p>
+<h2 id="pair-title"></h2>
+<button id="pair-switch" onclick="switchPair()">Switch language pair</button>
 <p id="progress" aria-live="polite"></p>
 <div id="nodes"></div>
 </main>
@@ -22,11 +24,27 @@ let LESSONS;
 let lessonNodes = [];
 let nodeCards = [];
 let currentNodeIndex = 0;
-const TELUGU_SPEAKERS = ['tarun_te_narration', 'kavitha_te_conversation'];
+const SPEAKERS_BY_TARGET = {
+  'te-IN': ['tarun_te_narration', 'kavitha_te_conversation'],
+  'hi-IN': [
+    'simran_hi_social_energetic',
+    'suman_hi_companion',
+    'roopa_hi_companion',
+    'ratan_hi_social',
+    'shubh_hi_stories_mixed'
+  ]
+};
 
-async function load(){
-  LESSONS = await (await fetch('/api/lessons')).json();
+async function load(target='te-IN'){
+  const response = await fetch(`/api/lessons?target=${encodeURIComponent(target)}`);
+  if(!response.ok) throw new Error(`Could not load lesson pair (${response.status})`);
+  LESSONS = await response.json();
+  currentNodeIndex = 0;
+  nodeCards = [];
   const wrap = document.getElementById('nodes');
+  wrap.replaceChildren();
+  document.getElementById('pair-title').textContent =
+    `Learn ${LESSONS.target_name} from ${LESSONS.mother_tongue_name}`;
   lessonNodes = LESSONS.units.flatMap(unit => unit.nodes);
   for (const [index, node] of lessonNodes.entries()){
     const div = document.createElement('div'); div.className='node';
@@ -47,6 +65,10 @@ async function load(){
     nodeCards.push(div);
   }
   updateProgress();
+}
+async function switchPair(){
+  const target = LESSONS.target === 'te-IN' ? 'hi-IN' : 'te-IN';
+  await load(target);
 }
 function updateProgress(){
   const progress = document.getElementById('progress');
@@ -72,7 +94,8 @@ function navigatePhrase(offset){
 async function play(id){
   const node=findNode(id);
   const nodeIndex = lessonNodes.findIndex(phrase => phrase.id === id);
-  const speaker = TELUGU_SPEAKERS[nodeIndex % TELUGU_SPEAKERS.length];
+  const speakers = SPEAKERS_BY_TARGET[LESSONS.target];
+  const speaker = speakers[nodeIndex % speakers.length];
   const response=await fetch('/api/speak',{
     method:'POST',
     headers:{'Content-Type':'application/json'},
@@ -88,15 +111,48 @@ async function play(id){
 }
 function handleListenResult(id, result){
   if(lessonNodes[currentNodeIndex]?.id !== id) return;
-  const passed = result.passed;
   const feedback = document.getElementById('f-'+id);
-
-  if(passed){
+  feedback.replaceChildren();
+  if(result.passed){
     document.getElementById('s-'+id).classList.add('revealed');
-    feedback.textContent = `✓ Nice work! ${result.feedback}`;
-  } else {
-    feedback.textContent = `Heard: ${result.heard} — ${result.feedback}`;
   }
+  const message = document.createElement('span');
+  message.textContent = `${result.passed ? '✓ ' : `Heard: ${result.heard} — `}${result.feedback}`;
+  feedback.appendChild(message);
+  const playButton = document.createElement('button');
+  playButton.type = 'button';
+  playButton.textContent = '🔊 Play feedback';
+  playButton.addEventListener('click', async ()=>{
+    const speakers = SPEAKERS_BY_TARGET[LESSONS.mother_tongue];
+    const nodeIndex = lessonNodes.findIndex(phrase => phrase.id === id);
+    const speaker = speakers[nodeIndex % speakers.length];
+    playButton.disabled = true;
+    playButton.textContent = 'Preparing feedback audio…';
+    try {
+      const response = await fetch('/api/speak',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+          text:result.feedback,
+          language_code:LESSONS.mother_tongue,
+          speaker
+        })
+      });
+      if(!response.ok) throw new Error(`Feedback speech failed (${response.status})`);
+      const audio = await response.json();
+      playButton.textContent = '🔊 Replay feedback';
+      new Audio('data:audio/wav;base64,'+audio.audio_b64).play().catch(error => {
+        console.error(`Could not play feedback audio for ${id}`, error);
+        playButton.textContent = 'Feedback audio unavailable';
+      });
+    } catch(error) {
+      console.error(`Could not speak feedback for ${id}`, error);
+      playButton.textContent = 'Feedback audio unavailable';
+    } finally {
+      playButton.disabled = false;
+    }
+  });
+  feedback.appendChild(playButton);
 }
 async function record(id){
   const node=findNode(id);
@@ -107,7 +163,10 @@ async function record(id){
     try {
       const fd=new FormData();
       fd.append('file',new Blob(chunks,{type:'audio/webm'}),'clip.webm');
-      const response=await fetch(`/api/listen?target=${encodeURIComponent(node.sound_focus)}`,
+      const response=await fetch(
+        `/api/listen?target=${encodeURIComponent(node.sound_focus)}`+
+        `&target_language=${encodeURIComponent(LESSONS.target)}`+
+        `&mother_tongue=${encodeURIComponent(LESSONS.mother_tongue)}`,
         {method:'POST',body:fd});
       if(!response.ok) throw new Error(`Speech check failed (${response.status})`);
       const r=await response.json();

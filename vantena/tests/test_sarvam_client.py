@@ -33,6 +33,26 @@ class SarvamClientTests(unittest.TestCase):
             pace=0.95,
         )
 
+    def test_tutor_feedback_opens_with_phrase_specific_playfulness(self):
+        response = SimpleNamespace(
+            choices=[
+                SimpleNamespace(
+                    message=SimpleNamespace(content="A playful pronunciation cue")
+                )
+            ]
+        )
+        with patch.object(
+            sarvam_client.client.chat, "completions", return_value=response
+        ) as completions:
+            result = sarvam_client.tutor_feedback(
+                "namaskaaram", "namaskaaram", "Hindi", True
+            )
+
+        self.assertEqual(result, "A playful pronunciation cue")
+        system_prompt = completions.call_args.kwargs["messages"][0]["content"]
+        self.assertIn("phrase-specific reaction", system_prompt)
+        self.assertIn("'Nice work'", system_prompt)
+
     def test_indic_to_indic_transliteration_chains_through_english(self):
         responses = [
             SimpleNamespace(transliterated_text="Namaskar"),
