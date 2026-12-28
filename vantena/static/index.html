@@ -11,7 +11,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .shell{max-width:1160px;margin:auto;padding:0 28px}
 .topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #dfcfb7}
 .brand{display:flex;align-items:center;gap:11px;color:var(--ink);font-size:24px;font-weight:800;letter-spacing:-.04em;text-decoration:none}
-.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:13px;background:#e8a34d}
+.brand-mark{width:42px;height:42px;display:block;flex:none}
 .top-actions{display:flex;align-items:center;gap:14px}
 .pair-label{color:var(--muted);font-size:13px}
 .pair-button,.quiet-button{background:#fffaf1;border:1px solid var(--line);border-radius:999px;padding:10px 16px;color:var(--ink);font-weight:700}
@@ -79,6 +79,7 @@ h1,h2,h3,p{margin-top:0}
 .node .target-script{margin:18px 0;font:34px Georgia,serif}
 .node button{border:1px solid var(--line);background:#fffaf1;border-radius:999px;padding:10px 17px;color:var(--ink);font-weight:700}
 .node button:hover{background:#f3e7d5}
+.speech-match-score{display:inline-block;margin:8px 8px 8px 0;padding:5px 10px;border-radius:999px;background:#e7eddf;color:#365e48;font-size:12px;font-weight:900}
 .target-script{opacity:.25;transition:opacity .6s}.revealed{opacity:1}
 .lesson-top{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:30px auto 15px;max-width:700px}
 .lesson-top h2{margin:0;font:700 29px Georgia,"Times New Roman",serif}
@@ -133,11 +134,11 @@ h1,h2,h3,p{margin-top:0}
   --rose:#b93a1c;
   --shadow:0 16px 40px rgba(27,57,52,.10);
 }
+@media(prefers-reduced-motion:reduce){.lesson-mascot{animation:none!important}}
 body{background:var(--paper);font-family:"Trebuchet MS","Baloo 2",system-ui,sans-serif}
 .shell{max-width:1120px}
 .topbar{height:72px;border-bottom:1px solid var(--line)}
 .brand{font-size:23px;letter-spacing:-.06em}
-.brand-mark{width:40px;height:40px;border:2px solid var(--ink);border-radius:50%;background:var(--saffron)}
 .pair-button,.quiet-button{border:2px solid var(--line);background:#fff;border-radius:999px}
 .pair-button{border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
 .main-tabs{border-bottom:1px solid var(--line);margin-top:12px;padding:0;gap:22px}
@@ -272,9 +273,14 @@ body{background:var(--paper);font-family:"Trebuchet MS","Baloo 2",system-ui,sans
 .boarding-note h2{margin:15px 0 7px;font-size:22px}
 .boarding-note p{color:var(--muted);font-size:13px;line-height:1.55}
 .lesson-companion{display:flex;align-items:center;gap:12px;max-width:700px;margin:16px auto;padding:12px 16px;border:2px solid var(--ink);border-radius:18px;background:#fff7dc}
-.lesson-mascot{flex:0 0 58px;width:58px;height:58px}
+.lesson-mascot{flex:0 0 58px;width:58px;height:58px;transform-origin:50% 70%;animation:ollie-idle 2.4s ease-in-out infinite}
 .lesson-companion strong{display:block;font-size:12px}
 .lesson-companion p{margin:4px 0 0;color:var(--muted);font-size:12px;line-height:1.45}
+.lesson-companion.is-cheering .lesson-mascot{animation:ollie-cheer .75s ease-in-out}
+.lesson-companion.is-encouraging .lesson-mascot{animation:ollie-encourage .7s ease-in-out}
+@keyframes ollie-idle{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+@keyframes ollie-cheer{0%,100%{transform:translateY(0) rotate(0) scale(1)}35%{transform:translateY(-13px) rotate(-9deg) scale(1.08)}68%{transform:translateY(1px) rotate(7deg) scale(1.02)}}
+@keyframes ollie-encourage{0%,100%{transform:translateX(0) rotate(0)}30%{transform:translateX(-4px) rotate(-7deg)}70%{transform:translateX(4px) rotate(6deg)}}
 .lesson-ticket{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 104px;min-height:290px;overflow:hidden;border:2px solid var(--ink);border-radius:20px;background:#fffdf6;box-shadow:8px 8px 0 rgba(23,57,52,.1);color:var(--ink)}
 .ticket-main{position:relative;min-width:0;padding:23px 125px 20px 24px}
 .ticket-brand{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:1000;letter-spacing:.1em}
@@ -424,9 +430,7 @@ body{background:var(--paper);font-family:"Trebuchet MS","Baloo 2",system-ui,sans
 <div class="shell">
 <header class="topbar">
   <a class="brand" href="#" aria-label="Vantena home" onclick="showJourney();return false">
-    <span class="brand-mark" aria-hidden="true">
-      <svg viewBox="0 0 36 36" width="28" height="28"><path d="M18 3 22 15l10 5v4l-10-2-2 9-3-1-1-8-8 3-2-2 8-7-2-12z" fill="#fff9e9"/></svg>
-    </span>vantena
+    <img class="brand-mark" src="/vantena-logo.svg" alt="" aria-hidden="true">vantena
   </a>
   <div class="top-actions">
     <span class="pair-label">LEARNING</span>
@@ -554,7 +558,7 @@ body{background:var(--paper);font-family:"Trebuchet MS","Baloo 2",system-ui,sans
   <header class="script-intro">
     <div class="eyebrow">Two scripts, shared sounds</div>
     <h1>Meet the letters, one sound at a time.</h1>
-    <p>Explore familiar sound families in Devanagari and Telugu side by side. Their letters are different, and some sounds don’t match exactly—but learning one can help you notice patterns in the other. Hover over or select a letter to hear it; correct writing checks save your progress on this device.</p>
+    <p>Explore familiar sound families in Devanagari and Telugu Lipi side by side. Their letters are different, and some sounds don’t match exactly—but learning one can help you notice patterns in the other. Select a letter to hear it; correct writing checks save your progress on this device.</p>
   </header>
   <div class="script-filter" role="group" aria-label="Filter letters">
     <button type="button" data-script-filter="all" aria-pressed="true" onclick="renderScriptTiles('all')">All letters</button>
@@ -666,12 +670,12 @@ let pairProgress = {
 };
 let activeScriptTile;
 let hasWriting = false;
+let ollieMoodTimer;
 const PROGRESS_STORAGE_KEY = 'vantena-journey-progress-v1';
 const SCRIPT_PROGRESS_STORAGE_KEY = 'vantena-script-learning-v1';
 const SPEECH_MASTERY_THRESHOLD = 0.6;
 const LETTER_AUDIO_CACHE = new Map();
 let scriptProgress = {learnedGlyphs: []};
-let scriptTileHoverTimer;
 const SCRIPT_TILES = [
   {group:'vowels',deva:'अ',telugu:'అ',sound:'a'},
   {group:'vowels',deva:'आ',telugu:'ఆ',sound:'ā'},
@@ -786,13 +790,7 @@ function renderScriptTiles(filter='all'){
       learnedMark.textContent = '✓ Learned';
       button.appendChild(learnedMark);
     }
-    button.addEventListener('mouseenter', () => {
-      clearTimeout(scriptTileHoverTimer);
-      scriptTileHoverTimer = setTimeout(() => playLetter(tile), 350);
-    });
-    button.addEventListener('mouseleave', () => clearTimeout(scriptTileHoverTimer));
     button.addEventListener('click', () => {
-      clearTimeout(scriptTileHoverTimer);
       selectScriptTile(tile);
       playLetter(tile);
     });
@@ -931,6 +929,21 @@ async function playLetter(tile=activeScriptTile){
     document.getElementById('script-check-status').textContent = error.message;
   }
 }
+function writingMismatchMessage(recognized, expected, language){
+  const isOtherIndicScript = Array.from(recognized).some(character => {
+    const codePoint = character.codePointAt(0);
+    return language === 'te-IN'
+      ? codePoint >= 0x0C80 && codePoint <= 0x0CFF
+      : codePoint >= 0x0C00 && codePoint <= 0x0C7F;
+  });
+  if(isOtherIndicScript){
+    const recognizedScript = language === 'te-IN' ? 'Kannada' : 'Telugu';
+    const expectedScript = language === 'te-IN' ? 'Telugu' : 'Devanagari';
+    return `Sarvam read “${recognized}” in ${recognizedScript}; this exercise expects ${expectedScript} “${expected}”. They can look similar but belong to different scripts. Try the ${expectedScript} form.`;
+  }
+  const expectedScript = language === 'te-IN' ? 'Telugu' : 'Devanagari';
+  return `Sarvam read “${recognized}”, not the ${expectedScript} guide “${expected}”. Compare them and try again.`;
+}
 async function checkWriting(){
   const status = document.getElementById('script-check-status');
   const button = document.getElementById('check-writing');
@@ -943,7 +956,8 @@ async function checkWriting(){
     return;
   }
   const language = LESSONS.target;
-  const glyph = language === 'hi-IN' ? activeScriptTile.deva : activeScriptTile.telugu;
+  const tile = activeScriptTile;
+  const glyph = language === 'hi-IN' ? tile.deva : tile.telugu;
   button.disabled = true;
   status.textContent = 'Sending your writing to Sarvam Vision for recognition. This can take a few seconds…';
   try {
@@ -970,7 +984,7 @@ async function checkWriting(){
       throw new Error('Writing check returned an invalid result.');
     }
     if(result.correct){
-      const learnedGlyph = language === 'hi-IN' ? activeScriptTile.deva : activeScriptTile.telugu;
+      const learnedGlyph = glyph;
       saveScriptProgress({
         learnedGlyphs: [...new Set([...scriptProgress.learnedGlyphs, learnedGlyph])]
       });
@@ -981,7 +995,7 @@ async function checkWriting(){
     status.textContent = result.correct
       ? `Sarvam read “${result.recognized_text}” — that matches. Progress saved on this device. Nice work!`
       : result.recognized_text
-        ? `Sarvam read “${result.recognized_text}”. Compare it with the guide and try once more.`
+        ? writingMismatchMessage(result.recognized_text, glyph, language)
         : 'Sarvam could not read a clear letter yet. Try a larger, darker stroke.';
   } catch(error) {
     status.textContent = error.message;
@@ -2046,8 +2060,20 @@ async function recordOwnPhrase(){
           {method:'POST',body:form});
         if(!response.ok) throw await responseError(response, 'Speech check failed');
         const result = await response.json();
+        if(
+          typeof result.passed !== 'boolean' ||
+          typeof result.score !== 'number' ||
+          !Number.isFinite(result.score) ||
+          result.score < 0 || result.score > 1 ||
+          typeof result.match_percentage !== 'number' ||
+          !Number.isFinite(result.match_percentage) ||
+          result.match_percentage < 0 || result.match_percentage > 100 ||
+          typeof result.feedback !== 'string' || !result.feedback.trim()
+        ) {
+          throw new Error('Speech check returned an invalid result');
+        }
         feedback.textContent =
-          `${result.passed ? '✓ ' : `Heard: ${result.heard} — `}${result.feedback}`;
+          `${result.passed ? '✓ ' : `Heard: ${result.heard} — `}Text match: ${formatMatchPercentage(result.score)}. ${result.feedback}`;
       } catch(error) {
         feedback.textContent = error.message;
       } finally {
@@ -2094,6 +2120,12 @@ function handleListenResult(id, result){
   if(activeLessonNodes[currentNodeIndex]?.id !== id) return;
   const feedback = document.getElementById('f-'+id);
   feedback.replaceChildren();
+  animateOllie(result.passed);
+  const score = document.createElement('span');
+  score.className = 'speech-match-score';
+  score.textContent = `Text match: ${formatMatchPercentage(result.score)}`;
+  score.setAttribute('aria-label', `Transcript text match ${formatMatchPercentage(result.score)}`);
+  feedback.appendChild(score);
   if(result.passed){
     document.getElementById('s-'+id).classList.add('revealed');
   }
@@ -2142,6 +2174,22 @@ function handleListenResult(id, result){
     feedback.appendChild(saveError);
   }
 }
+function formatMatchPercentage(score){
+  const percentage = score * 100;
+  const rounded = Number(percentage.toFixed(1));
+  if(score > SPEECH_MASTERY_THRESHOLD && rounded <= 60) return '>60%';
+  return `${Number.isInteger(rounded) ? rounded : rounded.toFixed(1)}%`;
+}
+function animateOllie(passed){
+  const companion = document.querySelector('.lesson-companion');
+  clearTimeout(ollieMoodTimer);
+  companion.classList.remove('is-cheering', 'is-encouraging');
+  void companion.offsetWidth;
+  companion.classList.add(passed ? 'is-cheering' : 'is-encouraging');
+  ollieMoodTimer = setTimeout(() => {
+    companion.classList.remove('is-cheering', 'is-encouraging');
+  }, 800);
+}
 async function record(id){
   const node=findNode(id);
   const stream=await navigator.mediaDevices.getUserMedia({audio:true});
@@ -2161,6 +2209,8 @@ async function record(id){
       if(
         typeof r.passed !== 'boolean' ||
         typeof r.score !== 'number' || !Number.isFinite(r.score) || r.score < 0 || r.score > 1 ||
+        typeof r.match_percentage !== 'number' || !Number.isFinite(r.match_percentage) ||
+        r.match_percentage < 0 || r.match_percentage > 100 ||
         typeof r.heard !== 'string' ||
         typeof r.feedback !== 'string' || !r.feedback.trim()
       ) {

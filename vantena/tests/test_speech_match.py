@@ -171,6 +171,46 @@ class SpeechMatchScoreTests(unittest.TestCase):
             response.json(), {"recognized_text": "ख", "correct": False}
         )
 
+    def test_script_practice_accepts_exact_telugu_character(self):
+        image_data = base64.b64encode(b"\x89PNG\r\n\x1a\npractice").decode("ascii")
+        with (
+            patch("app.sarvam.read_handwriting", return_value="అ"),
+            TestClient(app_module.app) as client,
+        ):
+            response = client.post(
+                "/api/script-practice/check",
+                json={
+                    "image_data": f"data:image/png;base64,{image_data}",
+                    "language_code": "te-IN",
+                    "expected_character": "అ",
+                },
+            )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.json(), {"recognized_text": "అ", "correct": True}
+        )
+
+    def test_script_practice_rejects_kannada_lookalike_for_telugu(self):
+        image_data = base64.b64encode(b"\x89PNG\r\n\x1a\npractice").decode("ascii")
+        with (
+            patch("app.sarvam.read_handwriting", return_value="ಅ"),
+            TestClient(app_module.app) as client,
+        ):
+            response = client.post(
+                "/api/script-practice/check",
+                json={
+                    "image_data": f"data:image/png;base64,{image_data}",
+                    "language_code": "te-IN",
+                    "expected_character": "అ",
+                },
+            )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.json(), {"recognized_text": "ಅ", "correct": False}
+        )
+
     def test_languages_endpoint_lists_the_supported_map_languages(self):
         with TestClient(app_module.app) as client:
             response = client.get("/api/languages")
@@ -448,9 +488,15 @@ class SpeechMatchScoreTests(unittest.TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertGreaterEqual(response.json()["score"], app_module.PASS_THRESHOLD)
+        self.assertEqual(
+            response.json()["match_percentage"],
+            round(response.json()["score"] * 100, 1),
+        )
         self.assertTrue(response.json()["passed"])
         self.assertEqual(response.json()["feedback"], "Good pronunciation cue")
-        feedback.assert_called_once_with("namaskaaram", "na", "Hindi", True)
+        feedback.assert_called_once_with(
+            "namaskaaram", "na", "Hindi", True, response.json()["match_percentage"]
+        )
 
     def test_listen_endpoint_uses_selected_target_and_feedback_languages(self):
         with (
@@ -465,9 +511,10 @@ class SpeechMatchScoreTests(unittest.TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["feedback"], "చక్కగా చెప్పారు")
+        self.assertEqual(response.json()["match_percentage"], 100.0)
         listen.assert_called_once()
         self.assertEqual(listen.call_args.args[1], "hi-IN")
-        feedback.assert_called_once_with("namaste", "namaste", "Telugu", True)
+        feedback.assert_called_once_with("namaste", "namaste", "Telugu", True, 100.0)
 
     def test_listen_endpoint_returns_feedback_below_threshold(self):
         with (
@@ -484,7 +531,13 @@ class SpeechMatchScoreTests(unittest.TestCase):
         self.assertLess(response.json()["score"], app_module.PASS_THRESHOLD)
         self.assertFalse(response.json()["passed"])
         self.assertEqual(response.json()["feedback"], "Gentle tip")
-        feedback.assert_called_once_with("namaskaaram", "hello", "Hindi", False)
+        self.assertEqual(
+            response.json()["match_percentage"],
+            round(response.json()["score"] * 100, 1),
+        )
+        feedback.assert_called_once_with(
+            "namaskaaram", "hello", "Hindi", False, response.json()["match_percentage"]
+        )
 
 
 if __name__ == "__main__":

@@ -30,9 +30,12 @@ than a prerequisite for beginning.
 4. The learner records a short response; Saaras transcribes it in
    transliteration mode.
 5. The prototype compares the normalized transcript with the lesson's
-   Romanized target. A match at or above 30% reveals the target script.
-6. Every attempt receives a short, encouraging pronunciation cue from
-   Sarvam 105B Conversations. The learner can use Previous and Next to
+   Romanized target and displays the text-match percentage. A match at or
+   above 30% reveals the target script; this is transcript similarity, not
+   acoustic pronunciation accuracy.
+6. Every attempt receives a short, encouraging cue from Sarvam 105B
+   Conversations, which receives the text-match percentage as transcript
+   context. The learner can use Previous and Next to
    navigate at any time; attempts are not capped and phrases do not
    auto-advance. A button can read the feedback aloud in the learner's
    language using Bulbul.
@@ -68,12 +71,14 @@ Bulbul, and checks a recording with Saaras plus a 105B cue that says what
 went right and what to practice next.
 
 The **Learn the scripts** tab pairs common Devanagari and Telugu sound
-families, speaks the target-script letter on hover or selection, and lets
-learners trace and write it from memory. Correct writing checks save learned
-letters on this device. An optional writing check sends the learner's PNG
-to Sarvam Document AI (Sarvam Vision) as a handwritten Parse job. That job
-is asynchronous and the result is a text-recognition practice aid, not a
-handwriting-quality score.
+families, speaks the target-script letter on selection, and lets learners
+trace and write it from memory. Letter audio plays only when a
+learner selects a letter or presses its audio button. Correct writing checks
+save learned letters on this device. An optional writing check sends the
+learner's PNG to Sarvam Document AI (Sarvam Vision) as a handwritten Parse
+job. That job is asynchronous and the result is a text-recognition practice
+aid, not a handwriting-quality score; recognition in another Indic script is
+identified as a script mismatch rather than a writing-quality judgment.
 
 ## Sarvam AI integration
 

@@ -465,12 +465,19 @@ async def listen(
     heard = sarvam_call(sarvam.listen, file.file, target_language)
     score = speech_match_score(heard, target)
     passed = score >= PASS_THRESHOLD
+    match_percentage = round(score * 100, 1)
     feedback = sarvam_call(
-        sarvam.tutor_feedback, target, heard, LANGUAGE_NAMES[mother_tongue], passed
+        sarvam.tutor_feedback,
+        target,
+        heard,
+        LANGUAGE_NAMES[mother_tongue],
+        passed,
+        match_percentage,
     )
     return {
         "heard": heard,
         "score": score,
+        "match_percentage": match_percentage,
         "passed": passed,
         "feedback": feedback,
     }

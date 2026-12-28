@@ -45,14 +45,17 @@ class SarvamClientTests(unittest.TestCase):
             sarvam_client.client.chat, "completions", return_value=response
         ) as completions:
             result = sarvam_client.tutor_feedback(
-                "namaskaaram", "namaskaaram", "Hindi", True
+                "namaskaaram", "namaskaaram", "Hindi", True, 82.4
             )
 
         self.assertEqual(result, "A playful pronunciation cue")
         system_prompt = completions.call_args.kwargs["messages"][0]["content"]
+        user_prompt = completions.call_args.kwargs["messages"][1]["content"]
         self.assertIn("name one specific thing that went right", system_prompt)
         self.assertIn("pronunciation improvement", system_prompt)
         self.assertIn("do not invent what the learner's mouth did", system_prompt)
+        self.assertIn("not acoustic pronunciation accuracy", system_prompt)
+        self.assertIn("text-match score is 82.4%", user_prompt)
 
     def test_translate_uses_native_modern_colloquial_output(self):
         response = SimpleNamespace(translated_text="मेरे पिताजी चिंतित हैं")

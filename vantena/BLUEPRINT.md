@@ -18,11 +18,13 @@ implemented behavior.
   direction. Other language codes exist for experimental on-demand scenario
   translation, but do not have a complete fixed lesson curriculum.
 - **Practice:** target-language audio with Bulbul, microphone capture and
-  Saaras transcription, text-similarity matching, 105B feedback, retries,
+  Saaras transcription, a displayed transcript text-match percentage,
+  105B feedback informed by that percentage, retries,
   phrase navigation, and custom phrase translation/practice.
-- **Script practice:** paired Devanagari/Telugu tiles, letter audio on hover
-  or selection, tracing, optional handwriting recognition through Document
-  AI, and device-local progress for correctly recognized target letters.
+- **Script practice:** paired Devanagari/Telugu tiles, letter audio on
+  selection/press (not hover), tracing, optional handwriting recognition
+  through Document AI, and device-local progress for correctly recognized
+  target letters.
 - **Journey UI:** the airport-inspired journey is the home screen. Routes are
   configured separately for Hindi → Telugu (Delhi to Hyderabad) and Telugu →
   Hindi (Hyderabad to Delhi). They use a schematic map on desktop and a
@@ -352,7 +354,7 @@ desktop map and phone itinerary layouts, the existing three lesson units,
 migrated phrase-level comparison notes, learner-script pronunciation hints,
 language-matched Bulbul voices, Saaras transcription, text-based matching,
 unlimited retries, manual navigation, custom phrase translation/practice,
-script tiles with hover/click audio, device-local writing progress and
+script tiles with selection/press audio, device-local writing progress and
 handwriting recognition, and 105B pronunciation cues with optional Bulbul
 audio playback.
 

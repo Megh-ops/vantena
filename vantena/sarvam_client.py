@@ -119,8 +119,8 @@ def read_handwriting(image_bytes, language_code):
     ).strip()
 
 
-def tutor_feedback(target, heard, mother_tongue_name, passed):
-    """105B Conversations gives a brief pronunciation cue in the learner's language."""
+def tutor_feedback(target, heard, mother_tongue_name, passed, match_percentage):
+    """105B Conversations gives a transcript-aware cue in the learner's language."""
     resp = _client().chat.completions(
         model="sarvam-105b-conversations",
         messages=[
@@ -134,9 +134,12 @@ def tutor_feedback(target, heard, mother_tongue_name, passed):
              "that cannot be inferred from a transcript, and do not invent what the "
              "learner's mouth did. If the transcript is uncertain, say so kindly and "
              "give a modest next step. Avoid 'say it more clearly' and vary your "
-             "wording."},
+             "wording. The provided match percentage compares text transcripts "
+             "only; it is not acoustic pronunciation accuracy. Do not invent or "
+             "change the percentage."},
             {"role": "user", "content":
              f"Learner tried to say: {target}. We heard: {heard}. "
+             f"The transcript text-match score is {match_percentage:g}%. "
              f"The attempt {'meets' if passed else 'does not meet'} the practice threshold. "
              "Say what went right and give one useful next sound to practice."}])
     return resp.choices[0].message.content
