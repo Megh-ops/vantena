@@ -23,13 +23,13 @@ implemented behavior.
   phrase navigation, and custom phrase translation/practice.
 - **Script practice:** paired Devanagari/Telugu tiles, letter audio on
   selection/press (not hover), tracing, optional handwriting recognition
-  through Document AI, and device-local progress for correctly recognized
-  target letters.
+  through Document AI, and device-local progress for recognized target
+  letters, including known Kannada equivalents returned by OCR for Telugu.
 - **Journey UI:** the airport-inspired journey is the home screen. Routes are
   configured separately for Hindi → Telugu (Delhi to Hyderabad) and Telugu →
-  Hindi (Hyderabad to Delhi). They use a schematic map on desktop and a
-  destination list on phones. Only hubs with reviewed phrase content can be
-  played; the other hubs remain visible as coming soon.
+  Hindi (Hyderabad to Delhi). The same schematic map adapts to phone screens,
+  with compact, tappable destination markers. Only hubs with reviewed phrase
+  content can be played; the other hubs remain visible as coming soon.
 - **Progress and rewards:** entering an available lesson issues its
   city-to-city flight ticket before practice. Completing the lesson after
   visiting each phrase stamps that same ticket and saves its lesson/concept
@@ -350,7 +350,7 @@ Implemented: both complete lesson directions, pair-specific Delhi ↔
 Hyderabad airport itineraries, local lesson/concept/speech progress,
 sequential hub unlocks, per-lesson flight tickets, destination and
 speaking-mastery passport stamps, recap/mistake review, the Vee guide,
-desktop map and phone itinerary layouts, the existing three lesson units,
+responsive desktop and phone maps, the existing three lesson units,
 migrated phrase-level comparison notes, learner-script pronunciation hints,
 language-matched Bulbul voices, Saaras transcription, text-based matching,
 unlimited retries, manual navigation, custom phrase translation/practice,

@@ -77,8 +77,9 @@ learner selects a letter or presses its audio button. Correct writing checks
 save learned letters on this device. An optional writing check sends the
 learner's PNG to Sarvam Document AI (Sarvam Vision) as a handwritten Parse
 job. That job is asynchronous and the result is a text-recognition practice
-aid, not a handwriting-quality score; recognition in another Indic script is
-identified as a script mismatch rather than a writing-quality judgment.
+aid, not a handwriting-quality score. For Telugu practice, known Kannada
+counterparts count as close OCR matches and save progress; unrelated letters
+and other script mismatches still need another try.
 
 ## Sarvam AI integration
 

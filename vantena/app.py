@@ -408,6 +408,17 @@ def try_phrase(req: TryPhraseReq):
         "audio_b64": audio,
     }
 
+# For the script-practice letters, paired Kannada glyphs sit 0x80 code points
+# after their Telugu equivalents; accept that common OCR script substitution.
+TELUGU_SCRIPT_PRACTICE_GLYPHS = frozenset(
+    "అఆఇఈఉఊఋఏఐఓఔ"
+    "కఖగఘఙచఛజఝఞటఠడఢణతథదధనపఫబభమయరలవశషసహంః"
+)
+KANNADA_TO_TELUGU_SCRIPT_PRACTICE = {
+    chr(ord(glyph) + 0x80): glyph for glyph in TELUGU_SCRIPT_PRACTICE_GLYPHS
+}
+
+
 @app.post("/api/script-practice/check")
 def check_script_practice(req: ScriptCheckReq):
     expected_range = (
@@ -444,12 +455,23 @@ def check_script_practice(req: ScriptCheckReq):
             if unicodedata.category(character)[0] in {"L", "M"}
         )
 
-    correct = normalize_indic_text(recognized) == normalize_indic_text(
-        req.expected_character
-    )
+    normalized_recognized = normalize_indic_text(recognized)
+    normalized_expected = normalize_indic_text(req.expected_character)
+    exact_match = normalized_recognized == normalized_expected
+    close_match = False
+    if not exact_match and req.language_code == "te-IN":
+        recognized_as_telugu = "".join(
+            KANNADA_TO_TELUGU_SCRIPT_PRACTICE.get(character, character)
+            for character in normalized_recognized
+        )
+        close_match = (
+            recognized_as_telugu == normalized_expected
+            and recognized_as_telugu != normalized_recognized
+        )
     return {
         "recognized_text": recognized,
-        "correct": correct,
+        "correct": exact_match or close_match,
+        "close_match": close_match,
     }
 
 @app.post("/api/listen")

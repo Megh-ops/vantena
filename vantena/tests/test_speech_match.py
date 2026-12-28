@@ -129,7 +129,9 @@ class SpeechMatchScoreTests(unittest.TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(
-            response.json(), {"recognized_text": "क", "correct": True}
+            response.json(), {
+                "recognized_text": "क", "correct": True, "close_match": False
+            }
         )
         read_handwriting.assert_called_once_with(b"\x89PNG\r\n\x1a\npractice", "hi-IN")
 
@@ -168,7 +170,9 @@ class SpeechMatchScoreTests(unittest.TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(
-            response.json(), {"recognized_text": "ख", "correct": False}
+            response.json(), {
+                "recognized_text": "ख", "correct": False, "close_match": False
+            }
         )
 
     def test_script_practice_accepts_exact_telugu_character(self):
@@ -188,13 +192,13 @@ class SpeechMatchScoreTests(unittest.TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(
-            response.json(), {"recognized_text": "అ", "correct": True}
+            response.json(), {"recognized_text": "అ", "correct": True, "close_match": False}
         )
 
-    def test_script_practice_rejects_kannada_lookalike_for_telugu(self):
+    def test_script_practice_accepts_matching_kannada_letter_for_telugu(self):
         image_data = base64.b64encode(b"\x89PNG\r\n\x1a\npractice").decode("ascii")
         with (
-            patch("app.sarvam.read_handwriting", return_value="ಅ"),
+            patch("app.sarvam.read_handwriting", return_value="\u0c96"),
             TestClient(app_module.app) as client,
         ):
             response = client.post(
@@ -202,13 +206,37 @@ class SpeechMatchScoreTests(unittest.TestCase):
                 json={
                     "image_data": f"data:image/png;base64,{image_data}",
                     "language_code": "te-IN",
-                    "expected_character": "అ",
+                    "expected_character": "\u0c16",
                 },
             )
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(
-            response.json(), {"recognized_text": "ಅ", "correct": False}
+            response.json(), {
+                "recognized_text": "\u0c96", "correct": True, "close_match": True
+            }
+        )
+
+    def test_script_practice_does_not_accept_a_different_kannada_letter(self):
+        image_data = base64.b64encode(b"\x89PNG\r\n\x1a\npractice").decode("ascii")
+        with (
+            patch("app.sarvam.read_handwriting", return_value="\u0c95"),
+            TestClient(app_module.app) as client,
+        ):
+            response = client.post(
+                "/api/script-practice/check",
+                json={
+                    "image_data": f"data:image/png;base64,{image_data}",
+                    "language_code": "te-IN",
+                    "expected_character": "\u0c16",
+                },
+            )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.json(), {
+                "recognized_text": "\u0c95", "correct": False, "close_match": False
+            }
         )
 
     def test_languages_endpoint_lists_the_supported_map_languages(self):

@@ -349,8 +349,13 @@ body{background:var(--paper);font-family:"Trebuchet MS","Baloo 2",system-ui,sans
   .route-panel{border-radius:20px;box-shadow:5px 5px 0 rgba(23,57,52,.08)}
   .route-panel-head{padding:17px 15px 12px}.route-panel-head h2{font-size:19px}
   .route-legend{gap:7px;font-size:9px}
-  .route-map{display:none}
-  .mobile-itinerary{display:grid;gap:10px;padding:0 12px 12px}
+  .route-map{display:block;height:clamp(380px,120vw,460px);min-height:0}
+  .route-hub{width:112px;gap:5px;transform:translate(-50px,-50%)}
+  .route-hub[data-side="left"]{transform:translate(calc(-100% + 28px),-50%)}
+  .hub-pin{flex-basis:34px;width:34px;height:34px;border-width:2px;font-size:13px}
+  .hub-copy strong{font-size:11px}
+  .hub-copy small{font-size:8px;letter-spacing:0}
+  .mobile-itinerary{display:none}
   .mobile-hub{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:78px;padding:12px;border:2px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);text-align:left}
   .mobile-hub[data-state="next"]{border-color:var(--ink);background:#fff7dc;box-shadow:0 4px 0 var(--ink)}
   .mobile-hub[data-state="completed"]{border-color:#7aaa83;background:#f2faf1}
@@ -980,7 +985,11 @@ async function checkWriting(){
     });
     if(!response.ok) throw await responseError(response, 'Could not check this writing');
     const result = await response.json();
-    if(typeof result.correct !== 'boolean' || typeof result.recognized_text !== 'string'){
+    if(
+      typeof result.correct !== 'boolean' ||
+      typeof result.close_match !== 'boolean' ||
+      typeof result.recognized_text !== 'string'
+    ){
       throw new Error('Writing check returned an invalid result.');
     }
     if(result.correct){
@@ -993,7 +1002,9 @@ async function checkWriting(){
       );
     }
     status.textContent = result.correct
-      ? `Sarvam read “${result.recognized_text}” — that matches. Progress saved on this device. Nice work!`
+      ? result.close_match
+        ? `Sarvam read “${result.recognized_text}” as the Kannada-script equivalent of Telugu “${glyph}”. That’s close enough for this check—progress is saved on this device.`
+        : `Sarvam read “${result.recognized_text}” — that matches. Progress saved on this device. Nice work!`
       : result.recognized_text
         ? writingMismatchMessage(result.recognized_text, glyph, language)
         : 'Sarvam could not read a clear letter yet. Try a larger, darker stroke.';
