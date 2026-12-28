@@ -63,6 +63,7 @@ h1,h2,h3,p{margin-top:0}
 .node{max-width:700px;margin:18px auto;padding:clamp(22px,5vw,42px);background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow)}
 .node .translit{margin:10px 0 8px;font-size:30px}
 .node .meaning{margin:12px 0 18px;font-size:18px}
+.parallel-note{margin:14px 0;padding:12px 14px;border-left:4px solid var(--saffron);border-radius:0 12px 12px 0;background:#fff7dc;color:#44534c;font-size:14px;line-height:1.5}
 .node .target-script{margin:18px 0;font:34px Georgia,serif}
 .node button{border:1px solid var(--line);background:#fffaf1;border-radius:999px;padding:10px 17px;color:var(--ink);font-weight:700}
 .node button:hover{background:#f3e7d5}
@@ -178,24 +179,140 @@ body{background:var(--paper);font-family:"Trebuchet MS","Baloo 2",system-ui,sans
 .welcome-continue{min-width:180px;min-height:48px;border:2px solid var(--ink);border-radius:999px;background:var(--leaf);color:#fff;font-weight:900;box-shadow:0 5px 0 var(--ink)}
 .welcome-continue:disabled{background:#ecece5;border-color:#b9bbb3;color:#92958f;box-shadow:none}
 
-.map-intro{display:flex;justify-content:space-between;align-items:end;gap:24px;padding:38px 0 22px}
+.map-intro{display:flex;justify-content:space-between;align-items:end;gap:22px;padding:38px 0 22px}
 .map-intro h1{margin:10px 0 8px;font-size:clamp(34px,5vw,48px);line-height:1.02;letter-spacing:-.055em}
 .map-intro p{margin:0;color:var(--muted)}
-.language-picker{display:flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:16px;background:#fff;padding:10px;box-shadow:4px 4px 0 rgba(23,57,52,.10)}
-.language-picker label{font-size:12px;font-weight:900}
-.language-picker select{max-width:130px;border:0;background:#fff7dc;border-radius:8px;padding:9px;color:var(--ink);font-weight:800}
-.city-map{position:relative;height:620px;overflow:hidden;margin-bottom:60px;border:3px solid var(--ink);border-radius:30px;background:#dce9c8;box-shadow:9px 9px 0 rgba(23,57,52,.10)}
-.city-map:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 18%,#f2d98d 0 5%,transparent 5.5%),radial-gradient(circle at 86% 22%,#98bb7a 0 8%,transparent 8.5%),radial-gradient(circle at 18% 82%,#98bb7a 0 7%,transparent 7.5%),repeating-linear-gradient(35deg,transparent 0 42px,rgba(255,255,255,.22) 42px 44px)}
-.map-road{position:absolute;border:3px solid var(--ink);background:#f4c96a;box-shadow:inset 0 0 0 8px #e6ad4f}
-.road-main{width:140%;height:110px;left:-20%;top:255px;transform:rotate(-8deg)}
-.road-side{width:110px;height:620px;right:18%;top:-20px;transform:rotate(24deg)}
-.road-main:after,.road-side:after{content:"";position:absolute;inset:48% 0 auto;border-top:4px dashed #fff8d8}
-.bridge-label{position:absolute;z-index:2;left:50%;top:286px;transform:translate(-50%,-50%) rotate(-8deg);border:2px solid var(--ink);border-radius:8px;background:#fff7dc;padding:7px 12px;font-size:11px;font-weight:900;letter-spacing:.12em}
-.map-stop{position:absolute;z-index:3;width:150px;min-height:112px;border:3px solid var(--ink);border-radius:18px;background:#fff;color:var(--ink);box-shadow:5px 6px 0 rgba(23,57,52,.16);text-align:left;padding:12px;transition:.16s}
-.map-stop:hover{transform:translateY(-4px) rotate(-1deg);box-shadow:8px 10px 0 rgba(23,57,52,.16)}
-.map-stop strong,.map-stop small{display:block}.map-stop strong{font-size:15px}.map-stop small{margin-top:3px;color:var(--muted);font-size:11px}
-.stop-icon{display:grid;place-items:center;width:42px;height:42px;margin-bottom:7px;border:2px solid var(--ink);border-radius:50%;background:var(--saffron);font-size:12px;font-weight:900}
-.stop-sugarcane{left:7%;top:8%;background:#fff3c4}.stop-coconut{left:40%;top:7%;background:#e7f3ef}.stop-vehicles{right:5%;top:21%;background:#f9dcae}.stop-metro{left:10%;bottom:8%;background:#dbe7e8}.stop-hospital{right:25%;bottom:8%;background:#ffe0d6}.stop-school{right:4%;bottom:30%;background:#f1dfb5}
+.map-kicker{display:flex;align-items:center;gap:8px;color:var(--leaf);font-size:12px;font-weight:900;letter-spacing:.11em;text-transform:uppercase}
+.map-kicker span{display:grid;place-items:center;width:29px;height:29px;border:2px solid var(--ink);border-radius:50%;background:var(--saffron);color:var(--ink);font-size:15px;letter-spacing:0}
+.journey-summary{display:flex;gap:9px;flex-shrink:0}
+.summary-pill{min-width:94px;padding:10px 13px;border:2px solid var(--ink);border-radius:15px;background:#fff;box-shadow:0 3px 0 rgba(23,57,52,.08)}
+.summary-pill strong{display:block;font-size:20px;line-height:1}
+.summary-pill span{display:block;margin-top:5px;color:var(--muted);font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.journey-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.72fr);gap:22px;align-items:start;padding:4px 0 70px}
+.route-panel{overflow:hidden;border:2px solid var(--ink);border-radius:25px;background:#fff;box-shadow:8px 8px 0 rgba(23,57,52,.08)}
+.route-panel-head{display:flex;justify-content:space-between;align-items:start;gap:14px;padding:20px 22px 14px}
+.route-panel-head h2{margin:0;font-size:22px;letter-spacing:-.03em}
+.route-panel-head p{margin:5px 0 0;color:var(--muted);font-size:12px}
+.route-legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:10px;font-weight:800}
+.route-legend span{display:flex;align-items:center;gap:5px}
+.legend-dot{width:9px;height:9px;border:2px solid var(--ink);border-radius:50%;background:var(--saffron)}
+.legend-dot.locked{background:#fff}
+.legend-dot.done{background:var(--leaf)}
+.route-map{position:relative;min-height:500px;overflow:hidden;border-top:1px solid var(--line);background-color:#eaf3ef;background-image:radial-gradient(#a8c9bc 1px,transparent 1px);background-size:22px 22px}
+.route-map:before,.route-map:after{position:absolute;content:"";border:1px solid rgba(75,123,101,.18);border-radius:50%;pointer-events:none}
+.route-map:before{width:650px;height:650px;left:-280px;top:-210px}
+.route-map:after{width:800px;height:800px;right:-440px;bottom:-510px}
+.route-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.india-shape{fill:#fff9e6;stroke:#9bbaa8;stroke-width:3}
+.route-line{fill:none;stroke:#577b82;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:3 10}
+.route-hubs{position:absolute;inset:0}
+.route-hub{position:absolute;display:flex;align-items:center;gap:9px;width:160px;padding:4px;border:0;background:transparent;color:var(--ink);text-align:left;transform:translate(-25px,-50%)}
+.route-hub[data-side="left"]{flex-direction:row-reverse;text-align:right;transform:translate(calc(-100% + 25px),-50%)}
+.route-hub[data-state="locked"],.route-hub[data-state="upcoming"]{color:#707873}
+.route-hub:hover:not(:disabled) .hub-pin{transform:rotate(-45deg) scale(1.1);box-shadow:0 0 0 5px #ffc42e55}
+.route-hub:disabled{opacity:1}
+.hub-pin{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border:3px solid var(--ink);border-radius:50% 50% 50% 8px;background:#fff;box-shadow:0 3px 0 rgba(23,57,52,.1);font-size:16px;transform:rotate(-45deg);transition:transform .16s,box-shadow .16s}
+.hub-pin span{transform:rotate(45deg)}
+.route-hub[data-state="next"] .hub-pin{background:var(--saffron)}
+.route-hub[data-state="completed"] .hub-pin{background:#b9e2c6}
+.route-hub[data-state="locked"] .hub-pin,.route-hub[data-state="upcoming"] .hub-pin{background:#fff;border-style:dashed}
+.hub-copy{min-width:0}
+.hub-copy strong{display:block;overflow:hidden;font-size:13px;line-height:1.15;text-overflow:ellipsis}
+.hub-copy small{display:block;margin-top:3px;color:var(--muted);font-size:9px;font-weight:900;letter-spacing:.05em;text-transform:uppercase}
+.mobile-itinerary{display:none}
+.journey-sidebar{display:grid;gap:15px}
+.passport-card,.ticket-card{padding:19px;border:2px solid var(--ink);border-radius:22px;background:#fff;box-shadow:6px 6px 0 rgba(23,57,52,.08)}
+.passport-heading{display:flex;align-items:center;gap:11px}
+.passport-icon{display:grid;place-items:center;width:43px;height:52px;border:2px solid var(--ink);border-radius:10px 10px 14px 14px;background:#b9d1c1;font-size:21px}
+.passport-heading h2,.ticket-card h2{margin:0;font-size:18px}
+.passport-heading p{margin:3px 0 0;color:var(--muted);font-size:11px}
+.collection-count{margin:16px 0 8px;font-size:12px;font-weight:900}
+.stamp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.passport-stamp{display:grid;place-items:center;min-height:72px;padding:7px 4px;border:1px dashed #b5c2b9;border-radius:13px;color:#8a948e;text-align:center}
+.passport-stamp.earned{border:2px solid var(--leaf);background:#eff7ef;color:var(--leaf)}
+.stamp-mark{font-size:19px;line-height:1}
+.passport-stamp small{display:block;margin-top:5px;font-size:9px;font-weight:900}
+.ticket-card{background:#fff7dc}
+.ticket-card h2{margin-bottom:10px}
+.ticket-list{display:grid;gap:8px}
+.flight-ticket{display:flex;align-items:center;gap:9px;padding:9px;border:1px dashed #bda56f;border-radius:12px;background:#fffdf6}
+.flight-ticket>span:first-child{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--saffron);font-size:15px}
+.flight-ticket strong{display:block;font-size:11px}
+.flight-ticket small{display:block;margin-top:2px;color:var(--muted);font-size:9px}
+.empty-collection{margin:0;color:var(--muted);font-size:11px;line-height:1.45}
+.journey-status{min-height:22px;margin:10px 0 0;color:var(--leaf);font-size:12px;font-weight:800}
+.journey-key{margin:12px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
+.journey-available{color:var(--leaf);margin-right:5px}.journey-upcoming{color:#aaa;margin:0 5px 0 15px}
+.guide-card{display:flex;align-items:center;gap:12px;padding:15px;border:2px solid var(--ink);border-radius:20px;background:#e8f4ed;box-shadow:5px 5px 0 rgba(23,57,52,.07)}
+.guide-mascot{flex:0 0 62px;width:62px;height:62px}
+.guide-card strong{display:block;font-size:12px}
+.guide-card p{margin:4px 0 0;color:#586b61;font-size:11px;line-height:1.45}
+.boarding-top{max-width:1040px;margin:0 auto;padding:32px 0 18px}
+.boarding-top .eyebrow{margin-top:24px}
+.boarding-top h1{margin:10px 0 7px;font-size:clamp(32px,5vw,45px);letter-spacing:-.05em}
+.boarding-top p{margin:0;color:var(--muted)}
+.boarding-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(230px,.7fr);gap:22px;align-items:center;max-width:1040px;margin:0 auto 60px}
+.boarding-note{padding:24px;border:2px solid var(--ink);border-radius:22px;background:#e8f4ed;box-shadow:7px 7px 0 rgba(23,57,52,.08)}
+.boarding-note-icon{display:grid;place-items:center;width:43px;height:43px;border:2px solid var(--ink);border-radius:50%;background:var(--saffron);font-size:20px}
+.boarding-note h2{margin:15px 0 7px;font-size:22px}
+.boarding-note p{color:var(--muted);font-size:13px;line-height:1.55}
+.lesson-companion{display:flex;align-items:center;gap:12px;max-width:700px;margin:16px auto;padding:12px 16px;border:2px solid var(--ink);border-radius:18px;background:#fff7dc}
+.lesson-mascot{flex:0 0 58px;width:58px;height:58px}
+.lesson-companion strong{display:block;font-size:12px}
+.lesson-companion p{margin:4px 0 0;color:var(--muted);font-size:12px;line-height:1.45}
+.lesson-ticket{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 104px;min-height:290px;overflow:hidden;border:2px solid var(--ink);border-radius:20px;background:#fffdf6;box-shadow:8px 8px 0 rgba(23,57,52,.1);color:var(--ink)}
+.ticket-main{position:relative;min-width:0;padding:23px 125px 20px 24px}
+.ticket-brand{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:1000;letter-spacing:.1em}
+.ticket-brand-mark{display:grid;place-items:center;width:26px;height:26px;border:2px solid var(--ink);border-radius:50%;background:var(--saffron);font-size:14px}
+.ticket-number{position:absolute;top:24px;right:15px;color:#758078;font-size:9px;font-weight:900;letter-spacing:.08em}
+.ticket-route{display:flex;align-items:center;gap:12px;margin:22px 0 17px}
+.ticket-place small,.ticket-field small{display:block;color:#758078;font-size:9px;font-weight:900;letter-spacing:.1em}
+.ticket-place strong{display:block;margin-top:3px;font-size:20px;letter-spacing:.04em}
+.ticket-arrow{color:var(--leaf);font-size:22px}
+.ticket-title{max-width:205px;margin:0;font:700 25px/1.1 Georgia,serif;letter-spacing:-.025em}
+.ticket-fields{display:grid;grid-template-columns:1.3fr .7fr;gap:14px;max-width:220px;margin-top:15px}
+.ticket-field strong{display:block;margin-top:4px;font-size:12px}
+.ticket-status{display:inline-flex;align-items:center;gap:7px;max-width:210px;margin-top:16px;padding:8px 11px;border:1px solid #b9c9b9;border-radius:999px;background:#eff7ef;color:#336348;font-size:9px;font-weight:1000;letter-spacing:.05em}
+.ticket-status-dot{flex:0 0 7px;width:7px;height:7px;border-radius:50%;background:var(--leaf)}
+.ticket-stub{display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:20px 10px 15px;border-left:2px dashed #b6c8b9;background:#e9f3ed;text-align:center}
+.ticket-stub-mark{display:grid;place-items:center;width:36px;height:36px;border:2px solid var(--ink);border-radius:50%;background:var(--saffron);font-weight:1000}
+.ticket-code{font-size:11px;font-weight:1000;letter-spacing:.12em}
+.ticket-code small{display:block;margin-top:4px;color:var(--muted);font-size:8px;letter-spacing:.05em}
+.ticket-barcode{width:62px;height:34px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px)}
+.ticket-stub-note{color:var(--muted);font-size:8px;font-weight:900;letter-spacing:.06em;line-height:1.3}
+.ticket-stamp,.ticket-stamp-placeholder{position:absolute;right:8px;bottom:40px;display:grid;place-items:center;width:93px;height:93px;border:3px solid var(--rose);border-radius:50%;color:var(--rose);text-align:center;transform:rotate(-12deg)}
+.ticket-stamp:before{position:absolute;inset:5px;border:1px dashed var(--rose);border-radius:50%;content:""}
+.ticket-stamp strong{font-size:12px;line-height:1.05;letter-spacing:.06em}
+.ticket-stamp small{display:block;margin-top:4px;font-size:8px;font-weight:1000;letter-spacing:.08em}
+.ticket-stamp-placeholder{border:2px dashed #b6c8b9;color:#98a69c}
+.ticket-stamp-placeholder strong{font-size:8px;line-height:1.2;letter-spacing:.08em}
+.ticket-compact{grid-template-columns:minmax(0,1fr) 70px;min-height:190px;border-radius:14px;box-shadow:3px 3px 0 rgba(23,57,52,.08)}
+.ticket-compact .ticket-main{padding:12px 70px 12px 12px}
+.ticket-compact .ticket-brand{gap:5px;font-size:8px}
+.ticket-compact .ticket-brand-mark{width:19px;height:19px;font-size:10px}
+.ticket-compact .ticket-number{display:none}
+.ticket-compact .ticket-route{gap:5px;margin:10px 0}
+.ticket-compact .ticket-place small,.ticket-compact .ticket-field small{font-size:7px}
+.ticket-compact .ticket-place strong{font-size:12px}
+.ticket-compact .ticket-arrow{font-size:15px}
+.ticket-compact .ticket-title{max-width:110px;font-size:15px}
+.ticket-compact .ticket-fields{display:none}
+.ticket-compact .ticket-status{max-width:110px;margin-top:9px;padding:5px 7px;font-size:7px;letter-spacing:0}
+.ticket-compact .ticket-stub{padding:12px 4px}
+.ticket-compact .ticket-stub-mark{width:26px;height:26px;font-size:11px}
+.ticket-compact .ticket-code{font-size:8px}
+.ticket-compact .ticket-code small{font-size:6px}
+.ticket-compact .ticket-barcode{width:44px;height:26px}
+.ticket-compact .ticket-stub-note{font-size:6px}
+.ticket-compact .ticket-stamp,.ticket-compact .ticket-stamp-placeholder{right:5px;bottom:24px;width:50px;height:50px;border-width:2px}
+.ticket-compact .ticket-stamp:before{inset:3px}
+.ticket-compact .ticket-stamp strong{font-size:6px}
+.ticket-compact .ticket-stamp small{font-size:5px}
+.ticket-compact .ticket-stamp-placeholder strong{font-size:5px}
+.ticket-compact .ticket-stub{border-left-width:1px}
+.lesson-celebration{max-width:760px;margin:10px auto 0;padding:15px;border:0;border-radius:16px;background:transparent;color:var(--ink);font-weight:800}
+.lesson-celebration .lesson-ticket{max-width:700px;margin:0 auto}
+.lesson-celebration[hidden]{display:none}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 @media(max-width:760px){
@@ -205,39 +322,95 @@ body{background:var(--paper);font-family:"Trebuchet MS","Baloo 2",system-ui,sans
   .unit-card{grid-template-columns:48px 1fr}.unit-action{grid-column:1/-1;width:100%}
   .language-grid{grid-template-columns:1fr 1fr}.welcome-card{padding:24px 16px 28px;border-radius:24px}
   .welcome h1{font-size:34px}.welcome-sub{font-size:14px}
-  .map-intro{align-items:start;flex-direction:column;padding-top:24px}
-  .language-picker{width:100%;justify-content:space-between}
-  .language-picker select{max-width:none;width:38%}
-  .city-map{height:720px}
-  .map-stop{width:135px}.stop-sugarcane{left:4%;top:5%}.stop-coconut{right:4%;top:18%}.stop-vehicles{left:4%;top:34%}.stop-metro{right:4%;top:50%}.stop-hospital{left:4%;bottom:18%}.stop-school{right:4%;bottom:4%}
+  .map-intro{align-items:flex-start;flex-direction:column;padding:24px 0 17px}
+  .journey-summary{width:100%}.summary-pill{flex:1}
+  .journey-layout{grid-template-columns:1fr;gap:16px;padding-bottom:45px}
+  .route-panel{border-radius:20px;box-shadow:5px 5px 0 rgba(23,57,52,.08)}
+  .route-panel-head{padding:17px 15px 12px}.route-panel-head h2{font-size:19px}
+  .route-legend{gap:7px;font-size:9px}
+  .route-map{display:none}
+  .mobile-itinerary{display:grid;gap:10px;padding:0 12px 12px}
+  .mobile-hub{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:78px;padding:12px;border:2px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);text-align:left}
+  .mobile-hub[data-state="next"]{border-color:var(--ink);background:#fff7dc;box-shadow:0 4px 0 var(--ink)}
+  .mobile-hub[data-state="completed"]{border-color:#7aaa83;background:#f2faf1}
+  .mobile-hub[data-state="locked"],.mobile-hub[data-state="upcoming"]{border-style:dashed;background:#f7f8f4;color:#727a75}
+  .mobile-hub-pin{display:grid;place-items:center;width:40px;height:40px;border:2px solid var(--ink);border-radius:50%;background:#fff;font-size:16px}
+  .mobile-hub[data-state="next"] .mobile-hub-pin{background:var(--saffron)}
+  .mobile-hub[data-state="completed"] .mobile-hub-pin{background:#b9e2c6}
+  .mobile-hub-copy strong{display:block;font-size:14px}
+  .mobile-hub-copy small{display:block;margin-top:3px;color:var(--muted);font-size:11px;line-height:1.35}
+  .mobile-hub-state{padding:5px 7px;border-radius:999px;background:#edf0e9;color:#526258;font-size:9px;font-weight:900;white-space:nowrap}
+  .mobile-hub[data-state="next"] .mobile-hub-state{background:var(--leaf);color:#fff}
+  .mobile-hub[data-state="completed"] .mobile-hub-state{background:#d7efdb;color:#23613f}
+  .journey-sidebar{grid-template-columns:1fr}
+  .passport-card,.ticket-card{padding:16px}
+  .lesson-celebration{margin:10px 0}
+  .boarding-top{padding:24px 0 15px}
+  .boarding-top .eyebrow{margin-top:19px}
+  .boarding-layout{grid-template-columns:1fr;gap:15px;margin-bottom:42px}
+  .boarding-note{padding:18px}
+  .boarding-note h2{margin-top:11px}
+  .lesson-companion{margin:12px 0;padding:10px 12px}
+  .lesson-mascot{flex-basis:50px;width:50px;height:50px}
+  .lesson-ticket{grid-template-columns:minmax(0,1fr) 70px;min-height:290px}
+  .ticket-main{padding:18px 92px 16px 15px}
+  .ticket-number{top:18px;right:11px;font-size:7px}
+  .ticket-route{align-items:flex-start;flex-direction:column;gap:3px;margin:12px 0}
+  .ticket-arrow{font-size:14px;line-height:12px;transform:rotate(90deg)}
+  .ticket-place strong{font-size:14px}
+  .ticket-place small,.ticket-field small{font-size:7px}
+  .ticket-title{max-width:95px;font-size:18px}
+  .ticket-fields{grid-template-columns:1fr;gap:6px;max-width:100px;margin-top:8px}
+  .ticket-field strong{font-size:10px}
+  .ticket-status{max-width:100px;margin-top:8px;padding:6px 7px;font-size:7px;letter-spacing:0}
+  .ticket-stub{padding:16px 4px}
+  .ticket-stub-mark{width:29px;height:29px;font-size:12px}
+  .ticket-code{font-size:8px}
+  .ticket-code small{font-size:6px}
+  .ticket-barcode{width:44px;height:29px}
+  .ticket-stub-note{font-size:6px}
+  .ticket-stamp,.ticket-stamp-placeholder{right:8px;bottom:30px;width:62px;height:62px}
+  .ticket-stamp strong{font-size:7px}
+  .ticket-stamp small{font-size:6px}
+  .ticket-stamp-placeholder strong{font-size:6px}
+  .ticket-compact{grid-template-columns:minmax(0,1fr) 58px;min-height:165px}
+  .ticket-compact .ticket-main{padding:10px 64px 10px 9px}
+  .ticket-compact .ticket-brand{font-size:7px}
+  .ticket-compact .ticket-route{align-items:center;flex-direction:row;gap:4px;margin:8px 0}
+  .ticket-compact .ticket-arrow{font-size:12px;transform:none}
+  .ticket-compact .ticket-place strong{font-size:10px}
+  .ticket-compact .ticket-title{max-width:90px;font-size:12px}
+  .ticket-compact .ticket-status{max-width:90px;margin-top:7px;padding:4px 5px;font-size:6px}
+  .ticket-compact .ticket-stub{padding:10px 3px}
+  .ticket-compact .ticket-stub-mark{width:22px;height:22px;font-size:9px}
+  .ticket-compact .ticket-code{font-size:6px}
+  .ticket-compact .ticket-code small{font-size:5px}
+  .ticket-compact .ticket-barcode{width:34px;height:22px}
+  .ticket-compact .ticket-stamp,.ticket-compact .ticket-stamp-placeholder{right:4px;bottom:20px;width:46px;height:46px}
+  .ticket-compact .ticket-stamp strong{font-size:5px}
+  .ticket-compact .ticket-stamp small{font-size:4px}
+  .ticket-compact .ticket-stamp-placeholder strong{font-size:4px}
+}
+@media(min-width:761px) and (max-width:980px){
+  .journey-layout{grid-template-columns:1fr}
+  .journey-sidebar{grid-template-columns:1fr 1fr}
 }
 </style></head><body>
 <section id="welcome" class="welcome" aria-label="Choose your learning language" hidden>
   <div class="welcome-card">
     <div class="welcome-brand"><span class="welcome-brand-icon" aria-hidden="true">व</span>vantena</div>
     <div class="welcome-progress" aria-label="Step 1 of 2"><span class="active"></span><span></span></div>
-    <h1>Learn the words for your next ride.</h1>
-    <p class="welcome-sub">Choose the language you already know. We’ll bridge to the one you want to learn.</p>
-    <div class="language-grid" role="radiogroup" aria-label="Your familiar language">
-      <button class="language-option" type="button" role="radio" aria-checked="false" data-language="hi-IN"><strong>हिन्दी</strong><span>Hindi</span></button>
-      <button class="language-option" type="button" role="radio" aria-checked="false" data-language="te-IN"><strong>తెలుగు</strong><span>Telugu</span></button>
-      <button class="language-option" type="button" role="radio" aria-checked="false" data-language="ta-IN"><strong>தமிழ்</strong><span>Tamil</span></button>
-      <button class="language-option" type="button" role="radio" aria-checked="false" data-language="kn-IN"><strong>ಕನ್ನಡ</strong><span>Kannada</span></button>
-      <button class="language-option" type="button" role="radio" aria-checked="false" data-language="bn-IN"><strong>বাংলা</strong><span>Bengali</span></button>
-      <button class="language-option" type="button" role="radio" aria-checked="false" data-language="mr-IN"><strong>मराठी</strong><span>Marathi</span></button>
-      <button class="language-option" type="button" role="radio" aria-checked="false" data-language="gu-IN"><strong>ગુજરાતી</strong><span>Gujarati</span></button>
-      <button class="language-option" type="button" role="radio" aria-checked="false" data-language="ml-IN"><strong>മലയാളം</strong><span>Malayalam</span></button>
-      <button class="language-option" type="button" role="radio" aria-checked="false" data-language="od-IN"><strong>ଓଡ଼ିଆ</strong><span>Odia</span></button>
-      <button class="language-option" type="button" role="radio" aria-checked="false" data-language="ur-IN"><strong>اردو</strong><span>Urdu</span></button>
-    </div>
+    <h1>Choose your language. Find your first destination.</h1>
+    <p class="welcome-sub">Follow a route made for your language pair, collect lesson tickets, and build your passport one phrase at a time.</p>
+    <div id="language-grid" class="language-grid" role="radiogroup" aria-label="Choose a complete lesson language pair"></div>
     <button id="welcome-continue" class="welcome-continue" type="button" disabled>Continue</button>
   </div>
 </section>
 <div class="shell">
 <header class="topbar">
-  <a class="brand" href="#" aria-label="Vantena home" onclick="showPath();return false">
+  <a class="brand" href="#" aria-label="Vantena home" onclick="showJourney();return false">
     <span class="brand-mark" aria-hidden="true">
-      <svg viewBox="0 0 36 36" width="28" height="28"><path d="M5 25h26M8 24c0-7 4-12 10-12s10 5 10 12M12 25V17m12 8V17" fill="none" stroke="#fff9e9" stroke-width="2.7" stroke-linecap="round"/><circle cx="18" cy="8" r="2" fill="#fff9e9"/></svg>
+      <svg viewBox="0 0 36 36" width="28" height="28"><path d="M18 3 22 15l10 5v4l-10-2-2 9-3-1-1-8-8 3-2-2 8-7-2-12z" fill="#fff9e9"/></svg>
     </span>vantena
   </a>
   <div class="top-actions">
@@ -246,12 +419,12 @@ body{background:var(--paper);font-family:"Trebuchet MS","Baloo 2",system-ui,sans
   </div>
 </header>
 <nav class="main-tabs" aria-label="Learning sections" role="tablist">
-  <button class="main-tab" id="path-tab" type="button" role="tab" aria-controls="path-view" aria-selected="true" onclick="setMainTab('path')">Learning path</button>
-  <button class="main-tab" id="map-tab" type="button" role="tab" aria-controls="map-view" aria-selected="false" onclick="setMainTab('map')">City map</button>
+  <button class="main-tab" id="map-tab" type="button" role="tab" aria-controls="map-view" aria-selected="true" onclick="setMainTab('map')">Journey</button>
+  <button class="main-tab" id="path-tab" type="button" role="tab" aria-controls="path-view" aria-selected="false" onclick="setMainTab('path')">Lesson library</button>
   <button class="main-tab" id="script-tab" type="button" role="tab" aria-controls="script-view" aria-selected="false" onclick="setMainTab('script')">Learn the scripts</button>
 </nav>
 <main>
-<section id="path-view" class="view" role="tabpanel" aria-labelledby="path-tab">
+<section id="path-view" class="view" role="tabpanel" aria-labelledby="path-tab" hidden>
   <div class="hero">
     <div>
       <div class="eyebrow">A little language, a little every day</div>
@@ -284,9 +457,9 @@ body{background:var(--paper);font-family:"Trebuchet MS","Baloo 2",system-ui,sans
   </div>
   <div class="ornament" aria-hidden="true"></div>
   <div class="journey-layout">
-    <section aria-labelledby="journey-heading">
+    <section aria-labelledby="lesson-library-heading">
       <div class="journey-title">
-        <h2 id="journey-heading">Your learning path</h2>
+        <h2 id="lesson-library-heading">Your learning path</h2>
         <p id="path-subtitle">A few useful words at a time</p>
       </div>
       <div id="path-units" class="path-list" aria-live="polite"></div>
@@ -317,55 +490,68 @@ body{background:var(--paper);font-family:"Trebuchet MS","Baloo 2",system-ui,sans
     </aside>
   </div>
 </section>
-<section id="map-view" class="view" role="tabpanel" aria-labelledby="map-tab" hidden>
+<section id="map-view" class="view" role="tabpanel" aria-labelledby="map-tab">
   <header class="map-intro">
     <div>
-      <div class="eyebrow">Scenario route</div>
-      <h1>Start with a place. Learn what to say.</h1>
-      <p>Tap a stop on the road map to practice phrases for that real-life moment.</p>
+      <div class="map-kicker"><span aria-hidden="true">✈</span> Your language journey</div>
+      <h1 id="journey-heading">Your next destination</h1>
+      <p id="journey-subtitle">A route shaped around the language you’re learning.</p>
     </div>
-    <div class="language-picker">
-      <label for="mother-language">I speak</label>
-      <select id="mother-language"></select>
-      <span aria-hidden="true">→</span>
-      <label for="target-language" class="sr-only">Learning</label>
-      <select id="target-language"></select>
+    <div class="journey-summary" aria-label="Journey rewards">
+      <div class="summary-pill"><strong id="ticket-total">0</strong><span>Flight tickets</span></div>
+      <div class="summary-pill"><strong id="stamp-total">0</strong><span>Passport stamps</span></div>
     </div>
   </header>
-  <div class="city-map" aria-label="Map of scenario stops">
-    <div class="map-road road-main"></div>
-    <div class="map-road road-side"></div>
-    <div class="bridge-label">VANTENA BRIDGE</div>
-    <button class="map-stop stop-sugarcane" type="button" data-scenario="sugarcane">
-      <span class="stop-icon" aria-hidden="true">SC</span>
-      <strong>Sugarcane</strong>
-      <small>Order a glass</small>
-    </button>
-    <button class="map-stop stop-coconut" type="button" data-scenario="coconut">
-      <span class="stop-icon" aria-hidden="true">CW</span>
-      <strong>Coconut water</strong>
-      <small>Fresh on the road</small>
-    </button>
-    <button class="map-stop stop-vehicles" type="button" data-scenario="vehicles">
-      <span class="stop-icon" aria-hidden="true">RC</span>
-      <strong>Cab &amp; auto</strong>
-      <small>Ask for a ride</small>
-    </button>
-    <button class="map-stop stop-metro" type="button" data-scenario="metro">
-      <span class="stop-icon" aria-hidden="true">M</span>
-      <strong>Metro</strong>
-      <small>Tickets &amp; platforms</small>
-    </button>
-    <button class="map-stop stop-hospital" type="button" data-scenario="hospital">
-      <span class="stop-icon" aria-hidden="true">H</span>
-      <strong>Hospital</strong>
-      <small>Find urgent help</small>
-    </button>
-    <button class="map-stop stop-school" type="button" data-scenario="school">
-      <span class="stop-icon" aria-hidden="true">S</span>
-      <strong>School</strong>
-      <small>Ask for directions</small>
-    </button>
+  <div class="journey-layout">
+    <section class="route-panel" aria-labelledby="route-panel-title">
+      <div class="route-panel-head">
+        <div>
+          <h2 id="route-panel-title">Your itinerary</h2>
+          <p id="route-pair-label"></p>
+        </div>
+        <div class="route-legend" aria-label="Route status legend">
+          <span><i class="legend-dot done" aria-hidden="true"></i>Completed</span>
+          <span><i class="legend-dot" aria-hidden="true"></i>Next</span>
+          <span><i class="legend-dot locked" aria-hidden="true"></i>Upcoming</span>
+        </div>
+      </div>
+      <div id="route-map" class="route-map" aria-label="Illustrative map of your learning journey">
+        <svg class="route-art" viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true">
+          <path class="india-shape" d="M468 38 520 45 558 29 600 42 633 65 681 72 706 102 686 134 705 160 684 197 701 226 674 258 658 300 636 347 617 390 594 441 574 478 548 443 536 407 514 370 491 335 472 298 458 259 442 224 448 188 432 154 440 118 425 88Z"/>
+          <polyline id="route-line" class="route-line" points=""/>
+        </svg>
+        <div id="route-hubs" class="route-hubs"></div>
+      </div>
+      <div id="mobile-itinerary" class="mobile-itinerary" aria-label="Journey destinations"></div>
+      <div id="journey-status" class="journey-status" role="status" aria-live="polite"></div>
+      <div class="journey-key"><span class="journey-available">●</span> Reviewed lesson content <span class="journey-upcoming">●</span> More lesson content is being prepared</div>
+    </section>
+    <aside class="journey-sidebar" aria-label="Your travel collection">
+      <section class="guide-card" aria-label="Vee, your travel buddy">
+        <svg class="guide-mascot" viewBox="0 0 80 80" role="img" aria-label="Vee the green travel bird">
+          <circle cx="40" cy="40" r="36" fill="#dff1e8" stroke="#173934" stroke-width="3"/>
+          <path d="M22 44c0-15 9-25 23-25 12 0 20 9 20 21 0 13-9 22-24 22-11 0-19-7-19-18Z" fill="#0a7a5a" stroke="#173934" stroke-width="3"/>
+          <path d="m51 37 17 5-16 7" fill="#ffc42e" stroke="#173934" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="50" cy="34" r="3" fill="#fff"/>
+          <circle cx="51" cy="34" r="1.5" fill="#173934"/>
+          <path d="M28 42c8 2 12 8 13 16" fill="none" stroke="#8fd0aa" stroke-width="5" stroke-linecap="round"/>
+          <path d="m24 19 3-10 8 8" fill="#ffc42e" stroke="#173934" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+        <div><strong>Vee · your travel buddy</strong><p id="guide-message">Choose your first destination and let’s practice a few useful phrases.</p></div>
+      </section>
+      <section class="passport-card" aria-labelledby="passport-title">
+        <div class="passport-heading">
+          <div class="passport-icon" aria-hidden="true">▤</div>
+          <div><h2 id="passport-title">My passport</h2><p id="passport-pair"></p></div>
+        </div>
+        <div id="passport-count" class="collection-count"></div>
+        <div id="passport-stamps" class="stamp-grid" aria-live="polite"></div>
+      </section>
+      <section class="ticket-card" aria-labelledby="tickets-title">
+        <h2 id="tickets-title">Flight tickets</h2>
+        <div id="flight-tickets" class="ticket-list" aria-live="polite"></div>
+      </section>
+    </aside>
   </div>
 </section>
 <section id="script-view" class="view" role="tabpanel" aria-labelledby="script-tab" hidden>
@@ -410,32 +596,78 @@ body{background:var(--paper);font-family:"Trebuchet MS","Baloo 2",system-ui,sans
     </div>
   </section>
 </section>
+<section id="boarding-view" class="view" role="tabpanel" aria-labelledby="boarding-heading" hidden>
+  <header class="boarding-top">
+    <button class="quiet-button" type="button" onclick="returnFromBoarding()">← Back to journey</button>
+    <div id="boarding-eyebrow" class="eyebrow"></div>
+    <h1 id="boarding-heading"></h1>
+    <p id="boarding-subtitle"></p>
+  </header>
+  <div class="boarding-layout">
+    <div id="boarding-ticket"></div>
+    <aside class="boarding-note">
+      <div class="boarding-note-icon" aria-hidden="true">✈</div>
+      <h2 id="boarding-note-heading"></h2>
+      <p id="boarding-message"></p>
+      <button id="board-lesson" class="primary-button" type="button" onclick="beginJourneyLesson()">Start lesson →</button>
+    </aside>
+  </div>
+</section>
 <section id="lesson-view" class="view" role="tabpanel" aria-labelledby="path-tab" hidden>
   <div class="lesson-top">
     <div>
-      <button class="quiet-button" onclick="showPath()">← Learning path</button>
+      <button class="quiet-button" onclick="returnFromLesson()">← Back</button>
       <h2 id="unit-heading"></h2>
       <p id="progress" aria-live="polite"></p>
     </div>
     <div class="lesson-meter" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span id="lesson-meter-fill"></span></div>
   </div>
+  <div class="lesson-companion">
+    <svg viewBox="0 0 80 80" class="lesson-mascot" role="img" aria-label="Ollie the ostrich, your lesson buddy">
+      <circle cx="40" cy="40" r="37" fill="#fff2c3" stroke="#173934" stroke-width="3"/>
+      <ellipse cx="32" cy="55" rx="20" ry="12" fill="#c66c56" stroke="#173934" stroke-width="3"/>
+      <path d="M37 50c2-10 2-17 5-24" fill="none" stroke="#c66c56" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="44" cy="21" r="10" fill="#c66c56" stroke="#173934" stroke-width="3"/>
+      <path d="m51 20 14 5-13 5" fill="#ffc42e" stroke="#173934" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="47" cy="18" r="2" fill="#173934"/>
+      <path d="M23 66 19 74m18-8 1 8m-19 0h8m7 0h8" fill="none" stroke="#173934" stroke-width="3" stroke-linecap="round"/>
+      <path d="M17 51c6-11 17-11 23-3-7 6-15 8-23 3Z" fill="#e99a7c" stroke="#173934" stroke-width="2"/>
+    </svg>
+    <div><strong>Ollie the ostrich · your lesson buddy</strong><p id="lesson-mascot-message">Let’s take these phrases one at a time.</p></div>
+  </div>
+  <div id="lesson-celebration" class="lesson-celebration" role="status" aria-live="polite" hidden></div>
   <div id="nodes"></div>
   <div class="lesson-footer">
     <span id="finish-note" class="finish-note" aria-live="polite"></span>
-    <button id="finish-button" class="primary-button" onclick="showPath()" hidden>Back to your path</button>
+    <button id="finish-button" class="primary-button" onclick="finishLesson()" hidden>Complete lesson</button>
   </div>
 </section>
 </main></div>
 <script>
 let LESSONS;
 let OWN_PHRASE;
+let LESSON_PAIRS = [];
 let lessonNodes = [];
+let activeLessonNodes = [];
 let nodeCards = [];
 let currentNodeIndex = 0;
 let activeUnitIndex = 0;
 let activeUnitNodes = [];
+let activeUnitTitle = '';
+let activeFromJourney = false;
+let activeLessonId = '';
+let pendingHub = null;
+let visitedConceptIds = new Set();
+let pairProgress = {
+  completedLessonIds: [],
+  completedConceptIds: [],
+  flightTickets: [],
+  passportStamps: [],
+  lastPracticeDate: null
+};
 let activeScriptTile;
 let hasWriting = false;
+const PROGRESS_STORAGE_KEY = 'vantena-journey-progress-v1';
 const SCRIPT_TILES = [
   {group:'vowels',deva:'अ',telugu:'అ',sound:'a'},
   {group:'vowels',deva:'आ',telugu:'ఆ',sound:'ā'},
@@ -500,6 +732,7 @@ function setMainTab(tab){
   const showMapTab = tab === 'map';
   document.getElementById('path-view').hidden = !showPathTab;
   document.getElementById('lesson-view').hidden = true;
+  document.getElementById('boarding-view').hidden = true;
   document.getElementById('map-view').hidden = !showMapTab;
   document.getElementById('script-view').hidden = tab !== 'script';
   document.getElementById('path-tab').setAttribute('aria-selected', String(showPathTab));
@@ -666,10 +899,406 @@ async function checkWriting(){
   }
 }
 
-async function load(target='te-IN'){
-  const response = await fetch(`/api/lessons?target=${encodeURIComponent(target)}`);
+function readProgressStore(){
+  const raw = localStorage.getItem(PROGRESS_STORAGE_KEY);
+  if(!raw) return {};
+  const store = JSON.parse(raw);
+  if(!store || typeof store !== 'object' || Array.isArray(store)) {
+    throw new Error('Saved journey progress is invalid. Clear this site’s saved data to start fresh.');
+  }
+  return store;
+}
+
+function loadPairProgress(motherTongue, target){
+  const store = readProgressStore();
+  const saved = store[`${motherTongue}:${target}`] || {};
+  if(!saved || typeof saved !== 'object' || Array.isArray(saved)) {
+    throw new Error('Saved journey progress is invalid. Clear this site’s saved data to start fresh.');
+  }
+  const stringList = key => {
+    const value = saved[key] ?? [];
+    if(!Array.isArray(value) || value.some(item => typeof item !== 'string')) {
+      throw new Error('Saved journey progress is invalid. Clear this site’s saved data to start fresh.');
+    }
+    return [...new Set(value)];
+  };
+  const passportStampList = () => {
+    const value = saved.passportStamps ?? [];
+    if(!Array.isArray(value) || value.some(item =>
+      !item || typeof item !== 'object' ||
+      typeof item.lessonId !== 'string' ||
+      typeof item.city !== 'string' ||
+      typeof item.title !== 'string' ||
+      typeof item.earnedAt !== 'string'
+    )) {
+      throw new Error('Saved journey rewards are invalid. Clear this site’s saved data to start fresh.');
+    }
+    return value;
+  };
+  const flightTicketList = () => {
+    const value = saved.flightTickets ?? [];
+    if(!Array.isArray(value)) {
+      throw new Error('Saved journey tickets are invalid. Clear this site’s saved data to start fresh.');
+    }
+    return value.map(ticket => {
+      if(
+        !ticket || typeof ticket !== 'object' ||
+        typeof ticket.lessonId !== 'string' ||
+        typeof ticket.city !== 'string' ||
+        typeof ticket.title !== 'string' ||
+        (ticket.status !== undefined && !['ready', 'complete'].includes(ticket.status)) ||
+        (ticket.issuedAt !== undefined && typeof ticket.issuedAt !== 'string') ||
+        (ticket.earnedAt !== undefined && typeof ticket.earnedAt !== 'string')
+      ) {
+        throw new Error('Saved journey tickets are invalid. Clear this site’s saved data to start fresh.');
+      }
+      const hub = LESSONS.journey.hubs.find(item => item.lesson_id === ticket.lessonId);
+      if(!hub) {
+        throw new Error('A saved ticket is not part of this itinerary. Clear this site’s saved data to start fresh.');
+      }
+      const routePosition = LESSONS.journey.hubs.indexOf(hub);
+      const nextHub = LESSONS.journey.hubs[routePosition + 1];
+      const legacyCompletedAt = ticket.earnedAt || null;
+      const status = ticket.status || 'complete';
+      return {
+        lessonId: ticket.lessonId,
+        city: ticket.city,
+        title: ticket.title,
+        origin: ticket.origin || hub.city,
+        destination: ticket.destination || nextHub?.city || LESSONS.journey.destination,
+        ticketCode: ticket.ticketCode || `VNT-${String(routePosition + 1).padStart(3, '0')}`,
+        phraseCount: ticket.phraseCount || hub.concept_ids.length,
+        status,
+        issuedAt: ticket.issuedAt || legacyCompletedAt || new Date().toISOString(),
+        completedAt: ticket.completedAt || legacyCompletedAt
+      };
+    });
+  };
+  if(saved.lastPracticeDate != null && typeof saved.lastPracticeDate !== 'string') {
+    throw new Error('Saved journey progress is invalid. Clear this site’s saved data to start fresh.');
+  }
+  return {
+    completedLessonIds: stringList('completedLessonIds'),
+    completedConceptIds: stringList('completedConceptIds'),
+    flightTickets: flightTicketList(),
+    passportStamps: passportStampList(),
+    lastPracticeDate: saved.lastPracticeDate || null
+  };
+}
+
+function savePairProgress(nextProgress){
+  const store = readProgressStore();
+  store[`${LESSONS.mother_tongue}:${LESSONS.target}`] = nextProgress;
+  localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(store));
+  pairProgress = nextProgress;
+}
+
+function makeTicketForHub(hub){
+  const routePosition = LESSONS.journey.hubs.indexOf(hub);
+  const nextHub = LESSONS.journey.hubs[routePosition + 1];
+  return {
+    lessonId: hub.lesson_id,
+    city: hub.city,
+    title: hub.title,
+    origin: hub.city,
+    destination: nextHub?.city || LESSONS.journey.destination,
+    ticketCode: `VNT-${String(routePosition + 1).padStart(3, '0')}`,
+    phraseCount: hub.concept_ids.length,
+    status: 'ready',
+    issuedAt: new Date().toISOString(),
+    completedAt: null
+  };
+}
+
+function createTicketElement(ticket, compact=false){
+  const complete = ticket.status === 'complete';
+  const ticketElement = document.createElement('article');
+  ticketElement.className =
+    `lesson-ticket${compact ? ' ticket-compact' : ''}${complete ? ' is-complete' : ''}`;
+  ticketElement.setAttribute(
+    'aria-label',
+    `${complete ? 'Completed' : 'Ready'} ticket from ${ticket.origin} to ${ticket.destination} for ${ticket.title}`
+  );
+  const main = document.createElement('div');
+  main.className = 'ticket-main';
+  const brand = document.createElement('div');
+  brand.className = 'ticket-brand';
+  const brandMark = document.createElement('span');
+  brandMark.className = 'ticket-brand-mark';
+  brandMark.setAttribute('aria-hidden', 'true');
+  brandMark.textContent = '✈';
+  brand.append(brandMark, document.createTextNode('VANTENA JOURNEY PASS'));
+  const number = document.createElement('span');
+  number.className = 'ticket-number';
+  number.textContent = `LESSON TICKET · ${ticket.ticketCode.split('-')[1]}`;
+
+  const route = document.createElement('div');
+  route.className = 'ticket-route';
+  for(const [index, city] of [ticket.origin, ticket.destination].entries()){
+    if(index) {
+      const arrow = document.createElement('span');
+      arrow.className = 'ticket-arrow';
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.textContent = '→';
+      route.appendChild(arrow);
+    }
+    const place = document.createElement('span');
+    place.className = 'ticket-place';
+    const direction = document.createElement('small');
+    direction.textContent = index ? 'TO' : 'FROM';
+    const placeName = document.createElement('strong');
+    placeName.textContent = city.toUpperCase();
+    place.append(direction, placeName);
+    route.appendChild(place);
+  }
+
+  const title = document.createElement('h2');
+  title.className = 'ticket-title';
+  title.textContent = ticket.title;
+  const fields = document.createElement('div');
+  fields.className = 'ticket-fields';
+  const pairField = document.createElement('div');
+  pairField.className = 'ticket-field';
+  const pairLabel = document.createElement('small');
+  pairLabel.textContent = 'LANGUAGE BRIDGE';
+  const pairValue = document.createElement('strong');
+  pairValue.textContent = `${LESSONS.mother_tongue_name} → ${LESSONS.target_name}`;
+  pairField.append(pairLabel, pairValue);
+  const unitField = document.createElement('div');
+  unitField.className = 'ticket-field';
+  const unitLabel = document.createElement('small');
+  unitLabel.textContent = 'UNIT';
+  const unitValue = document.createElement('strong');
+  unitValue.textContent =
+    `${ticket.ticketCode.split('-')[1]} · ${ticket.phraseCount} PHRASES`;
+  unitField.append(unitLabel, unitValue);
+  fields.append(pairField, unitField);
+
+  const status = document.createElement('div');
+  status.className = 'ticket-status';
+  const statusDot = document.createElement('span');
+  statusDot.className = 'ticket-status-dot';
+  statusDot.setAttribute('aria-hidden', 'true');
+  status.append(
+    statusDot,
+    document.createTextNode(complete ? 'JOURNEY COMPLETE' : 'TICKET ISSUED · START LESSON')
+  );
+  main.append(brand, number, route, title, fields, status);
+  if(complete){
+    const stamp = document.createElement('div');
+    stamp.className = 'ticket-stamp';
+    const stampText = document.createElement('strong');
+    stampText.append(document.createTextNode('UNIT'), document.createElement('br'));
+    stampText.append(document.createTextNode('COMPLETE'));
+    const stampDetail = document.createElement('small');
+    stampDetail.textContent = `✓ ${ticket.ticketCode.split('-')[1]} ✓`;
+    stampText.appendChild(stampDetail);
+    stamp.appendChild(stampText);
+    main.appendChild(stamp);
+  } else {
+    const placeholder = document.createElement('div');
+    placeholder.className = 'ticket-stamp-placeholder';
+    const placeholderText = document.createElement('strong');
+    placeholderText.append(
+      document.createTextNode('STAMP'),
+      document.createElement('br'),
+      document.createTextNode('AFTER'),
+      document.createElement('br'),
+      document.createTextNode('LESSON')
+    );
+    placeholder.appendChild(placeholderText);
+    main.appendChild(placeholder);
+  }
+
+  const stub = document.createElement('aside');
+  stub.className = 'ticket-stub';
+  const stubMark = document.createElement('span');
+  stubMark.className = 'ticket-stub-mark';
+  stubMark.textContent = 'V';
+  const code = document.createElement('div');
+  code.className = 'ticket-code';
+  code.appendChild(document.createTextNode(ticket.ticketCode));
+  const routeText = document.createElement('small');
+  routeText.textContent = `${ticket.origin} → ${ticket.destination}`;
+  code.appendChild(routeText);
+  const barcode = document.createElement('span');
+  barcode.className = 'ticket-barcode';
+  barcode.setAttribute('aria-hidden', 'true');
+  const stubNote = document.createElement('span');
+  stubNote.className = 'ticket-stub-note';
+  stubNote.textContent = 'KEEP THIS JOURNEY PASS';
+  stub.append(stubMark, code, barcode, stubNote);
+  ticketElement.append(main, stub);
+  return ticketElement;
+}
+
+function renderRewards(){
+  const hubs = LESSONS.journey.hubs.filter(hub => hub.available);
+  const completedLessons = new Set(pairProgress.completedLessonIds);
+  const stamps = document.getElementById('passport-stamps');
+  stamps.replaceChildren();
+  for(const hub of hubs){
+    const earned = completedLessons.has(hub.lesson_id);
+    const stamp = document.createElement('div');
+    stamp.className = `passport-stamp${earned ? ' earned' : ''}`;
+    stamp.setAttribute('aria-label', `${hub.city} passport stamp ${earned ? 'earned' : 'not yet earned'}`);
+    const mark = document.createElement('span');
+    mark.className = 'stamp-mark';
+    mark.setAttribute('aria-hidden', 'true');
+    mark.textContent = earned ? '✓' : '·';
+    const label = document.createElement('small');
+    label.textContent = hub.city;
+    stamp.append(mark, label);
+    stamps.appendChild(stamp);
+  }
+  const earnedCount = hubs.filter(hub => completedLessons.has(hub.lesson_id)).length;
+  document.getElementById('passport-count').textContent =
+    `${earnedCount} of ${hubs.length} destination stamps earned`;
+  document.getElementById('passport-pair').textContent =
+    `${LESSONS.mother_tongue_name} → ${LESSONS.target_name}`;
+  document.getElementById('ticket-total').textContent =
+    String(pairProgress.flightTickets.length);
+  document.getElementById('stamp-total').textContent =
+    String(pairProgress.passportStamps.length);
+
+  const ticketList = document.getElementById('flight-tickets');
+  ticketList.replaceChildren();
+  if(!pairProgress.flightTickets.length){
+    const empty = document.createElement('p');
+    empty.className = 'empty-collection';
+    empty.textContent = 'Choose a lesson to receive your first flight ticket.';
+    ticketList.appendChild(empty);
+    return;
+  }
+  for(const ticket of [...pairProgress.flightTickets].reverse()){
+    ticketList.appendChild(createTicketElement(ticket, true));
+  }
+}
+
+function getNextPlayableHub(){
+  const completedLessons = new Set(pairProgress.completedLessonIds);
+  return LESSONS.journey.hubs.find(hub =>
+    hub.available && !completedLessons.has(hub.lesson_id)
+  ) || null;
+}
+
+function getHubState(hub){
+  if(!hub.available) return 'upcoming';
+  if(pairProgress.completedLessonIds.includes(hub.lesson_id)) return 'completed';
+  return getNextPlayableHub()?.lesson_id === hub.lesson_id ? 'next' : 'locked';
+}
+
+function getHubStateLabel(state){
+  return {
+    completed: 'Completed',
+    next: 'Next stop',
+    locked: 'Locked',
+    upcoming: 'Coming soon'
+  }[state];
+}
+
+function createHubPin(state, index){
+  const pin = document.createElement('span');
+  pin.className = 'hub-pin';
+  pin.setAttribute('aria-hidden', 'true');
+  const symbol = document.createElement('span');
+  symbol.textContent = state === 'completed' ? '✓' : index === 0 ? '✈' : '•';
+  pin.appendChild(symbol);
+  return pin;
+}
+
+function renderJourney(){
+  const route = LESSONS.journey;
+  const hubs = route.hubs;
+  const nextHub = getNextPlayableHub();
+  const routeTitle = `${route.origin} → ${route.destination}`;
+  document.getElementById('journey-heading').textContent =
+    nextHub ? `Next stop: ${nextHub.city}` : 'Journey lessons complete';
+  document.getElementById('journey-subtitle').textContent =
+    nextHub
+      ? `${routeTitle} · Learn ${LESSONS.target_name} one destination at a time.`
+      : `You’ve finished all currently available lessons on the ${routeTitle} route.`;
+  document.getElementById('route-pair-label').textContent =
+    `${LESSONS.mother_tongue_name} → ${LESSONS.target_name} · ${routeTitle}`;
+  document.getElementById('guide-message').textContent =
+    nextHub
+      ? `${nextHub.context} I’ll help you collect a ticket and passport stamp when you finish.`
+      : 'You’ve collected every stamp for the lessons available today. More destinations will open when their phrases are ready.';
+
+  const map = document.getElementById('route-map');
+  const mapHubs = document.getElementById('route-hubs');
+  mapHubs.replaceChildren();
+  const points = hubs.map(hub => `${hub.map_x},${hub.map_y}`).join(' ');
+  const routeLine = map.querySelector('#route-line');
+  if(routeLine) routeLine.setAttribute('points', points);
+  for(const [index, hub] of hubs.entries()){
+    const state = getHubState(hub);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'route-hub';
+    button.dataset.state = state;
+    button.dataset.side = index % 2 ? 'right' : 'left';
+    button.style.left = `${hub.map_x / 10}%`;
+    button.style.top = `${hub.map_y / 520 * 100}%`;
+    button.disabled = state !== 'next' && state !== 'completed';
+    button.setAttribute('aria-label', `${hub.city}: ${hub.title}. ${getHubStateLabel(state)}. ${hub.context}`);
+    const copy = document.createElement('span');
+    copy.className = 'hub-copy';
+    const city = document.createElement('strong');
+    city.textContent = hub.city;
+    const status = document.createElement('small');
+    status.textContent = getHubStateLabel(state);
+    copy.append(city, status);
+    button.append(createHubPin(state, index), copy);
+    if(!button.disabled) button.addEventListener('click', () => startJourneyStop(hub));
+    mapHubs.appendChild(button);
+  }
+
+  const mobileRoute = document.getElementById('mobile-itinerary');
+  mobileRoute.replaceChildren();
+  for(const [index, hub] of hubs.entries()){
+    const state = getHubState(hub);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'mobile-hub';
+    button.dataset.state = state;
+    button.disabled = state !== 'next' && state !== 'completed';
+    button.setAttribute('aria-label', `${hub.city}: ${hub.title}. ${getHubStateLabel(state)}.`);
+    const icon = document.createElement('span');
+    icon.className = 'mobile-hub-pin';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.textContent = state === 'completed' ? '✓' : index === 0 ? '✈' : '•';
+    const copy = document.createElement('span');
+    copy.className = 'mobile-hub-copy';
+    const city = document.createElement('strong');
+    city.textContent = hub.city;
+    const title = document.createElement('small');
+    title.textContent = hub.title;
+    copy.append(city, title);
+    const stateLabel = document.createElement('span');
+    stateLabel.className = 'mobile-hub-state';
+    stateLabel.textContent = getHubStateLabel(state);
+    button.append(icon, copy, stateLabel);
+    if(!button.disabled) button.addEventListener('click', () => startJourneyStop(hub));
+    mobileRoute.appendChild(button);
+  }
+  renderRewards();
+}
+
+async function load(motherTongue='hi-IN', target='te-IN'){
+  const response = await fetch(
+    `/api/lessons?mother_tongue=${encodeURIComponent(motherTongue)}&target=${encodeURIComponent(target)}`
+  );
   if(!response.ok) throw new Error(`Could not load lesson pair (${response.status})`);
   LESSONS = await response.json();
+  pairProgress = loadPairProgress(motherTongue, target);
+  activeFromJourney = false;
+  activeLessonId = '';
+  visitedConceptIds = new Set();
+  document.getElementById('journey-status').textContent = '';
+  document.getElementById('lesson-celebration').hidden = true;
+  localStorage.setItem('vantena-mother-tongue', motherTongue);
+  localStorage.setItem('vantena-target-language', target);
   currentNodeIndex = 0;
   nodeCards = [];
   const wrap = document.getElementById('nodes');
@@ -689,6 +1318,7 @@ async function load(target='te-IN'){
     div.innerHTML = `<div class="pronunciation-label">Pronunciation guide</div>
       <div class="translit" id="t-${node.id}">${node.pronunciation_hint || node.sound_focus}</div>
       <div class="meaning">${node.meaning}</div>
+      ${node.parallel_note ? `<div class="parallel-note"><strong>Language bridge</strong><br>${node.parallel_note}</div>` : ''}
       <div class="big target-script" id="s-${node.id}">${node.target_text}</div>
       <button onclick="play('${node.id}')">▶ Listen</button>
       <button onclick="record('${node.id}')">🎤 Say it back</button>
@@ -701,98 +1331,59 @@ async function load(target='te-IN'){
     nodeCards.push(div);
   }
   renderPath();
+  renderJourney();
   renderScriptTiles('all');
   selectScriptTile(SCRIPT_TILES[0]);
-  showPath();
+  showJourney();
 }
 async function switchPair(){
-  const target = LESSONS.target === 'te-IN' ? 'hi-IN' : 'te-IN';
-  await load(target);
-  OWN_PHRASE = undefined;
-  document.getElementById('try-result').hidden = true;
-  document.getElementById('try-status').textContent = '';
-}
-
-let mapLanguages = [];
-
-async function loadMapLanguages(){
-  if(mapLanguages.length) return;
-  const response = await fetch('/api/languages');
-  if(!response.ok) return;
-  mapLanguages = await response.json();
-  const mother = document.getElementById('mother-language');
-  const target = document.getElementById('target-language');
-  for(const language of mapLanguages){
-    mother.add(new Option(language.name, language.code));
-    target.add(new Option(language.name, language.code));
-  }
-  const savedMother = localStorage.getItem('vantena-mother-tongue');
-  mother.value = savedMother || 'hi-IN';
-  target.value = mother.value === 'te-IN' ? 'hi-IN' : 'te-IN';
-  document.getElementById('pair-switch').innerHTML =
-    `${mother.options[mother.selectedIndex].text} <span aria-hidden="true">↔</span> ${target.options[target.selectedIndex].text}`;
-}
-
-function onMapLanguageChange(){
-  const mother = document.getElementById('mother-language');
-  const target = document.getElementById('target-language');
-  if(mother.value === target.value){
-    const replacement = mapLanguages.find(language => language.code !== mother.value);
-    if(replacement) target.value = replacement.code;
-  }
-  localStorage.setItem('vantena-mother-tongue', mother.value);
-  document.getElementById('pair-switch').innerHTML =
-    `${mother.options[mother.selectedIndex].text} <span aria-hidden="true">↔</span> ${target.options[target.selectedIndex].text}`;
-}
-
-async function openScenario(scenarioId){
-  const mother = document.getElementById('mother-language');
-  const target = document.getElementById('target-language');
-  onMapLanguageChange();
-  const status = document.getElementById('try-status');
-  status.textContent = 'Preparing this scenario with Sarvam…';
-  setMainTab('path');
-  try{
-    const response = await fetch(
-      `/api/scenario?scenario_id=${encodeURIComponent(scenarioId)}&mother_tongue=${encodeURIComponent(mother.value)}&target=${encodeURIComponent(target.value)}`
-    );
-    if(!response.ok) throw await responseError(response, 'Could not prepare this scenario');
-    const scenario = await response.json();
-    LESSONS = {
-      ...scenario,
-      units: [{id: scenario.id, title: scenario.title, nodes: scenario.nodes}]
-    };
-    lessonNodes = LESSONS.units.flatMap(unit => unit.nodes);
-    nodeCards = [];
-    const wrap = document.getElementById('nodes');
-    wrap.replaceChildren();
-    for(const [index, node] of lessonNodes.entries()){
-      const div = document.createElement('div');
-      div.className = 'node';
-      div.id = `node-${node.id}`;
-      div.hidden = index !== 0;
-      div.innerHTML = `<div class="pronunciation-label">Pronunciation guide</div>
-        <div class="translit" id="t-${node.id}">${node.pronunciation_hint || node.sound_focus}</div>
-        <div class="meaning">${node.meaning}</div>
-        <div class="big target-script revealed" id="s-${node.id}">${node.target_text}</div>
-        <button onclick="play('${node.id}')">▶ Listen</button>
-        <button onclick="record('${node.id}')">🎤 Say it back</button>
-        <div class="phrase-navigation">
-          <button id="prev-${node.id}" onclick="navigatePhrase(-1)">← Previous</button>
-          <button id="next-${node.id}" onclick="navigatePhrase(1)">Next →</button>
-        </div>
-        <span id="f-${node.id}"></span>`;
-      wrap.appendChild(div);
-      nodeCards.push(div);
-    }
-    status.textContent = '';
-    startUnit(0);
-  }catch(error){
-    status.textContent = error.message;
-    setMainTab('map');
+  const switchButton = document.getElementById('pair-switch');
+  const pair = LESSON_PAIRS.find(candidate =>
+    candidate.mother_tongue === LESSONS.target &&
+    candidate.target === LESSONS.mother_tongue
+  );
+  if(!pair) return;
+  switchButton.disabled = true;
+  try {
+    await load(pair.mother_tongue, pair.target);
+    OWN_PHRASE = undefined;
+    document.getElementById('try-result').hidden = true;
+    document.getElementById('try-status').textContent = '';
+  } catch(error) {
+    document.getElementById('journey-status').textContent = error.message;
+  } finally {
+    switchButton.disabled = false;
   }
 }
 let chosenMotherTongue = '';
+let chosenTarget = '';
+
+async function loadLessonPairs(){
+  const response = await fetch('/api/lesson-pairs');
+  if(!response.ok) throw new Error(`Could not load available lesson pairs (${response.status})`);
+  LESSON_PAIRS = await response.json();
+  const grid = document.getElementById('language-grid');
+  grid.replaceChildren();
+  for(const pair of LESSON_PAIRS){
+    const option = document.createElement('button');
+    option.type = 'button';
+    option.className = 'language-option';
+    option.setAttribute('role', 'radio');
+    option.setAttribute('aria-checked', 'false');
+    option.innerHTML = `<strong>${pair.mother_tongue_name} → ${pair.target_name}</strong><span>Complete lesson route</span>`;
+    option.addEventListener('click', () => {
+      chosenMotherTongue = pair.mother_tongue;
+      chosenTarget = pair.target;
+      grid.querySelectorAll('.language-option').forEach(button => {
+        const selected = button === option;
+        button.classList.toggle('selected', selected);
+        button.setAttribute('aria-checked', String(selected));
+      });
+      document.getElementById('welcome-continue').disabled = false;
+    });
+    grid.appendChild(option);
+  }
+}
 
 function openWelcome(){
   document.getElementById('welcome').hidden = false;
@@ -804,32 +1395,126 @@ function closeWelcome(){
   document.body.style.overflow = '';
 }
 
-document.querySelectorAll('.language-option').forEach(button => {
-  button.addEventListener('click', () => {
-    chosenMotherTongue = button.dataset.language;
-    document.querySelectorAll('.language-option').forEach(option => {
-      const selected = option === button;
-      option.classList.toggle('selected', selected);
-      option.setAttribute('aria-checked', String(selected));
-    });
-    document.getElementById('welcome-continue').disabled = false;
-  });
-});
-
 document.getElementById('welcome-continue').addEventListener('click', async () => {
-  if(!chosenMotherTongue) return;
+  if(!chosenMotherTongue || !chosenTarget) return;
   localStorage.setItem('vantena-mother-tongue', chosenMotherTongue);
+  localStorage.setItem('vantena-target-language', chosenTarget);
   closeWelcome();
-  const target = chosenMotherTongue === 'hi-IN' ? 'te-IN' : 'hi-IN';
-  await load(target);
+  await load(chosenMotherTongue, chosenTarget);
 });
 
-document.querySelectorAll('.map-stop').forEach(button => {
-  button.addEventListener('click', () => openScenario(button.dataset.scenario));
-});
+function startJourneyStop(stop){
+  if(!['next', 'completed'].includes(getHubState(stop))) return;
+  const conceptIds = new Set(stop.concept_ids);
+  activeLessonNodes = LESSONS.units
+    .flatMap(unit => unit.nodes)
+    .filter(node => conceptIds.has(node.id));
+  if(!activeLessonNodes.length) return;
 
-document.getElementById('mother-language').addEventListener('change', onMapLanguageChange);
-document.getElementById('target-language').addEventListener('change', onMapLanguageChange);
+  let ticket = pairProgress.flightTickets.find(item =>
+    item.lessonId === stop.lesson_id
+  );
+  if(!ticket){
+    ticket = makeTicketForHub(stop);
+    try {
+      savePairProgress({
+        ...pairProgress,
+        flightTickets: [...pairProgress.flightTickets, ticket]
+      });
+    } catch(error) {
+      document.getElementById('journey-status').textContent =
+        `Could not issue your lesson ticket: ${error.message}`;
+      return;
+    }
+    renderRewards();
+  }
+  pendingHub = stop;
+  const isComplete = pairProgress.completedLessonIds.includes(stop.lesson_id);
+  document.getElementById('boarding-heading').textContent =
+    `${stop.city} · ${stop.title}`;
+  document.getElementById('boarding-eyebrow').textContent =
+    isComplete ? 'Your lesson ticket is stamped' : 'Your lesson ticket is ready';
+  document.getElementById('boarding-subtitle').textContent =
+    `${LESSONS.mother_tongue_name} → ${LESSONS.target_name} · ${activeLessonNodes.length} phrases`;
+  document.getElementById('boarding-ticket').replaceChildren(
+    createTicketElement(ticket)
+  );
+  document.getElementById('boarding-note-heading').textContent =
+    isComplete ? 'Review this lesson' : 'Ready to board?';
+  document.getElementById('boarding-message').textContent =
+    isComplete
+      ? `Your ${ticket.origin} to ${ticket.destination} pass is stamped. Review the lesson or return to your journey.`
+      : `Your pass is issued for ${ticket.origin} to ${ticket.destination}. Complete this unit to stamp it.`;
+  document.getElementById('board-lesson').textContent =
+    isComplete
+      ? 'Review lesson →'
+      : 'Start lesson →';
+  document.getElementById('path-view').hidden = true;
+  document.getElementById('map-view').hidden = true;
+  document.getElementById('script-view').hidden = true;
+  document.getElementById('lesson-view').hidden = true;
+  document.getElementById('boarding-view').hidden = false;
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function returnFromBoarding(){
+  pendingHub = null;
+  showJourney();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function beginJourneyLesson(){
+  const stop = pendingHub;
+  if(!stop) {
+    document.getElementById('boarding-message').textContent =
+      'Choose a destination from your journey map first.';
+    return;
+  }
+  const conceptIds = new Set(stop.concept_ids);
+  activeLessonNodes = LESSONS.units
+    .flatMap(unit => unit.nodes)
+    .filter(node => conceptIds.has(node.id));
+  if(!activeLessonNodes.length) {
+    document.getElementById('boarding-message').textContent =
+      'This lesson has no available phrases yet.';
+    return;
+  }
+  activeFromJourney = true;
+  activeLessonId = stop.lesson_id;
+  activeUnitTitle = `${stop.city} · ${stop.title}`;
+  activeUnitNodes = activeLessonNodes;
+  nodeCards = activeLessonNodes.map(node => document.getElementById(`node-${node.id}`));
+  currentNodeIndex = 0;
+  visitedConceptIds = new Set(
+    pairProgress.completedLessonIds.includes(activeLessonId)
+      ? activeUnitNodes.map(node => node.id)
+      : [activeUnitNodes[0].id]
+  );
+  document.querySelectorAll('#nodes .node').forEach(card => { card.hidden = true; });
+  nodeCards[0].hidden = false;
+  document.getElementById('unit-heading').textContent = activeUnitTitle;
+  document.getElementById('lesson-mascot-message').textContent =
+    `${stop.context} We’ll practice ${activeUnitNodes.length} phrases together.`;
+  document.getElementById('path-view').hidden = true;
+  document.getElementById('map-view').hidden = true;
+  document.getElementById('script-view').hidden = true;
+  document.getElementById('boarding-view').hidden = true;
+  document.getElementById('lesson-view').hidden = false;
+  document.getElementById('finish-note').textContent = '';
+  document.getElementById('finish-button').hidden = true;
+  const celebration = document.getElementById('lesson-celebration');
+  celebration.replaceChildren();
+  const isComplete = pairProgress.completedLessonIds.includes(activeLessonId);
+  const ticket = pairProgress.flightTickets.find(item =>
+    item.lessonId === activeLessonId
+  );
+  celebration.hidden = !isComplete || !ticket;
+  if(isComplete && ticket) {
+    celebration.appendChild(createTicketElement(ticket));
+  }
+  updateProgress();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
 function renderPath(){
   const path = document.getElementById('path-units');
   path.replaceChildren();
@@ -870,14 +1555,33 @@ function renderPath(){
     path.appendChild(card);
   }
   document.getElementById('path-subtitle').textContent =
-    `${LESSONS.units.length} short stops · ${LESSONS.target_name} from ${LESSONS.mother_tongue_name}`;
+    `${LESSONS.units.length} lesson groups · ${LESSONS.target_name} from ${LESSONS.mother_tongue_name}`;
 }
 function showPath(){
+  activeFromJourney = false;
   setMainTab('path');
 }
+function showJourney(){
+  activeFromJourney = false;
+  setMainTab('map');
+}
+function returnFromLesson(){
+  if(activeFromJourney){
+    renderJourney();
+    showJourney();
+    window.scrollTo({top:0, behavior:'smooth'});
+    return;
+  }
+  showPath();
+}
 function startUnit(unitIndex){
+  activeFromJourney = false;
+  activeLessonId = '';
+  visitedConceptIds = new Set();
   activeUnitIndex = unitIndex;
+  activeLessonNodes = lessonNodes;
   const unit = LESSONS.units[unitIndex];
+  activeUnitTitle = unit.title;
   activeUnitNodes = unit.nodes;
   const firstNodeIndex = lessonNodes.findIndex(node => node.id === activeUnitNodes[0].id);
   currentNodeIndex = firstNodeIndex;
@@ -887,6 +1591,7 @@ function startUnit(unitIndex){
   document.getElementById('unit-heading').textContent = unit.title;
   document.getElementById('finish-note').textContent = '';
   document.getElementById('finish-button').hidden = true;
+  document.getElementById('lesson-celebration').hidden = true;
   document.getElementById('path-view').hidden = true;
   document.getElementById('lesson-view').hidden = false;
   updateProgress();
@@ -894,11 +1599,10 @@ function startUnit(unitIndex){
 }
 function updateProgress(){
   const progress = document.getElementById('progress');
-  const unit = LESSONS.units[activeUnitIndex];
-  const unitStartIndex = lessonNodes.findIndex(node => node.id === activeUnitNodes[0]?.id);
+  const unitStartIndex = activeLessonNodes.findIndex(node => node.id === activeUnitNodes[0]?.id);
   const unitPosition = currentNodeIndex - unitStartIndex;
   progress.textContent = `Phrase ${unitPosition + 1} of ${activeUnitNodes.length}`;
-  const currentNode = lessonNodes[currentNodeIndex];
+  const currentNode = activeLessonNodes[currentNodeIndex];
   if(currentNode){
     document.getElementById(`prev-${currentNode.id}`).disabled = unitPosition === 0;
     document.getElementById(`next-${currentNode.id}`).disabled =
@@ -911,9 +1615,95 @@ function updateProgress(){
   document.getElementById('lesson-meter-fill').style.width =
     `${progressValue / activeUnitNodes.length * 100}%`;
   const atEnd = unitPosition === activeUnitNodes.length - 1;
-  document.getElementById('finish-button').hidden = !atEnd;
-  document.getElementById('finish-note').textContent =
-    atEnd ? `Last phrase in ${unit.title} — nice work getting here.` : '';
+  const finishButton = document.getElementById('finish-button');
+  finishButton.hidden = !atEnd;
+  const isComplete = activeLessonId &&
+    pairProgress.completedLessonIds.includes(activeLessonId);
+  const hasSeenAllPhrases = activeUnitNodes.every(node =>
+    visitedConceptIds.has(node.id)
+  );
+  finishButton.disabled = activeFromJourney && !isComplete && !hasSeenAllPhrases;
+  finishButton.textContent = isComplete
+    ? 'Back to your journey →'
+    : activeFromJourney ? 'Complete lesson' : 'Back to lesson library';
+  document.getElementById('finish-note').textContent = !atEnd
+    ? ''
+    : isComplete
+      ? 'This lesson is complete. Your rewards are saved in your passport.'
+      : hasSeenAllPhrases
+        ? `Ready to complete ${activeUnitTitle}.`
+        : 'Visit each phrase before completing this lesson.';
+}
+function finishLesson(){
+  if(!activeFromJourney) {
+    returnFromLesson();
+    return;
+  }
+  if(pairProgress.completedLessonIds.includes(activeLessonId)) {
+    returnFromLesson();
+    return;
+  }
+  if(!activeUnitNodes.every(node => visitedConceptIds.has(node.id))) {
+    document.getElementById('journey-status').textContent =
+      'Visit each phrase in this lesson before completing it.';
+    return;
+  }
+  const hub = LESSONS.journey.hubs.find(item => item.lesson_id === activeLessonId);
+  if(!hub) {
+    document.getElementById('journey-status').textContent =
+      'This lesson is not linked to a journey destination.';
+    return;
+  }
+  const issuedTicket = pairProgress.flightTickets.find(ticket =>
+    ticket.lessonId === activeLessonId
+  );
+  if(!issuedTicket) {
+    document.getElementById('journey-status').textContent =
+      'Your lesson ticket is missing. Return to the itinerary and open this lesson again.';
+    return;
+  }
+  const completedAt = new Date().toISOString();
+  const completedTicket = {
+    ...issuedTicket,
+    status: 'complete',
+    completedAt
+  };
+  const stampAlreadyEarned = pairProgress.passportStamps.some(stamp =>
+    stamp.lessonId === activeLessonId
+  );
+  const nextProgress = {
+    completedLessonIds: [...pairProgress.completedLessonIds, activeLessonId],
+    completedConceptIds: [...new Set([
+      ...pairProgress.completedConceptIds,
+      ...activeUnitNodes.map(node => node.id)
+    ])],
+    flightTickets: pairProgress.flightTickets.map(ticket =>
+      ticket.lessonId === activeLessonId ? completedTicket : ticket
+    ),
+    passportStamps: stampAlreadyEarned
+      ? pairProgress.passportStamps
+      : [...pairProgress.passportStamps, {
+        lessonId: activeLessonId,
+        city: hub.city,
+        title: hub.title,
+        earnedAt: completedAt
+      }],
+    lastPracticeDate: completedAt
+  };
+  try {
+    savePairProgress(nextProgress);
+  } catch(error) {
+    document.getElementById('journey-status').textContent =
+      `Could not save your lesson rewards: ${error.message}`;
+    return;
+  }
+  renderJourney();
+  document.getElementById('journey-status').textContent =
+    `Lesson complete! Your ${completedTicket.origin} → ${completedTicket.destination} ticket is stamped, and your ${hub.city} passport stamp is saved on this device.`;
+  const celebration = document.getElementById('lesson-celebration');
+  celebration.replaceChildren(createTicketElement(completedTicket));
+  celebration.hidden = false;
+  updateProgress();
 }
 function findNode(id){ for(const u of LESSONS.units) for(const n of u.nodes) if(n.id===id) return n; }
 async function responseError(response, fallback){
@@ -996,12 +1786,13 @@ async function recordOwnPhrase(){
 }
 function navigatePhrase(offset){
   const nextIndex = currentNodeIndex + offset;
-  const unitStartIndex = lessonNodes.findIndex(node => node.id === activeUnitNodes[0]?.id);
+  const unitStartIndex = activeLessonNodes.findIndex(node => node.id === activeUnitNodes[0]?.id);
   const unitEndIndex = unitStartIndex + activeUnitNodes.length - 1;
   if(nextIndex < unitStartIndex || nextIndex > unitEndIndex) return;
   nodeCards[currentNodeIndex].hidden = true;
   currentNodeIndex = nextIndex;
   nodeCards[currentNodeIndex].hidden = false;
+  visitedConceptIds.add(activeLessonNodes[currentNodeIndex].id);
   updateProgress();
 }
 async function play(id){
@@ -1023,7 +1814,7 @@ async function play(id){
   new Audio('data:audio/wav;base64,'+r.audio_b64).play();
 }
 function handleListenResult(id, result){
-  if(lessonNodes[currentNodeIndex]?.id !== id) return;
+  if(activeLessonNodes[currentNodeIndex]?.id !== id) return;
   const feedback = document.getElementById('f-'+id);
   feedback.replaceChildren();
   if(result.passed){
@@ -1105,16 +1896,18 @@ fetch('/api/health').then(response => response.json()).then(health => {
 }).catch(error => console.error('Could not check API health', error));
 initializeWritingCanvas();
 renderScriptTiles();
-loadMapLanguages();
-load().then(() => {
-  const savedLanguage = localStorage.getItem('vantena-mother-tongue');
-  if(savedLanguage && (savedLanguage === 'hi-IN' || savedLanguage === 'te-IN')){
-    const target = savedLanguage === 'hi-IN' ? 'te-IN' : 'hi-IN';
-    if(LESSONS && LESSONS.mother_tongue !== savedLanguage){
-      load(target);
-    }
-  } else {
-    openWelcome();
-  }
+loadLessonPairs().then(async () => {
+  const savedMotherTongue = localStorage.getItem('vantena-mother-tongue');
+  const savedTarget = localStorage.getItem('vantena-target-language');
+  const savedPair = LESSON_PAIRS.find(pair =>
+    pair.mother_tongue === savedMotherTongue && pair.target === savedTarget
+  );
+  const initialPair = savedPair || LESSON_PAIRS[0];
+  if(!initialPair) throw new Error('No complete lesson language pairs are available.');
+  await load(initialPair.mother_tongue, initialPair.target);
+  if(!savedPair) openWelcome();
+}).catch(error => {
+  document.getElementById('try-status').textContent = error.message;
+  document.getElementById('journey-status').textContent = error.message;
 });
 </script></body></html>

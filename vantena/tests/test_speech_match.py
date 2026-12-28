@@ -1,5 +1,6 @@
 import importlib
 import base64
+from copy import deepcopy
 import os
 import unittest
 from unittest.mock import patch
@@ -235,18 +236,168 @@ class SpeechMatchScoreTests(unittest.TestCase):
         self.assertEqual(data["nodes"][0]["target_text"], "Tamil phrase 1")
         self.assertEqual(data["nodes"][0]["meaning"], "Hindi meaning 1")
 
-    def test_lessons_endpoint_can_select_reverse_language_pair(self):
+    def test_lessons_endpoint_builds_hindi_to_telugu_response(self):
         with TestClient(app_module.app) as client:
-            response = client.get("/api/lessons?target=hi-IN")
+            response = client.get(
+                "/api/lessons?mother_tongue=hi-IN&target=te-IN"
+            )
 
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json()["mother_tongue"], "te-IN")
-        self.assertEqual(response.json()["target"], "hi-IN")
-        self.assertEqual(response.json()["target_name"], "Hindi")
+        data = response.json()
+        self.assertEqual(data["mother_tongue"], "hi-IN")
+        self.assertEqual(data["target"], "te-IN")
+        self.assertEqual(data["units"][0]["nodes"][0]["target_text"], "నమస్కారం")
+        self.assertEqual(data["units"][0]["nodes"][0]["meaning"], "नमस्ते")
+        self.assertEqual(data["units"][0]["nodes"][0]["sound_focus"], "namaskaaram")
+        self.assertEqual(data["units"][0]["nodes"][0]["pronunciation_hint"], "नमस्कारम्")
         self.assertEqual(
-            [len(unit["nodes"]) for unit in response.json()["units"]],
+            [len(unit["nodes"]) for unit in data["units"]],
             [5, 5, 5],
         )
+
+    def test_lessons_endpoint_builds_telugu_to_hindi_response(self):
+        with TestClient(app_module.app) as client:
+            response = client.get(
+                "/api/lessons?mother_tongue=te-IN&target=hi-IN"
+            )
+
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertEqual(data["mother_tongue"], "te-IN")
+        self.assertEqual(data["target"], "hi-IN")
+        self.assertEqual(data["units"][0]["nodes"][0]["target_text"], "नमस्ते")
+        self.assertEqual(data["units"][0]["nodes"][0]["meaning"], "నమస్కారం")
+        self.assertEqual(data["units"][0]["nodes"][0]["pronunciation_hint"], "నమస్తే")
+
+    def test_lessons_endpoint_returns_pair_specific_airport_routes(self):
+        with TestClient(app_module.app) as client:
+            hindi_to_telugu = client.get(
+                "/api/lessons?mother_tongue=hi-IN&target=te-IN"
+            ).json()["journey"]
+            telugu_to_hindi = client.get(
+                "/api/lessons?mother_tongue=te-IN&target=hi-IN"
+            ).json()["journey"]
+
+        self.assertEqual(
+            (hindi_to_telugu["origin"], hindi_to_telugu["destination"]),
+            ("Delhi", "Hyderabad"),
+        )
+        self.assertEqual(
+            (telugu_to_hindi["origin"], telugu_to_hindi["destination"]),
+            ("Hyderabad", "Delhi"),
+        )
+        self.assertEqual(
+            [hub["city"] for hub in hindi_to_telugu["hubs"]],
+            ["Delhi", "Agra", "Bhopal", "Nagpur", "Warangal", "Hyderabad"],
+        )
+        self.assertEqual(
+            [hub["city"] for hub in telugu_to_hindi["hubs"]],
+            ["Hyderabad", "Warangal", "Nagpur", "Bhopal", "Agra", "Delhi"],
+        )
+        self.assertEqual(
+            [hub["available"] for hub in hindi_to_telugu["hubs"]],
+            [True, False, True, True, False, False],
+        )
+
+    def test_pair_without_a_valid_journey_is_not_offered_or_served(self):
+        lesson_data = deepcopy(app_module.LESSON_DATA)
+        del lesson_data["journeys"]["te-IN:hi-IN"]
+        with (
+            patch.object(app_module, "LESSON_DATA", lesson_data),
+            TestClient(app_module.app) as client,
+        ):
+            pairs_response = client.get("/api/lesson-pairs")
+            lessons_response = client.get(
+                "/api/lessons?mother_tongue=te-IN&target=hi-IN"
+            )
+
+        self.assertEqual(
+            {
+                (pair["mother_tongue"], pair["target"])
+                for pair in pairs_response.json()
+            },
+            {("hi-IN", "te-IN")},
+        )
+        self.assertEqual(lessons_response.status_code, 404)
+
+    def test_pair_with_unknown_journey_concept_is_not_offered(self):
+        lesson_data = deepcopy(app_module.LESSON_DATA)
+        lesson_data["journeys"]["hi-IN:te-IN"]["hubs"][0]["concept_ids"].append(
+            "unknown-concept"
+        )
+        with (
+            patch.object(app_module, "LESSON_DATA", lesson_data),
+            TestClient(app_module.app) as client,
+        ):
+            pairs_response = client.get("/api/lesson-pairs")
+            lessons_response = client.get(
+                "/api/lessons?mother_tongue=hi-IN&target=te-IN"
+            )
+
+        self.assertNotIn(
+            ("hi-IN", "te-IN"),
+            {
+                (pair["mother_tongue"], pair["target"])
+                for pair in pairs_response.json()
+            },
+        )
+        self.assertEqual(lessons_response.status_code, 404)
+
+    def test_incomplete_language_pair_is_not_returned_or_served(self):
+        lesson_data = deepcopy(app_module.LESSON_DATA)
+        del lesson_data["units"][0]["concepts"][0]["languages"]["hi-IN"]
+        with (
+            patch.object(app_module, "LESSON_DATA", lesson_data),
+            TestClient(app_module.app) as client,
+        ):
+            pairs_response = client.get("/api/lesson-pairs")
+            lessons_response = client.get(
+                "/api/lessons?mother_tongue=hi-IN&target=te-IN"
+            )
+
+        self.assertEqual(pairs_response.status_code, 200)
+        self.assertNotIn(
+            ("hi-IN", "te-IN"),
+            [
+                (pair["mother_tongue"], pair["target"])
+                for pair in pairs_response.json()
+            ],
+        )
+        self.assertEqual(lessons_response.status_code, 404)
+
+    def test_supported_language_without_curated_lesson_data_is_unavailable(self):
+        with TestClient(app_module.app) as client:
+            response = client.get(
+                "/api/lessons?mother_tongue=hi-IN&target=ta-IN"
+            )
+            pairs_response = client.get("/api/lesson-pairs")
+
+        self.assertEqual(response.status_code, 404)
+        self.assertEqual(
+            {
+                (pair["mother_tongue"], pair["target"])
+                for pair in pairs_response.json()
+            },
+            {("hi-IN", "te-IN"), ("te-IN", "hi-IN")},
+        )
+
+    def test_lessons_reject_identical_language_pair(self):
+        with TestClient(app_module.app) as client:
+            response = client.get(
+                "/api/lessons?mother_tongue=hi-IN&target=hi-IN"
+            )
+
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("different languages", response.json()["detail"])
+
+    def test_lessons_reject_unsupported_language_codes(self):
+        with TestClient(app_module.app) as client:
+            response = client.get(
+                "/api/lessons?mother_tongue=hi-IN&target=xx-IN"
+            )
+
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("Unsupported", response.json()["detail"])
 
     def test_speak_endpoint_passes_selected_telugu_voice_to_bulbul(self):
         with (

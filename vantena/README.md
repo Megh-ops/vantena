@@ -38,10 +38,22 @@ than a prerequisite for beginning.
    language using Bulbul.
 
 Use **Switch language pair** to move between Hindi → Telugu and
-Telugu → Hindi.
+Telugu → Hindi. Each direction has its own airport-inspired journey:
+Delhi → Hyderabad for Hindi → Telugu, and Hyderabad → Delhi for
+Telugu → Hindi. The route is a schematic learning map, not a flight
+schedule or a claim that those destinations have direct air service.
 
-See [BLUEPRINT.md](./BLUEPRINT.md) for Mermaid diagrams of the current
-browser, backend, and Sarvam request flows.
+Choose an available destination to receive its city-to-city flight ticket
+before the lesson. Complete the lesson by viewing each phrase and choosing
+**Complete lesson**; the same ticket is stamped and a passport stamp is
+saved. Progress is stored in this browser separately for each language
+direction, is not duplicated when you review a completed lesson, and does
+not sync to another device. Only destinations with reviewed phrases can be
+played; the remaining hubs are shown as coming soon.
+
+See [BLUEPRINT.md](./BLUEPRINT.md) for the product direction, current
+prototype inventory, phased roadmap, and Mermaid diagrams of the browser,
+backend, and Sarvam request flows.
 
 The **Try your own phrase** box accepts a phrase in the learner's language,
 transliterates Romanized input into the learner's script when selected,
@@ -82,13 +94,18 @@ language identification, not pronunciation correctness.
 
 ## Prototype scope
 
-- Ten supported language choices: Hindi, Telugu, Tamil, Kannada, Bengali,
-  Marathi, Gujarati, Malayalam, Odia, and Urdu.
-- A bridge-themed city map with scenario stops for sugarcane juice, coconut
-  water, cabs and autos, metro travel, hospitals, and schools.
-- Scenario phrases are translated and transliterated through Sarvam Mayura
-  and the transliteration API, then use the existing listen/speak loop.
-- Two pairs: Hindi to Telugu and Telugu to Hindi.
+- Curated lesson pairs currently include Hindi to Telugu and Telugu to
+  Hindi. The onboarding offers only pairs with complete phrase, romanization,
+  and reviewed learner-script pronunciation data.
+- Lesson content is stored once in `data/lessons.json` as units containing
+  stable concepts. Each concept has native text and romanization by language,
+  plus pronunciation hints for supported learner/target directions.
+- Pair-specific airport journeys are Delhi → Agra → Bhopal → Nagpur →
+  Warangal → Hyderabad for Hindi → Telugu, and the reverse itinerary for
+  Telugu → Hindi. Each route uses the existing reviewed phrases at its
+  playable hubs; other destinations are shown as coming soon.
+- Language-bridge notes compare selected phrases directly. They do not infer
+  a phrase's history from a broad north/south language-family label.
 - Three units—Greetings, Introductions, and Food & Market—with five
   phrases each per pair.
 - Custom phrase practice using Mayura and generated transliteration.
@@ -96,9 +113,18 @@ language identification, not pronunciation correctness.
 - Listen, speak, encouraging text feedback with optional audio playback,
   and target-script reveal after a qualifying transcript match.
 
-Additional units and language pairs, XP/unlocking, listening choice,
-phrase building, and image-based lessons are future work, not
-implemented features.
+Additional city lessons, a final spoken roleplay, meaning checks, phrase
+building, and image-based lessons are future work. Lesson unlocks and
+device-local tickets/passport stamps are implemented.
+
+### Migrated phrase notes
+
+The original files align across all 15 concepts; there are no concepts that
+appear in only one direction. The supplied wording is retained. Two pairs
+have a nuance worth reviewing with fluent speakers: Hindi `मैं विद्यार्थी हूँ`
+is less explicitly feminine than Telugu `నేను విద్యార్థిని`, and Hindi
+`बहुत स्वादिष्ट है` means “very tasty” while Telugu `చాలా బాగుంది` is closer
+to “very good.” These are preserved rather than rewritten.
 
 ## Run locally
 

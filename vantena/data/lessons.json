@@ -1,29 +1,281 @@
 {
-  "mother_tongue": "hi-IN",
-  "mother_tongue_name": "Hindi",
-  "target": "te-IN",
-  "target_name": "Telugu",
+  "journeys": {
+    "hi-IN:te-IN": {
+      "origin": "Delhi",
+      "destination": "Hyderabad",
+      "hubs": [
+        {
+          "id": "delhi",
+          "city": "Delhi",
+          "title": "Greetings & introductions",
+          "context": "Start with a greeting, then share a little about yourself.",
+          "lesson_id": "delhi-introductions",
+          "concept_ids": [
+            "greet-hello", "greet-how-are-you", "greet-i-am-well", "greet-thanks",
+            "greet-name", "intro-my-name", "intro-from-hyderabad",
+            "intro-nice-to-meet", "intro-where-from", "intro-student"
+          ],
+          "map_x": 590,
+          "map_y": 100
+        },
+        {
+          "id": "agra",
+          "city": "Agra",
+          "title": "Autos & fares",
+          "context": "This lesson will cover asking for a ride and agreeing on a fare.",
+          "lesson_id": "agra-rides",
+          "concept_ids": [],
+          "map_x": 615,
+          "map_y": 150
+        },
+        {
+          "id": "bhopal",
+          "city": "Bhopal",
+          "title": "Food & drinks",
+          "context": "Practice asking for water and describing how you like your food.",
+          "lesson_id": "bhopal-food",
+          "concept_ids": ["food-water", "food-less-chili", "food-tasty"],
+          "map_x": 510,
+          "map_y": 240
+        },
+        {
+          "id": "nagpur",
+          "city": "Nagpur",
+          "title": "Market & bargaining",
+          "context": "Practice asking a price and requesting a quantity at the market.",
+          "lesson_id": "nagpur-market",
+          "concept_ids": ["market-price", "market-quantity"],
+          "map_x": 565,
+          "map_y": 315
+        },
+        {
+          "id": "warangal",
+          "city": "Warangal",
+          "title": "Asking directions",
+          "context": "This lesson will cover asking for nearby places and directions.",
+          "lesson_id": "warangal-directions",
+          "concept_ids": [],
+          "map_x": 625,
+          "map_y": 385
+        },
+        {
+          "id": "hyderabad",
+          "city": "Hyderabad",
+          "title": "Your spoken journey",
+          "context": "Finish with a spoken roleplay that brings the journey together.",
+          "lesson_id": "hyderabad-roleplay",
+          "concept_ids": [],
+          "map_x": 590,
+          "map_y": 435
+        }
+      ]
+    },
+    "te-IN:hi-IN": {
+      "origin": "Hyderabad",
+      "destination": "Delhi",
+      "hubs": [
+        {
+          "id": "hyderabad",
+          "city": "Hyderabad",
+          "title": "Greetings & introductions",
+          "context": "Start with a greeting, then share a little about yourself.",
+          "lesson_id": "hyderabad-introductions",
+          "concept_ids": [
+            "greet-hello", "greet-how-are-you", "greet-i-am-well", "greet-thanks",
+            "greet-name", "intro-my-name", "intro-from-hyderabad",
+            "intro-nice-to-meet", "intro-where-from", "intro-student"
+          ],
+          "map_x": 590,
+          "map_y": 435
+        },
+        {
+          "id": "warangal",
+          "city": "Warangal",
+          "title": "Asking directions",
+          "context": "This lesson will cover asking for nearby places and directions.",
+          "lesson_id": "warangal-directions",
+          "concept_ids": [],
+          "map_x": 625,
+          "map_y": 385
+        },
+        {
+          "id": "nagpur",
+          "city": "Nagpur",
+          "title": "Market & bargaining",
+          "context": "Practice asking a price and requesting a quantity at the market.",
+          "lesson_id": "nagpur-market",
+          "concept_ids": ["market-price", "market-quantity"],
+          "map_x": 565,
+          "map_y": 315
+        },
+        {
+          "id": "bhopal",
+          "city": "Bhopal",
+          "title": "Food & drinks",
+          "context": "Practice asking for water and describing how you like your food.",
+          "lesson_id": "bhopal-food",
+          "concept_ids": ["food-water", "food-less-chili", "food-tasty"],
+          "map_x": 510,
+          "map_y": 240
+        },
+        {
+          "id": "agra",
+          "city": "Agra",
+          "title": "Autos & fares",
+          "context": "This lesson will cover asking for a ride and agreeing on a fare.",
+          "lesson_id": "agra-rides",
+          "concept_ids": [],
+          "map_x": 615,
+          "map_y": 150
+        },
+        {
+          "id": "delhi",
+          "city": "Delhi",
+          "title": "Your spoken journey",
+          "context": "Finish with a spoken roleplay that brings the journey together.",
+          "lesson_id": "delhi-roleplay",
+          "concept_ids": [],
+          "map_x": 590,
+          "map_y": 100
+        }
+      ]
+    }
+  },
   "units": [
-    {"id": "greetings", "title": "Greetings", "nodes": [
-      {"id": "g1", "target_text": "నమస్కారం", "meaning": "नमस्ते", "sound_focus": "namaskaaram", "pronunciation_hint": "नमस्कारम्"},
-      {"id": "g2", "target_text": "మీరు ఎలా ఉన్నారు?", "meaning": "आप कैसे हैं?", "sound_focus": "meeru elaa unnaaru", "pronunciation_hint": "मीरु एला उन्नारु"},
-      {"id": "g3", "target_text": "నేను బాగున్నాను", "meaning": "मैं ठीक हूँ", "sound_focus": "nenu baagunnaanu", "pronunciation_hint": "नेनु बागुन्नानु"},
-      {"id": "g4", "target_text": "ధన్యవాదాలు", "meaning": "धन्यवाद", "sound_focus": "dhanyavaadaalu", "pronunciation_hint": "धन्यवादालु"},
-      {"id": "g5", "target_text": "మీ పేరు ఏమిటి?", "meaning": "आपका नाम क्या है?", "sound_focus": "mee peru emiti", "pronunciation_hint": "मी पेरु एमिटी"}
-    ]},
-    {"id": "introductions", "title": "Introductions", "nodes": [
-      {"id": "i1", "target_text": "నా పేరు రవి", "meaning": "मेरा नाम रवि है", "sound_focus": "naa peru ravi", "pronunciation_hint": "ना पेरु रवि"},
-      {"id": "i2", "target_text": "నేను హైదరాబాద్ నుండి వచ్చాను", "meaning": "मैं हैदराबाद से आया हूँ", "sound_focus": "nenu hyderabad nundi vachchaanu", "pronunciation_hint": "नेनु हैदराबाद नुंडि वच्चानु"},
-      {"id": "i3", "target_text": "మిమ్మల్ని కలవడం సంతోషం", "meaning": "आपसे मिलकर खुशी हुई", "sound_focus": "mimmalni kalavadam santoshham", "pronunciation_hint": "मिम्मल्नि कलवडम् संतोषम्"},
-      {"id": "i4", "target_text": "మీరు ఎక్కడి నుండి వచ్చారు?", "meaning": "आप कहाँ से आए हैं?", "sound_focus": "meeru ekkadi nundi vachchaaru", "pronunciation_hint": "मीरु एक्कडि नुंडि वच्चारु"},
-      {"id": "i5", "target_text": "నేను విద్యార్థిని", "meaning": "मैं विद्यार्थी हूँ", "sound_focus": "nenu vidyaarthini", "pronunciation_hint": "नेनु विद्यार्थीनि"}
-    ]},
-    {"id": "food-market", "title": "Food & Market", "nodes": [
-      {"id": "f1", "target_text": "ఇది ఎంత?", "meaning": "यह कितने का है?", "sound_focus": "idi entha", "pronunciation_hint": "इदि एन्त"},
-      {"id": "f2", "target_text": "ఒక కిలో ఇవ్వండి", "meaning": "एक किलो दीजिए", "sound_focus": "oka kilo ivvandi", "pronunciation_hint": "ओक किलो इव्वंडि"},
-      {"id": "f3", "target_text": "నాకు నీళ్లు కావాలి", "meaning": "मुझे पानी चाहिए", "sound_focus": "naaku neellu kaavaali", "pronunciation_hint": "नाकु नील्लु कावालि"},
-      {"id": "f4", "target_text": "కారం తక్కువగా వేయండి", "meaning": "मिर्च कम डालिए", "sound_focus": "kaaram takkuvagaa veyandi", "pronunciation_hint": "कारम् तक्कुवगा वेयंडि"},
-      {"id": "f5", "target_text": "చాలా బాగుంది", "meaning": "बहुत स्वादिष्ट है", "sound_focus": "chaalaa baagundi", "pronunciation_hint": "चाला बागुंडि"}
-    ]}
+    {
+      "id": "greetings",
+      "title": "Greetings",
+      "concepts": [
+        {
+          "id": "greet-hello",
+          "languages": {
+            "hi-IN": {"text": "नमस्ते", "romanization": "namaste", "pronunciation_hints": {"te-IN": "నమస్తే"}},
+            "te-IN": {"text": "నమస్కారం", "romanization": "namaskaaram", "pronunciation_hints": {"hi-IN": "नमस्कारम्"}}
+          }
+        },
+        {
+          "id": "greet-how-are-you",
+          "parallel_notes": {
+            "hi-IN:te-IN": "Both examples use a respectful form of “you”: आप in Hindi and మీరు in Telugu.",
+            "te-IN:hi-IN": "Both examples use a respectful form of “you”: మీరు in Telugu and आप in Hindi."
+          },
+          "languages": {
+            "hi-IN": {"text": "आप कैसे हैं?", "romanization": "aap kaise hain", "pronunciation_hints": {"te-IN": "ఆప్ కైసే హైం"}},
+            "te-IN": {"text": "మీరు ఎలా ఉన్నారు?", "romanization": "meeru elaa unnaaru", "pronunciation_hints": {"hi-IN": "मीरु एला उन्नारु"}}
+          }
+        },
+        {
+          "id": "greet-i-am-well",
+          "languages": {
+            "hi-IN": {"text": "मैं ठीक हूँ", "romanization": "main theek hoon", "pronunciation_hints": {"te-IN": "మైం ఠీక్ హూం"}},
+            "te-IN": {"text": "నేను బాగున్నాను", "romanization": "nenu baagunnaanu", "pronunciation_hints": {"hi-IN": "नेनु बागुन्नानु"}}
+          }
+        },
+        {
+          "id": "greet-thanks",
+          "languages": {
+            "hi-IN": {"text": "धन्यवाद", "romanization": "dhanyavaad", "pronunciation_hints": {"te-IN": "ధన్యవాద్"}},
+            "te-IN": {"text": "ధన్యవాదాలు", "romanization": "dhanyavaadaalu", "pronunciation_hints": {"hi-IN": "धन्यवादालु"}}
+          }
+        },
+        {
+          "id": "greet-name",
+          "languages": {
+            "hi-IN": {"text": "आपका नाम क्या है?", "romanization": "aapka naam kya hai", "pronunciation_hints": {"te-IN": "ఆప్కా నామ్ క్యా హై"}},
+            "te-IN": {"text": "మీ పేరు ఏమిటి?", "romanization": "mee peru emiti", "pronunciation_hints": {"hi-IN": "मी पेरु एमिटी"}}
+          }
+        }
+      ]
+    },
+    {
+      "id": "introductions",
+      "title": "Introductions",
+      "concepts": [
+        {
+          "id": "intro-my-name",
+          "languages": {
+            "hi-IN": {"text": "मेरा नाम रवि है", "romanization": "mera naam ravi hai", "pronunciation_hints": {"te-IN": "మేరా నామ్ రవి హై"}},
+            "te-IN": {"text": "నా పేరు రవి", "romanization": "naa peru ravi", "pronunciation_hints": {"hi-IN": "ना पेरु रवि"}}
+          }
+        },
+        {
+          "id": "intro-from-hyderabad",
+          "parallel_notes": {
+            "hi-IN:te-IN": "Hyderabad is the shared place name in both examples; the surrounding sentence is expressed differently.",
+            "te-IN:hi-IN": "Hyderabad is the shared place name in both examples; the surrounding sentence is expressed differently."
+          },
+          "languages": {
+            "hi-IN": {"text": "मैं हैदराबाद से आया हूँ", "romanization": "main hyderabad se aaya hoon", "pronunciation_hints": {"te-IN": "మైం హైదరాబాద్ సే ఆయా హూం"}},
+            "te-IN": {"text": "నేను హైదరాబాద్ నుండి వచ్చాను", "romanization": "nenu hyderabad nundi vachchaanu", "pronunciation_hints": {"hi-IN": "नेनु हैदराबाद नुंडि वच्चानु"}}
+          }
+        },
+        {
+          "id": "intro-nice-to-meet",
+          "languages": {
+            "hi-IN": {"text": "आपसे मिलकर खुशी हुई", "romanization": "aapse milkar khushi hui", "pronunciation_hints": {"te-IN": "ఆప్సే మిల్కర్ ఖుషీ హుయీ"}},
+            "te-IN": {"text": "మిమ్మల్ని కలవడం సంతోషం", "romanization": "mimmalni kalavadam santoshham", "pronunciation_hints": {"hi-IN": "मिम्मल्नि कलवडम् संतोषम्"}}
+          }
+        },
+        {
+          "id": "intro-where-from",
+          "languages": {
+            "hi-IN": {"text": "आप कहाँ से आए हैं?", "romanization": "aap kahaan se aaye hain", "pronunciation_hints": {"te-IN": "ఆప్ కహాం సే ఆయే హైం"}},
+            "te-IN": {"text": "మీరు ఎక్కడి నుండి వచ్చారు?", "romanization": "meeru ekkadi nundi vachchaaru", "pronunciation_hints": {"hi-IN": "मीरु एक्कडि नुंडि वच्चारु"}}
+          }
+        },
+        {
+          "id": "intro-student",
+          "languages": {
+            "hi-IN": {"text": "मैं विद्यार्थी हूँ", "romanization": "main vidyaarthi hoon", "pronunciation_hints": {"te-IN": "మైం విద్యార్థీ హూం"}},
+            "te-IN": {"text": "నేను విద్యార్థిని", "romanization": "nenu vidyaarthini", "pronunciation_hints": {"hi-IN": "नेनु विद्यार्थीनि"}}
+          }
+        }
+      ]
+    },
+    {
+      "id": "food-market",
+      "title": "Food & Market",
+      "concepts": [
+        {
+          "id": "market-price",
+          "parallel_notes": {
+            "hi-IN:te-IN": "Both phrases ask about a price. Compare कितने का in Hindi with ఎంత in Telugu.",
+            "te-IN:hi-IN": "Both phrases ask about a price. Compare ఎంత in Telugu with कितने का in Hindi."
+          },
+          "languages": {
+            "hi-IN": {"text": "यह कितने का है?", "romanization": "yah kitne ka hai", "pronunciation_hints": {"te-IN": "యహ్ కిత్నే కా హై"}},
+            "te-IN": {"text": "ఇది ఎంత?", "romanization": "idi entha", "pronunciation_hints": {"hi-IN": "इदि एन्त"}}
+          }
+        },
+        {
+          "id": "market-quantity",
+          "languages": {
+            "hi-IN": {"text": "एक किलो दीजिए", "romanization": "ek kilo deejiye", "pronunciation_hints": {"te-IN": "ఏక్ కిలో దీజియే"}},
+            "te-IN": {"text": "ఒక కిలో ఇవ్వండి", "romanization": "oka kilo ivvandi", "pronunciation_hints": {"hi-IN": "ओक किलो इव्वंडि"}}
+          }
+        },
+        {
+          "id": "food-water",
+          "languages": {
+            "hi-IN": {"text": "मुझे पानी चाहिए", "romanization": "mujhe paani chaahiye", "pronunciation_hints": {"te-IN": "ముఝే పానీ చాహియే"}},
+            "te-IN": {"text": "నాకు నీళ్లు కావాలి", "romanization": "naaku neellu kaavaali", "pronunciation_hints": {"hi-IN": "नाकु नील्लु कावालि"}}
+          }
+        },
+        {
+          "id": "food-less-chili",
+          "languages": {
+            "hi-IN": {"text": "मिर्च कम डालिए", "romanization": "mirch kam daaliye", "pronunciation_hints": {"te-IN": "మిర్చ్ కమ్ డాలియే"}},
+            "te-IN": {"text": "కారం తక్కువగా వేయండి", "romanization": "kaaram takkuvagaa veyandi", "pronunciation_hints": {"hi-IN": "कारम् तक्कुवगा वेयंडि"}}
+          }
+        },
+        {
+          "id": "food-tasty",
+          "languages": {
+            "hi-IN": {"text": "बहुत स्वादिष्ट है", "romanization": "bahut swaadisht hai", "pronunciation_hints": {"te-IN": "బహుత్ స్వాదిష్ట్ హై"}},
+            "te-IN": {"text": "చాలా బాగుంది", "romanization": "chaalaa baagundi", "pronunciation_hints": {"hi-IN": "चाला बागुंडि"}}
+          }
+        }
+      ]
+    }
   ]
 }

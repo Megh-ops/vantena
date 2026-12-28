@@ -13,11 +13,8 @@ from pathlib import Path
 
 app = FastAPI()
 DATA_DIR = Path(__file__).parent / "data"
-LESSONS_BY_TARGET = {}
-for lesson_file in ("lessons.json", "lessons_hi_from_te.json"):
-    with (DATA_DIR / lesson_file).open(encoding="utf-8") as source:
-        lesson = json.load(source)
-    LESSONS_BY_TARGET[lesson["target"]] = lesson
+with (DATA_DIR / "lessons.json").open(encoding="utf-8") as source:
+    LESSON_DATA = json.load(source)
 PASS_THRESHOLD = 0.30
 LANGUAGE_NAMES = {
     "hi-IN": "Hindi",
@@ -154,10 +151,152 @@ def health():
     }
 
 @app.get("/api/lessons")
-def lessons(target: str = "te-IN"):
-    if target not in LESSONS_BY_TARGET:
+def lessons(mother_tongue: str = "hi-IN", target: str = "te-IN"):
+    if mother_tongue not in LANGUAGE_NAMES or target not in LANGUAGE_NAMES:
+        raise HTTPException(status_code=400, detail="Unsupported language code")
+    if mother_tongue == target:
+        raise HTTPException(status_code=400, detail="Choose two different languages")
+    if not lesson_pair_is_complete(mother_tongue, target):
         raise HTTPException(status_code=404, detail="Lesson pair not found")
-    return LESSONS_BY_TARGET[target]
+
+    units = []
+    for unit in LESSON_DATA["units"]:
+        nodes = []
+        for concept in unit["concepts"]:
+            source = concept["languages"][mother_tongue]
+            destination = concept["languages"][target]
+            node = {
+                "id": concept["id"],
+                "target_text": destination["text"],
+                "meaning": source["text"],
+                "sound_focus": destination["romanization"],
+                "pronunciation_hint": destination["pronunciation_hints"][mother_tongue],
+            }
+            parallel_note = concept.get("parallel_notes", {}).get(
+                f"{mother_tongue}:{target}"
+            )
+            if parallel_note:
+                node["parallel_note"] = parallel_note
+            nodes.append(node)
+        units.append({"id": unit["id"], "title": unit["title"], "nodes": nodes})
+
+    return {
+        "mother_tongue": mother_tongue,
+        "mother_tongue_name": LANGUAGE_NAMES[mother_tongue],
+        "target": target,
+        "target_name": LANGUAGE_NAMES[target],
+        "units": units,
+        "journey": {
+            **LESSON_DATA["journeys"][f"{mother_tongue}:{target}"],
+            "hubs": [
+                {
+                    **hub,
+                    "available": bool(hub["concept_ids"]),
+                }
+                for hub in LESSON_DATA["journeys"][f"{mother_tongue}:{target}"]["hubs"]
+            ],
+        },
+    }
+
+def lesson_pair_is_complete(mother_tongue: str, target: str) -> bool:
+    concepts = [
+        concept
+        for unit in LESSON_DATA["units"]
+        for concept in unit["concepts"]
+    ]
+    language_data_complete = bool(concepts) and all(
+        all(
+            isinstance(language_data, dict)
+            and isinstance(language_data.get("text"), str)
+            and language_data["text"].strip()
+            and isinstance(language_data.get("romanization"), str)
+            and language_data["romanization"].strip()
+            for language_data in (
+                concept.get("languages", {}).get(mother_tongue),
+                concept.get("languages", {}).get(target),
+            )
+        )
+        and isinstance(
+            concept["languages"][target].get("pronunciation_hints", {}).get(mother_tongue),
+            str,
+        )
+        and concept["languages"][target]["pronunciation_hints"][mother_tongue].strip()
+        for concept in concepts
+    )
+    if not language_data_complete:
+        return False
+
+    journey = LESSON_DATA.get("journeys", {}).get(
+        f"{mother_tongue}:{target}"
+    )
+    hubs = journey.get("hubs") if isinstance(journey, dict) else None
+    if (
+        not isinstance(journey, dict)
+        or not isinstance(journey.get("origin"), str)
+        or not journey["origin"].strip()
+        or not isinstance(journey.get("destination"), str)
+        or not journey["destination"].strip()
+        or journey["origin"] == journey["destination"]
+        or not isinstance(hubs, list)
+        or not hubs
+    ):
+        return False
+
+    known_concept_ids = {concept.get("id") for concept in concepts}
+    hub_ids = set()
+    lesson_ids = set()
+    has_playable_hub = False
+    for hub in hubs:
+        if not isinstance(hub, dict):
+            return False
+        hub_id = hub.get("id")
+        lesson_id = hub.get("lesson_id")
+        hub_concept_ids = hub.get("concept_ids")
+        if (
+            not isinstance(hub_id, str)
+            or not hub_id.strip()
+            or hub_id in hub_ids
+            or not isinstance(hub.get("city"), str)
+            or not hub["city"].strip()
+            or not isinstance(hub.get("title"), str)
+            or not hub["title"].strip()
+            or not isinstance(hub.get("context"), str)
+            or not hub["context"].strip()
+            or not isinstance(lesson_id, str)
+            or not lesson_id.strip()
+            or lesson_id in lesson_ids
+            or not isinstance(hub_concept_ids, list)
+            or any(
+                not isinstance(concept_id, str)
+                or concept_id not in known_concept_ids
+                for concept_id in hub_concept_ids
+            )
+            or not isinstance(hub.get("map_x"), int)
+            or not 0 <= hub["map_x"] <= 1000
+            or not isinstance(hub.get("map_y"), int)
+            or not 0 <= hub["map_y"] <= 520
+        ):
+            return False
+        hub_ids.add(hub_id)
+        lesson_ids.add(lesson_id)
+        has_playable_hub = has_playable_hub or bool(hub_concept_ids)
+
+    return has_playable_hub
+
+@app.get("/api/lesson-pairs")
+def lesson_pairs():
+    return [
+        {
+            "mother_tongue": mother_tongue,
+            "mother_tongue_name": LANGUAGE_NAMES[mother_tongue],
+            "target": target,
+            "target_name": LANGUAGE_NAMES[target],
+        }
+        for mother_tongue in LANGUAGE_NAMES
+        for target in LANGUAGE_NAMES
+        if mother_tongue != target
+        and lesson_pair_is_complete(mother_tongue, target)
+    ]
 
 @app.get("/api/languages")
 def languages():
