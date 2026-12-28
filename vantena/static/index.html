@@ -11,7 +11,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .shell{max-width:1160px;margin:auto;padding:0 28px}
 .topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #dfcfb7}
 .brand{display:flex;align-items:center;gap:11px;color:var(--ink);font-size:24px;font-weight:800;letter-spacing:-.04em;text-decoration:none}
-.brand-mark{width:42px;height:42px;display:block;flex:none}
+.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:13px;background:#e8a34d}
 .top-actions{display:flex;align-items:center;gap:14px}
 .pair-label{color:var(--muted);font-size:13px}
 .pair-button,.quiet-button{background:#fffaf1;border:1px solid var(--line);border-radius:999px;padding:10px 16px;color:var(--ink);font-weight:700}
@@ -138,6 +138,7 @@ h1,h2,h3,p{margin-top:0}
 body{background:var(--paper);font-family:"Trebuchet MS","Baloo 2",system-ui,sans-serif}
 .shell{max-width:1120px}
 .topbar{height:72px;border-bottom:1px solid var(--line)}
+.brand-mark{width:40px;height:40px;border:2px solid var(--ink);border-radius:50%;background:var(--saffron)}
 .brand{font-size:23px;letter-spacing:-.06em}
 .pair-button,.quiet-button{border:2px solid var(--line);background:#fff;border-radius:999px}
 .pair-button{border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
@@ -435,7 +436,9 @@ body{background:var(--paper);font-family:"Trebuchet MS","Baloo 2",system-ui,sans
 <div class="shell">
 <header class="topbar">
   <a class="brand" href="#" aria-label="Vantena home" onclick="showJourney();return false">
-    <img class="brand-mark" src="/vantena-logo.svg" alt="" aria-hidden="true">vantena
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 36 36" width="28" height="28"><path d="M18 3 22 15l10 5v4l-10-2-2 9-3-1-1-8-8 3-2-2 8-7-2-12z" fill="#fff9e9"/></svg>
+    </span>vantena
   </a>
   <div class="top-actions">
     <span class="pair-label">LEARNING</span>
@@ -1003,7 +1006,7 @@ async function checkWriting(){
     }
     status.textContent = result.correct
       ? result.close_match
-        ? `Sarvam read “${result.recognized_text}” as the Kannada-script equivalent of Telugu “${glyph}”. That’s close enough for this check—progress is saved on this device.`
+        ? `Sarvam read “${result.recognized_text}”; that’s close enough to the Telugu guide “${glyph}”. Progress is saved on this device.`
         : `Sarvam read “${result.recognized_text}” — that matches. Progress saved on this device. Nice work!`
       : result.recognized_text
         ? writingMismatchMessage(result.recognized_text, glyph, language)

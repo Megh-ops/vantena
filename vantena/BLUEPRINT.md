@@ -24,7 +24,8 @@ implemented behavior.
 - **Script practice:** paired Devanagari/Telugu tiles, letter audio on
   selection/press (not hover), tracing, optional handwriting recognition
   through Document AI, and device-local progress for recognized target
-  letters, including known Kannada equivalents returned by OCR for Telugu.
+  letters, including known Kannada equivalents and vowel-mark OCR variants
+  for Telugu.
 - **Journey UI:** the airport-inspired journey is the home screen. Routes are
   configured separately for Hindi → Telugu (Delhi to Hyderabad) and Telugu →
   Hindi (Hyderabad to Delhi). The same schematic map adapts to phone screens,

@@ -414,8 +414,19 @@ TELUGU_SCRIPT_PRACTICE_GLYPHS = frozenset(
     "అఆఇఈఉఊఋఏఐఓఔ"
     "కఖగఘఙచఛజఝఞటఠడఢణతథదధనపఫబభమయరలవశషసహంః"
 )
+TELUGU_DEPENDENT_VOWEL_MARKS = frozenset(
+    chr(code_point)
+    for code_point in [
+        *range(0x0C3E, 0x0C49),
+        *range(0x0C4A, 0x0C4D),
+        0x0C55,
+        0x0C56,
+    ]
+    if unicodedata.category(chr(code_point)).startswith("M")
+)
 KANNADA_TO_TELUGU_SCRIPT_PRACTICE = {
-    chr(ord(glyph) + 0x80): glyph for glyph in TELUGU_SCRIPT_PRACTICE_GLYPHS
+    chr(ord(glyph) + 0x80): glyph
+    for glyph in TELUGU_SCRIPT_PRACTICE_GLYPHS | TELUGU_DEPENDENT_VOWEL_MARKS
 }
 
 
@@ -455,6 +466,13 @@ def check_script_practice(req: ScriptCheckReq):
             if unicodedata.category(character)[0] in {"L", "M"}
         )
 
+    def remove_telugu_vowel_marks(text):
+        return "".join(
+            character
+            for character in text
+            if character not in TELUGU_DEPENDENT_VOWEL_MARKS
+        )
+
     normalized_recognized = normalize_indic_text(recognized)
     normalized_expected = normalize_indic_text(req.expected_character)
     exact_match = normalized_recognized == normalized_expected
@@ -468,6 +486,35 @@ def check_script_practice(req: ScriptCheckReq):
             recognized_as_telugu == normalized_expected
             and recognized_as_telugu != normalized_recognized
         )
+        if not close_match:
+            recognized_base = remove_telugu_vowel_marks(recognized_as_telugu)
+            expected_base = remove_telugu_vowel_marks(normalized_expected)
+            recognized_marks = [
+                character
+                for character in recognized_as_telugu
+                if character in TELUGU_DEPENDENT_VOWEL_MARKS
+            ]
+            expected_marks = [
+                character
+                for character in normalized_expected
+                if character in TELUGU_DEPENDENT_VOWEL_MARKS
+            ]
+            marks_are_prefix_related = (
+                recognized_marks != expected_marks
+                and (
+                    recognized_marks == expected_marks[:len(recognized_marks)]
+                    or expected_marks == recognized_marks[:len(expected_marks)]
+                )
+            )
+            close_match = (
+                recognized_base == expected_base
+                and bool(recognized_base)
+                and any(
+                    unicodedata.category(character).startswith("L")
+                    for character in recognized_base
+                )
+                and marks_are_prefix_related
+            )
     return {
         "recognized_text": recognized,
         "correct": exact_match or close_match,

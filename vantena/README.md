@@ -78,8 +78,9 @@ save learned letters on this device. An optional writing check sends the
 learner's PNG to Sarvam Document AI (Sarvam Vision) as a handwritten Parse
 job. That job is asynchronous and the result is a text-recognition practice
 aid, not a handwriting-quality score. For Telugu practice, known Kannada
-counterparts count as close OCR matches and save progress; unrelated letters
-and other script mismatches still need another try.
+counterparts and OCR variants that differ only by a dependent vowel mark
+count as close matches and save progress; unrelated letters and different
+vowel marks still need another try.
 
 ## Sarvam AI integration
 

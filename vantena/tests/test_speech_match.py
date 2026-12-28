@@ -217,6 +217,54 @@ class SpeechMatchScoreTests(unittest.TestCase):
             }
         )
 
+    def test_script_practice_accepts_telugu_vowel_mark_ocr_variation(self):
+        image_data = base64.b64encode(b"\x89PNG\r\n\x1a\npractice").decode("ascii")
+        with (
+            patch("app.sarvam.read_handwriting", return_value="\u0c39\u0c3e"),
+            TestClient(app_module.app) as client,
+        ):
+            response = client.post(
+                "/api/script-practice/check",
+                json={
+                    "image_data": f"data:image/png;base64,{image_data}",
+                    "language_code": "te-IN",
+                    "expected_character": "\u0c39",
+                },
+            )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.json(), {
+                "recognized_text": "\u0c39\u0c3e",
+                "correct": True,
+                "close_match": True,
+            }
+        )
+
+    def test_script_practice_does_not_treat_different_vowel_marks_as_equal(self):
+        image_data = base64.b64encode(b"\x89PNG\r\n\x1a\npractice").decode("ascii")
+        with (
+            patch("app.sarvam.read_handwriting", return_value="\u0c39\u0c40"),
+            TestClient(app_module.app) as client,
+        ):
+            response = client.post(
+                "/api/script-practice/check",
+                json={
+                    "image_data": f"data:image/png;base64,{image_data}",
+                    "language_code": "te-IN",
+                    "expected_character": "\u0c39\u0c3e",
+                },
+            )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.json(), {
+                "recognized_text": "\u0c39\u0c40",
+                "correct": False,
+                "close_match": False,
+            }
+        )
+
     def test_script_practice_does_not_accept_a_different_kannada_letter(self):
         image_data = base64.b64encode(b"\x89PNG\r\n\x1a\npractice").decode("ascii")
         with (
