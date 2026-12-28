@@ -5,7 +5,7 @@ PROJECT OVERVIEW
 
 Vantena is a speaking-first language-learning prototype for learners who
 want to learn an Indian language through a language they already know.
-The hackathon prototype focuses on Hindi speakers learning Telugu.
+The hackathon prototype supports Hindi-to-Telugu and Telugu-to-Hindi.
 
 THE PROBLEM
 
@@ -21,32 +21,38 @@ after the speaking exercise.
 
 THE LEARNING EXPERIENCE
 
-1. The learner opens a fixed lesson of Telugu phrases.
-2. The phrase appears with its Hindi meaning and a transliteration
-   requested from Sarvam's transliteration API.
-3. Bulbul generates spoken audio for the Telugu phrase.
+1. The learner selects Hindi-to-Telugu or Telugu-to-Hindi.
+2. The phrase appears with its mother-tongue meaning and a reviewed
+   pronunciation hint in the learner's script, stored in fixed lesson
+   data.
+3. Bulbul v4 Flash speaks the target phrase with language-matched voices.
+   Telugu lessons alternate Tarun and Kavitha; Hindi lessons rotate
+   through Simran, Suman, Roopa, Ratan Social, and Shubh Stories Mixed.
 4. The learner records a short spoken response.
 5. Saaras transcribes the audio in Romanized text. The prototype
    compares that transcript with the lesson's Romanized sound target.
-6. If the response passes the current prototype threshold, or the
-   learner has tried three times, the Telugu script is revealed and
-   the app advances to the next phrase.
-7. On a below-threshold attempt, Sarvam 105B Conversations provides a
-   short, encouraging text tip. The curriculum itself remains fixed
-   lesson data; the model does not generate lesson content.
+6. Sarvam 105B Conversations provides a short, encouraging
+   pronunciation cue after every attempt. A passing response reveals
+   the target script. The learner can optionally play the feedback aloud.
+7. The learner uses Previous and Next controls to move through phrases.
+   Retries are unlimited; the app does not auto-advance. The curriculum
+   remains fixed lesson data; the model does not generate lesson content.
+8. The learner can switch language pairs at any time.
 
 WHY SARVAM AI
 
 Sarvam services support multiple steps in the prototype rather than
 being limited to a single demonstration call:
 
-- Bulbul text-to-speech speaks target-language phrases.
+- Bulbul v4 Flash text-to-speech speaks both target languages with
+  language-matched voices and can speak tutor feedback on demand.
 - Saaras speech-to-text transcribes learner audio in transliteration
   mode.
-- Sarvam's transliteration API renders Telugu phrases in the learner's
-  configured script.
-- Sarvam 105B Conversations generates brief corrective feedback after
-  a below-threshold response.
+- Sarvam's transliteration API is available as an integration helper.
+  The current lesson uses reviewed pronunciation hints because
+  automatic Romanized-to-Hindi transliteration was inconsistent.
+- Sarvam 105B Conversations generates a brief pronunciation cue after
+  every response.
 
 The current prototype also contains a Mayura translation helper, but
 the web application does not call it yet. Meanings currently come from
@@ -54,19 +60,20 @@ the fixed lesson data.
 
 CURRENT PROTOTYPE
 
-- Language pair: Hindi to Telugu.
-- Curriculum: one Greetings unit with five fixed phrases.
+- Language pairs: Hindi to Telugu and Telugu to Hindi.
+- Curriculum: one Greetings unit with five fixed phrases per pair.
 - Interaction: one phrase at a time, with listen and speak actions.
-- Progression: a normalized transcript-similarity threshold or a
-  maximum of three attempts reveals the target script and advances.
+- Progression: a normalized transcript-similarity threshold reveals
+  the target script; Previous and Next controls navigate phrases with
+  unlimited attempts and no automatic advance.
 - Assessment limitation: Saaras currently supplies a transcript, not a
   pronunciation score. The prototype uses normalized text similarity
   as an early matching heuristic; it is not phonetic assessment.
-- Feedback limitation: generated feedback is text in the current web
-  flow. It is not yet spoken aloud.
+- Feedback: generated feedback appears as text and can optionally be
+  spoken aloud using Bulbul.
 
-The score threshold and retry limit are prototype settings, not a claim
-that transcription similarity measures pronunciation quality. A future
+The score threshold is a prototype setting, not a claim that
+transcription similarity measures pronunciation quality. A future
 iteration can replace this heuristic if a suitable pronunciation
 assessment signal becomes available.
 
@@ -77,13 +84,12 @@ DESIGN PRINCIPLES
 - Use the learner's familiar language as a bridge to the target.
 - Introduce the target script after listening and speaking practice.
 - Make retries supportive and keep learners moving through the lesson.
-- Keep the first release focused on one language pair and a working
-  voice loop before expanding the curriculum.
+- Keep the first release focused on a small number of language pairs
+  and a working voice loop before expanding the curriculum.
 
 NEXT STEPS
 
-The next iterations can expand the Hindi-to-Telugu curriculum, improve
-speech assessment beyond text matching, add listening-choice and
-phrase-building exercises, and explore XP and lesson unlocking. A
-second language pair or image-based sign lesson is an optional stretch
-goal after the core learning loop is reliable.
+The next iterations can expand both curricula, improve speech
+assessment beyond text matching, add listening-choice and phrase-
+building exercises, explore XP and lesson unlocking, and evaluate
+image-based sign lessons after the core learning loop is reliable.

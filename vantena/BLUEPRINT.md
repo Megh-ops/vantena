@@ -1,8 +1,8 @@
 # Vantena: current flow blueprint
 
 This document describes the implemented prototype, not the full product
-roadmap. It supports fixed Hindi-to-Telugu and Telugu-to-Hindi Greetings
-units, each with five phrases.
+roadmap. It supports Hindi-to-Telugu and Telugu-to-Hindi lessons with
+Greetings, Introductions, and Food & Market units, each with five phrases.
 
 ## Page and lesson loading
 
@@ -28,7 +28,24 @@ flowchart TD
     P --> G
     G -->|Previous or Next| R["Show selected adjacent phrase"]
     R --> F
+    G -->|Try your own phrase| S["POST /api/try-phrase"]
+    S --> T["Transliterate Romanized input when selected"]
+    T --> U["Mayura translates to native target script"]
+    U --> V["Transliteration provides Romanized target for Say it like this"]
+    V --> W["Bulbul speaks translated phrase"]
+    W --> X["Practice with Saaras and receive 105B feedback"]
+    A -->|Learn the scripts tab| Y["Browse paired Devanagari and Telugu letter tiles"]
+    Y --> Z["Trace a tile and write it from memory"]
+    Z --> AA["POST /api/script-practice/check"]
+    AA --> AB["Sarvam Vision Parse reads handwritten PNG"]
 ```
+
+`GET /api/health` is available without credentials and reports whether
+Sarvam features are configured. Sarvam-dependent routes return HTTP 503
+with setup instructions when `SARVAM_API_KEY` is missing.
+Handwriting checks submit a single PNG as a Sarvam Document AI Parse job,
+poll its status, and compare the recognized text with the selected glyph.
+The image is submitted only when the learner asks to check their writing.
 
 ## Speaking and feedback request
 
@@ -79,8 +96,8 @@ probability is confidence in the detected language, not confidence that
 the learner pronounced the phrase correctly. The current adapter uses
 the transcript and does not use `language_probability`.
 
-Both lessons store `pronunciation_hint` values in their fixed data
-instead of generating them from Romanized text at runtime. Experiments
+Fixed lessons store `pronunciation_hint` values in their data instead of
+generating them from Romanized text at runtime. Experiments
 with Sarvam's transliteration API produced inconsistent results for
 these phrases. The API helper remains available, but future lesson pairs
 should treat generated transliterations as drafts for review by a
@@ -88,11 +105,12 @@ fluent speaker before teaching them.
 
 ## Implemented versus planned
 
-Implemented: both fixed lesson pairs, pronunciation hints in each
-learner's script, language-matched Bulbul voices, Saaras transcription,
-text-based matching, unlimited retries, manual navigation, and 105B
-pronunciation cues with optional Bulbul audio playback.
+Implemented: both lesson pairs and all three units, pronunciation hints
+in each learner's script, language-matched Bulbul voices, Saaras
+transcription, text-based matching, unlimited retries, manual navigation,
+custom phrase translation/practice, script tiles with handwritten
+recognition, and 105B pronunciation cues with optional Bulbul audio
+playback.
 
-Not yet connected to the lesson flow: Mayura translations. Also planned
-but not implemented: additional units, choice/build exercises, XP and
+Still planned: additional language pairs, choice/build exercises, XP and
 unlocks, and image-based lessons.

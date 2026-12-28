@@ -1,4 +1,5 @@
 import importlib
+import base64
 import os
 import unittest
 from unittest.mock import patch
@@ -11,6 +12,164 @@ app_module = importlib.import_module("app")
 
 
 class SpeechMatchScoreTests(unittest.TestCase):
+    def test_health_is_available_without_sarvam_api_key(self):
+        with (
+            patch("app.sarvam.client", None),
+            TestClient(app_module.app) as client,
+        ):
+            health = client.get("/api/health")
+            speech = client.post(
+                "/api/speak",
+                json={
+                    "text": "నమస్కారం",
+                    "language_code": "te-IN",
+                    "speaker": "tarun_te_narration",
+                },
+            )
+            handwriting = client.post(
+                "/api/script-practice/check",
+                json={
+                    "image_data": "data:image/png;base64,iVBORw0KGgpw",
+                    "language_code": "hi-IN",
+                    "expected_character": "क",
+                },
+            )
+
+        self.assertEqual(health.status_code, 200)
+        self.assertEqual(
+            health.json(), {"status": "degraded", "sarvam_configured": False}
+        )
+        self.assertEqual(speech.status_code, 503)
+        self.assertIn("SARVAM_API_KEY", speech.json()["detail"])
+        self.assertEqual(handwriting.status_code, 503)
+        self.assertIn("SARVAM_API_KEY", handwriting.json()["detail"])
+
+    def test_try_phrase_connects_translation_transliteration_and_speech(self):
+        with (
+            patch("app.sarvam.translate", return_value="मुझे चाय चाहिए") as translate,
+            patch("app.sarvam.transliterate", return_value="mujhe chaay chaahiye") as transliterate,
+            patch("app.sarvam.speak", return_value="audio-data") as speak,
+            TestClient(app_module.app) as client,
+        ):
+            response = client.post(
+                "/api/try-phrase",
+                json={
+                    "text": "నాకు టీ కావాలి",
+                    "mother_tongue": "te-IN",
+                    "target": "hi-IN",
+                },
+            )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.json(),
+            {
+                "target_text": "मुझे चाय चाहिए",
+                "sound_focus": "mujhe chaay chaahiye",
+                "audio_b64": "audio-data",
+            },
+        )
+        translate.assert_called_once_with("నాకు టీ కావాలి", "te-IN", "hi-IN")
+        transliterate.assert_called_once_with("मुझे चाय चाहिए", "hi-IN", "en-IN")
+        speak.assert_called_once_with(
+            "मुझे चाय चाहिए", "hi-IN", "simran_hi_social_energetic"
+        )
+
+    def test_try_phrase_transliterates_romanized_input_before_translation(self):
+        with (
+            patch("app.sarvam.transliterate", side_effect=[
+                "నా నాన్నగారు నా గురించి చాలా టెన్షన్ పడుతున్నారు రేపు ఫ్యూచర్ గురించి",
+                "naa nannagaaru naa gurinchi chaalaa tension padutunnaaru",
+            ]) as transliterate,
+            patch("app.sarvam.translate", return_value="मेरे पिताजी मेरी चिंता कर रहे हैं") as translate,
+            patch("app.sarvam.speak", return_value="audio-data"),
+            TestClient(app_module.app) as client,
+        ):
+            response = client.post(
+                "/api/try-phrase",
+                json={
+                    "text": "naa nannagaru naa gurunchi chaala tension paduthunaru repu future gurunchi",
+                    "mother_tongue": "te-IN",
+                    "target": "hi-IN",
+                    "input_script": "romanized",
+                },
+            )
+
+        self.assertEqual(response.status_code, 200)
+        translate.assert_called_once_with(
+            "నా నాన్నగారు నా గురించి చాలా టెన్షన్ పడుతున్నారు రేపు ఫ్యూచర్ గురించి",
+            "te-IN",
+            "hi-IN",
+        )
+        self.assertEqual(
+            transliterate.call_args_list[0].args,
+            (
+                "naa nannagaru naa gurunchi chaala tension paduthunaru repu future gurunchi",
+                "en-IN",
+                "te-IN",
+            ),
+        )
+        self.assertEqual(transliterate.call_count, 2)
+
+    def test_script_practice_check_returns_document_ai_recognition(self):
+        image_data = base64.b64encode(b"\x89PNG\r\n\x1a\npractice").decode("ascii")
+        with (
+            patch("app.sarvam.read_handwriting", return_value="क") as read_handwriting,
+            TestClient(app_module.app) as client,
+        ):
+            response = client.post(
+                "/api/script-practice/check",
+                json={
+                    "image_data": f"data:image/png;base64,{image_data}",
+                    "language_code": "hi-IN",
+                    "expected_character": "क",
+                },
+            )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.json(), {"recognized_text": "क", "correct": True}
+        )
+        read_handwriting.assert_called_once_with(b"\x89PNG\r\n\x1a\npractice", "hi-IN")
+
+    def test_script_practice_rejects_character_from_wrong_script(self):
+        image_data = base64.b64encode(b"\x89PNG\r\n\x1a\npractice").decode("ascii")
+        with (
+            patch("app.sarvam.read_handwriting") as read_handwriting,
+            TestClient(app_module.app) as client,
+        ):
+            response = client.post(
+                "/api/script-practice/check",
+                json={
+                    "image_data": f"data:image/png;base64,{image_data}",
+                    "language_code": "hi-IN",
+                    "expected_character": "క",
+                },
+            )
+
+        self.assertEqual(response.status_code, 400)
+        read_handwriting.assert_not_called()
+
+    def test_script_practice_does_not_pass_a_different_recognized_letter(self):
+        image_data = base64.b64encode(b"\x89PNG\r\n\x1a\npractice").decode("ascii")
+        with (
+            patch("app.sarvam.read_handwriting", return_value="ख"),
+            TestClient(app_module.app) as client,
+        ):
+            response = client.post(
+                "/api/script-practice/check",
+                json={
+                    "image_data": f"data:image/png;base64,{image_data}",
+                    "language_code": "hi-IN",
+                    "expected_character": "क",
+                },
+            )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.json(), {"recognized_text": "ख", "correct": False}
+        )
+
     def test_lessons_endpoint_can_select_reverse_language_pair(self):
         with TestClient(app_module.app) as client:
             response = client.get("/api/lessons?target=hi-IN")
@@ -19,6 +178,10 @@ class SpeechMatchScoreTests(unittest.TestCase):
         self.assertEqual(response.json()["mother_tongue"], "te-IN")
         self.assertEqual(response.json()["target"], "hi-IN")
         self.assertEqual(response.json()["target_name"], "Hindi")
+        self.assertEqual(
+            [len(unit["nodes"]) for unit in response.json()["units"]],
+            [5, 5, 5],
+        )
 
     def test_speak_endpoint_passes_selected_telugu_voice_to_bulbul(self):
         with (

@@ -20,7 +20,7 @@ than a prerequisite for beginning.
 
 ## Current lesson flow
 
-1. A fixed lesson supplies target phrases, mother-tongue meanings,
+1. A lesson supplies target phrases, mother-tongue meanings,
    Romanized sound targets, and reviewed pronunciation hints in the
    learner's script.
 2. The pronunciation hint is shown from lesson data. This avoids relying
@@ -43,6 +43,20 @@ Telugu → Hindi.
 See [BLUEPRINT.md](./BLUEPRINT.md) for Mermaid diagrams of the current
 browser, backend, and Sarvam request flows.
 
+The **Try your own phrase** box accepts a phrase in the learner's language,
+transliterates Romanized input into the learner's script when selected,
+translates it colloquially into native target script with Mayura, displays
+a Romanized “say it like this” line, plays target-language audio with
+Bulbul, and checks a recording with Saaras plus a 105B cue that says what
+went right and what to practice next.
+
+The **Learn the scripts** tab pairs common Devanagari and Telugu sound
+families, lets learners hear a selected letter, trace it, and write it from
+memory. An optional writing check sends the learner's PNG to Sarvam
+Document AI (Sarvam Vision) as a handwritten Parse job. That job is
+asynchronous and the result is a text-recognition practice aid, not a
+handwriting-quality score.
+
 ## Sarvam AI integration
 
 - **Bulbul v4 Flash:** target-phrase text-to-speech. Telugu uses Tarun
@@ -55,9 +69,8 @@ browser, backend, and Sarvam request flows.
   Romanized-to-Hindi results were inconsistent.
 - **Sarvam 105B Conversations:** a short, encouraging pronunciation cue
   on every attempt, including before a phrase advances.
-- **Mayura:** a helper exists in the client module, but is not yet
-  connected to the web application; lesson meanings currently come
-  from fixed data.
+- **Mayura:** translates learner-entered phrases in modern colloquial
+  mode for the custom phrase practice flow.
 
 ### Assessment limitation
 
@@ -69,8 +82,10 @@ language identification, not pronunciation correctness.
 
 ## Prototype scope
 
-- Two fixed pairs: Hindi to Telugu and Telugu to Hindi.
-- One Greetings unit containing five phrases per pair.
+- Two pairs: Hindi to Telugu and Telugu to Hindi.
+- Three units—Greetings, Introductions, and Food & Market—with five
+  phrases each per pair.
+- Custom phrase practice using Mayura and generated transliteration.
 - One phrase displayed at a time, with manual Previous/Next controls.
 - Listen, speak, encouraging text feedback with optional audio playback,
   and target-script reveal after a qualifying transcript match.

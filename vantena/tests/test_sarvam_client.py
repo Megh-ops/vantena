@@ -50,8 +50,62 @@ class SarvamClientTests(unittest.TestCase):
 
         self.assertEqual(result, "A playful pronunciation cue")
         system_prompt = completions.call_args.kwargs["messages"][0]["content"]
-        self.assertIn("phrase-specific reaction", system_prompt)
-        self.assertIn("'Nice work'", system_prompt)
+        self.assertIn("name one specific thing that went right", system_prompt)
+        self.assertIn("pronunciation improvement", system_prompt)
+        self.assertIn("do not invent what the learner's mouth did", system_prompt)
+
+    def test_translate_uses_native_modern_colloquial_output(self):
+        response = SimpleNamespace(translated_text="मेरे पिताजी चिंतित हैं")
+        with patch.object(
+            sarvam_client.client.text, "translate", return_value=response
+        ) as translate:
+            result = sarvam_client.translate(
+                "నా నాన్నగారు चिंतగా ఉన్నారు", "te-IN", "hi-IN"
+            )
+
+        self.assertEqual(result, "मेरे पिताजी चिंतित हैं")
+        translate.assert_called_once_with(
+            input="నా నాన్నగారు चिंतగా ఉన్నారు",
+            source_language_code="te-IN",
+            target_language_code="hi-IN",
+            model="mayura:v1",
+            mode="modern-colloquial",
+            output_script="fully-native",
+        )
+
+    def test_document_ai_reads_handwriting_and_returns_text_blocks(self):
+        job = SimpleNamespace(job_id="job-1")
+        status = SimpleNamespace(status="completed")
+        result = SimpleNamespace(
+            documents=[
+                SimpleNamespace(
+                    pages=[
+                        SimpleNamespace(
+                            blocks=[
+                                SimpleNamespace(text=" क "),
+                                SimpleNamespace(text=""),
+                            ]
+                        )
+                    ]
+                )
+            ]
+        )
+        with (
+            patch.object(sarvam_client.client.doc_ai, "parse", return_value=job) as parse,
+            patch.object(sarvam_client.client.doc_ai, "get_status", return_value=status),
+            patch.object(sarvam_client.client.doc_ai, "get_results", return_value=result),
+        ):
+            recognized = sarvam_client.read_handwriting(b"png-bytes", "hi-IN")
+
+        self.assertEqual(recognized, "क")
+        args = parse.call_args.kwargs
+        self.assertEqual(args["language"], "hi-IN")
+        self.assertEqual(args["content_type"], "handwritten")
+        self.assertEqual(args["output_format"], "md")
+        file_info = args["file"][0]
+        self.assertEqual(file_info[0], "writing.png")
+        self.assertEqual(file_info[1].read(), b"png-bytes")
+        self.assertEqual(file_info[2], "image/png")
 
     def test_indic_to_indic_transliteration_chains_through_english(self):
         responses = [

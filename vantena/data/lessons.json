@@ -10,6 +10,20 @@
       {"id": "g3", "target_text": "నేను బాగున్నాను", "meaning": "मैं ठीक हूँ", "sound_focus": "nenu baagunnaanu", "pronunciation_hint": "नेनु बागुन्नानु"},
       {"id": "g4", "target_text": "ధన్యవాదాలు", "meaning": "धन्यवाद", "sound_focus": "dhanyavaadaalu", "pronunciation_hint": "धन्यवादालु"},
       {"id": "g5", "target_text": "మీ పేరు ఏమిటి?", "meaning": "आपका नाम क्या है?", "sound_focus": "mee peru emiti", "pronunciation_hint": "मी पेरु एमिटी"}
+    ]},
+    {"id": "introductions", "title": "Introductions", "nodes": [
+      {"id": "i1", "target_text": "నా పేరు రవి", "meaning": "मेरा नाम रवि है", "sound_focus": "naa peru ravi", "pronunciation_hint": "ना पेरु रवि"},
+      {"id": "i2", "target_text": "నేను హైదరాబాద్ నుండి వచ్చాను", "meaning": "मैं हैदराबाद से आया हूँ", "sound_focus": "nenu hyderabad nundi vachchaanu", "pronunciation_hint": "नेनु हैदराबाद नुंडि वच्चानु"},
+      {"id": "i3", "target_text": "మిమ్మల్ని కలవడం సంతోషం", "meaning": "आपसे मिलकर खुशी हुई", "sound_focus": "mimmalni kalavadam santoshham", "pronunciation_hint": "मिम्मल्नि कलवडम् संतोषम्"},
+      {"id": "i4", "target_text": "మీరు ఎక్కడి నుండి వచ్చారు?", "meaning": "आप कहाँ से आए हैं?", "sound_focus": "meeru ekkadi nundi vachchaaru", "pronunciation_hint": "मीरु एक्कडि नुंडि वच्चारु"},
+      {"id": "i5", "target_text": "నేను విద్యార్థిని", "meaning": "मैं विद्यार्थी हूँ", "sound_focus": "nenu vidyaarthini", "pronunciation_hint": "नेनु विद्यार्थीनि"}
+    ]},
+    {"id": "food-market", "title": "Food & Market", "nodes": [
+      {"id": "f1", "target_text": "ఇది ఎంత?", "meaning": "यह कितने का है?", "sound_focus": "idi entha", "pronunciation_hint": "इदि एन्त"},
+      {"id": "f2", "target_text": "ఒక కిలో ఇవ్వండి", "meaning": "एक किलो दीजिए", "sound_focus": "oka kilo ivvandi", "pronunciation_hint": "ओक किलो इव्वंडि"},
+      {"id": "f3", "target_text": "నాకు నీళ్లు కావాలి", "meaning": "मुझे पानी चाहिए", "sound_focus": "naaku neellu kaavaali", "pronunciation_hint": "नाकु नील्लु कावालि"},
+      {"id": "f4", "target_text": "కారం తక్కువగా వేయండి", "meaning": "मिर्च कम डालिए", "sound_focus": "kaaram takkuvagaa veyandi", "pronunciation_hint": "कारम् तक्कुवगा वेयंडि"},
+      {"id": "f5", "target_text": "చాలా బాగుంది", "meaning": "बहुत स्वादिष्ट है", "sound_focus": "chaalaa baagundi", "pronunciation_hint": "चाला बागुंडि"}
     ]}
   ]
 }
