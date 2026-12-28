@@ -19,7 +19,81 @@ for lesson_file in ("lessons.json", "lessons_hi_from_te.json"):
         lesson = json.load(source)
     LESSONS_BY_TARGET[lesson["target"]] = lesson
 PASS_THRESHOLD = 0.30
-LANGUAGE_NAMES = {"hi-IN": "Hindi", "te-IN": "Telugu"}
+LANGUAGE_NAMES = {
+    "hi-IN": "Hindi",
+    "te-IN": "Telugu",
+    "ta-IN": "Tamil",
+    "kn-IN": "Kannada",
+    "bn-IN": "Bengali",
+    "mr-IN": "Marathi",
+    "gu-IN": "Gujarati",
+    "ml-IN": "Malayalam",
+    "od-IN": "Odia",
+    "ur-IN": "Urdu",
+}
+
+SCENARIOS = {
+    "sugarcane": {
+        "title": "Sugarcane juice",
+        "subtitle": "Order a fresh glass",
+        "icon": "SC",
+        "phrases": [
+            "One glass of sugarcane juice, please.",
+            "Please add less ice.",
+            "How much does it cost?",
+        ],
+    },
+    "coconut": {
+        "title": "Coconut water",
+        "subtitle": "Ask for a tender coconut",
+        "icon": "CW",
+        "phrases": [
+            "One tender coconut, please.",
+            "Please open it from the top.",
+            "Can I have it without a straw?",
+        ],
+    },
+    "vehicles": {
+        "title": "Ride a vehicle",
+        "subtitle": "Talk to a cab or auto driver",
+        "icon": "RC",
+        "phrases": [
+            "Please take me to this address.",
+            "How much is the fare?",
+            "Please turn on the meter.",
+        ],
+    },
+    "metro": {
+        "title": "Take the metro",
+        "subtitle": "Find a platform and buy a ticket",
+        "icon": "M",
+        "phrases": [
+            "Where is the nearest metro station?",
+            "One ticket, please.",
+            "Which platform goes to this station?",
+        ],
+    },
+    "hospital": {
+        "title": "Nearby hospital",
+        "subtitle": "Ask for urgent directions",
+        "icon": "H",
+        "phrases": [
+            "Where is the nearest hospital?",
+            "I need a doctor.",
+            "Please call for help.",
+        ],
+    },
+    "school": {
+        "title": "Nearby school",
+        "subtitle": "Find a school or ask for directions",
+        "icon": "S",
+        "phrases": [
+            "Where is the nearest school?",
+            "How do I get there?",
+            "Is this the main road?",
+        ],
+    },
+}
 
 class SpeakReq(BaseModel):
     text: str
@@ -45,6 +119,14 @@ class ScriptCheckReq(BaseModel):
 SPEAKERS_BY_TARGET = {
     "te-IN": "tarun_te_narration",
     "hi-IN": "simran_hi_social_energetic",
+    "ta-IN": "anushka",
+    "kn-IN": "anushka",
+    "bn-IN": "anushka",
+    "mr-IN": "anushka",
+    "gu-IN": "anushka",
+    "ml-IN": "anushka",
+    "od-IN": "anushka",
+    "ur-IN": "anushka",
 }
 
 def sarvam_call(operation, *args):
@@ -76,6 +158,79 @@ def lessons(target: str = "te-IN"):
     if target not in LESSONS_BY_TARGET:
         raise HTTPException(status_code=404, detail="Lesson pair not found")
     return LESSONS_BY_TARGET[target]
+
+@app.get("/api/languages")
+def languages():
+    return [
+        {"code": code, "name": name}
+        for code, name in LANGUAGE_NAMES.items()
+    ]
+
+@app.get("/api/scenarios")
+def scenarios(mother_tongue: str = "hi-IN", target: str = "te-IN"):
+    if mother_tongue not in LANGUAGE_NAMES or target not in LANGUAGE_NAMES:
+        raise HTTPException(status_code=400, detail="Unsupported language pair")
+    if mother_tongue == target:
+        raise HTTPException(status_code=400, detail="Choose two different languages")
+
+    return [
+        {
+            "id": scenario_id,
+            "title": scenario["title"],
+            "subtitle": scenario["subtitle"],
+            "icon": scenario["icon"],
+            "locked": False,
+        }
+        for scenario_id, scenario in SCENARIOS.items()
+    ]
+
+@app.get("/api/scenario")
+def scenario(
+    scenario_id: str,
+    mother_tongue: str = "hi-IN",
+    target: str = "te-IN",
+):
+    if scenario_id not in SCENARIOS:
+        raise HTTPException(status_code=404, detail="Scenario not found")
+    if mother_tongue not in LANGUAGE_NAMES or target not in LANGUAGE_NAMES:
+        raise HTTPException(status_code=400, detail="Unsupported language pair")
+    if mother_tongue == target:
+        raise HTTPException(status_code=400, detail="Choose two different languages")
+
+    scenario_data = SCENARIOS[scenario_id]
+    nodes = []
+    for index, phrase in enumerate(scenario_data["phrases"], start=1):
+        translated = sarvam_call(
+            sarvam.translate, phrase, "en-IN", target
+        )
+        meaning = sarvam_call(
+            sarvam.translate, phrase, "en-IN", mother_tongue
+        )
+        pronunciation = sarvam_call(
+            sarvam.transliterate, translated, target, "en-IN"
+        )
+        pronunciation_hint = sarvam_call(
+            sarvam.transliterate, translated, target, mother_tongue
+        )
+        nodes.append({
+            "id": f"{scenario_id}-{index}",
+            "target_text": translated,
+            "meaning": meaning,
+            "sound_focus": pronunciation,
+            "pronunciation_hint": pronunciation_hint,
+            "exercise": "speak",
+        })
+
+    return {
+        "id": scenario_id,
+        "title": scenario_data["title"],
+        "subtitle": scenario_data["subtitle"],
+        "mother_tongue": mother_tongue,
+        "mother_tongue_name": LANGUAGE_NAMES[mother_tongue],
+        "target": target,
+        "target_name": LANGUAGE_NAMES[target],
+        "nodes": nodes,
+    }
 
 @app.post("/api/speak")
 def speak(req: SpeakReq):

@@ -170,6 +170,71 @@ class SpeechMatchScoreTests(unittest.TestCase):
             response.json(), {"recognized_text": "ख", "correct": False}
         )
 
+    def test_languages_endpoint_lists_the_supported_map_languages(self):
+        with TestClient(app_module.app) as client:
+            response = client.get("/api/languages")
+
+        self.assertEqual(response.status_code, 200)
+        languages = response.json()
+        self.assertGreaterEqual(len(languages), 10)
+        self.assertIn({"code": "ta-IN", "name": "Tamil"}, languages)
+        self.assertIn({"code": "ur-IN", "name": "Urdu"}, languages)
+
+    def test_scenarios_endpoint_returns_real_world_stops(self):
+        with TestClient(app_module.app) as client:
+            response = client.get(
+                "/api/scenarios?mother_tongue=hi-IN&target=ta-IN"
+            )
+
+        self.assertEqual(response.status_code, 200)
+        scenario_ids = [scenario["id"] for scenario in response.json()]
+        self.assertIn("sugarcane", scenario_ids)
+        self.assertIn("coconut", scenario_ids)
+        self.assertIn("vehicles", scenario_ids)
+        self.assertIn("metro", scenario_ids)
+        self.assertIn("hospital", scenario_ids)
+        self.assertIn("school", scenario_ids)
+
+    def test_scenario_endpoint_generates_three_practice_nodes(self):
+        with (
+            patch("app.sarvam.translate", side_effect=[
+                "Tamil phrase 1",
+                "Hindi meaning 1",
+                "Tamil phrase 2",
+                "Hindi meaning 2",
+                "Tamil phrase 3",
+                "Hindi meaning 3",
+            ]),
+            patch(
+                "app.sarvam.transliterate",
+                side_effect=[
+                    "Tamil phrase 1 romanized",
+                    "तमिल वाक्य 1",
+                    "Tamil phrase 2 romanized",
+                    "तमिल वाक्य 2",
+                    "Tamil phrase 3 romanized",
+                    "तमिल वाक्य 3",
+                ],
+            ),
+            TestClient(app_module.app) as client,
+        ):
+            response = client.get(
+                "/api/scenario",
+                params={
+                    "scenario_id": "sugarcane",
+                    "mother_tongue": "hi-IN",
+                    "target": "ta-IN",
+                },
+            )
+
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertEqual(data["target"], "ta-IN")
+        self.assertEqual(data["target_name"], "Tamil")
+        self.assertEqual(len(data["nodes"]), 3)
+        self.assertEqual(data["nodes"][0]["target_text"], "Tamil phrase 1")
+        self.assertEqual(data["nodes"][0]["meaning"], "Hindi meaning 1")
+
     def test_lessons_endpoint_can_select_reverse_language_pair(self):
         with TestClient(app_module.app) as client:
             response = client.get("/api/lessons?target=hi-IN")

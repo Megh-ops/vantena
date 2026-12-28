@@ -82,6 +82,12 @@ language identification, not pronunciation correctness.
 
 ## Prototype scope
 
+- Ten supported language choices: Hindi, Telugu, Tamil, Kannada, Bengali,
+  Marathi, Gujarati, Malayalam, Odia, and Urdu.
+- A bridge-themed city map with scenario stops for sugarcane juice, coconut
+  water, cabs and autos, metro travel, hospitals, and schools.
+- Scenario phrases are translated and transliterated through Sarvam Mayura
+  and the transliteration API, then use the existing listen/speak loop.
 - Two pairs: Hindi to Telugu and Telugu to Hindi.
 - Three units—Greetings, Introductions, and Food & Market—with five
   phrases each per pair.
