@@ -46,10 +46,15 @@ schedule or a claim that those destinations have direct air service.
 Choose an available destination to receive its city-to-city flight ticket
 before the lesson. Complete the lesson by viewing each phrase and choosing
 **Complete lesson**; the same ticket is stamped and a passport stamp is
-saved. Progress is stored in this browser separately for each language
-direction, is not duplicated when you review a completed lesson, and does
-not sync to another device. Only destinations with reviewed phrases can be
-played; the remaining hubs are shown as coming soon.
+saved. An additional speaking-mastery stamp is awarded when every phrase's
+best speech-match score is strictly above 60%. This is based on transcript
+text similarity, not acoustic pronunciation accuracy. Failed speaking checks
+are saved to **Recap & mistakes** until a later check passes. Lesson progress,
+recaps, and script-writing progress are stored on this device and separated
+by language pair or target script; they do not sync to another device.
+Reviewing a completed lesson does not duplicate its rewards. Only
+destinations with reviewed phrases can be played; the remaining hubs are
+shown as coming soon.
 
 See [BLUEPRINT.md](./BLUEPRINT.md) for the product direction, current
 prototype inventory, phased roadmap, and Mermaid diagrams of the browser,
@@ -63,10 +68,11 @@ Bulbul, and checks a recording with Saaras plus a 105B cue that says what
 went right and what to practice next.
 
 The **Learn the scripts** tab pairs common Devanagari and Telugu sound
-families, lets learners hear a selected letter, trace it, and write it from
-memory. An optional writing check sends the learner's PNG to Sarvam
-Document AI (Sarvam Vision) as a handwritten Parse job. That job is
-asynchronous and the result is a text-recognition practice aid, not a
+families, speaks the target-script letter on hover or selection, and lets
+learners trace and write it from memory. Correct writing checks save learned
+letters on this device. An optional writing check sends the learner's PNG
+to Sarvam Document AI (Sarvam Vision) as a handwritten Parse job. That job
+is asynchronous and the result is a text-recognition practice aid, not a
 handwriting-quality score.
 
 ## Sarvam AI integration
@@ -115,7 +121,8 @@ language identification, not pronunciation correctness.
 
 Additional city lessons, a final spoken roleplay, meaning checks, phrase
 building, and image-based lessons are future work. Lesson unlocks and
-device-local tickets/passport stamps are implemented.
+device-local tickets, completion/mastery stamps, recap mistakes, and
+script-writing progress are implemented.
 
 ### Migrated phrase notes
 

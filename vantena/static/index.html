@@ -47,6 +47,18 @@ h1,h2,h3,p{margin-top:0}
 .unit-meta{margin-top:8px;color:#927f68;font-size:11px;font-weight:800;letter-spacing:.04em}
 .unit-action{min-width:106px;padding:10px 14px;border:0;border-radius:999px;background:var(--leaf);color:white;font-weight:800}
 .unit-action:hover{background:#345c45}
+.recap-summary{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
+.recap-summary span{padding:9px 13px;border:1px solid var(--line);border-radius:999px;background:#fffaf1;color:var(--muted);font-size:12px;font-weight:800}
+.recap-sections{display:grid;gap:22px}
+.recap-section{padding:18px;background:var(--card);border:1px solid var(--line);border-radius:20px}
+.recap-section h3{margin:0 0 12px;font:700 20px Georgia,"Times New Roman",serif}
+.recap-list{display:grid;gap:10px}
+.recap-card{padding:14px;border:1px solid var(--line);border-radius:15px;background:#fffdf8}
+.recap-card h4{margin:0 0 6px;font-size:16px}
+.recap-card p{margin:5px 0;color:var(--muted);font-size:13px;line-height:1.5}
+.recap-target{color:var(--ink)!important;font-size:18px!important;font-weight:700}
+.recap-card button{margin-top:7px;padding:9px 13px;border:0;border-radius:999px;background:var(--leaf);color:white;font-weight:800}
+.recap-empty{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
 .side-card{padding:21px;background:#f2e7d2;border:1px solid #e7d6b8;border-radius:22px}
 .side-card h2{margin:0 0 9px;font:700 23px Georgia,"Times New Roman",serif}
 .side-card p{color:var(--muted);font-size:14px;line-height:1.55}
@@ -84,8 +96,11 @@ h1,h2,h3,p{margin-top:0}
 .script-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:11px}
 .script-tile{min-height:112px;padding:12px 8px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 4px 14px #6543210a}
 .script-tile:hover,.script-tile[aria-pressed="true"]{border-color:#6c9278;box-shadow:0 0 0 2px #6c927825}
+.script-tile.is-learned{background:#f0f8f0;border-color:#86b294}
 .tile-glyphs{display:flex;justify-content:center;gap:12px;font-family:Georgia,"Noto Sans Devanagari","Noto Sans Telugu",serif;font-size:27px;line-height:1.2}
 .tile-sound{display:block;margin-top:7px;color:var(--muted);font-size:12px;font-weight:800}
+.tile-learned{display:block;margin-top:5px;color:var(--leaf);font-size:10px;font-weight:900}
+#script-progress-summary{margin:0 0 14px;color:var(--muted);font-size:13px}
 .script-practice{display:grid;grid-template-columns:minmax(180px,.7fr) minmax(0,1.3fr);gap:22px;margin:24px 0 60px;padding:24px;background:#f2e7d2;border:1px solid #e7d6b8;border-radius:24px}
 .script-model{display:flex;gap:12px;align-items:center;margin:15px 0}
 .script-model span{display:grid;place-items:center;width:78px;height:86px;border:1px solid #e4d0af;border-radius:18px;background:#fffdf8;font:48px Georgia,"Noto Sans Devanagari","Noto Sans Telugu",serif}
@@ -420,49 +435,30 @@ body{background:var(--paper);font-family:"Trebuchet MS","Baloo 2",system-ui,sans
 </header>
 <nav class="main-tabs" aria-label="Learning sections" role="tablist">
   <button class="main-tab" id="map-tab" type="button" role="tab" aria-controls="map-view" aria-selected="true" onclick="setMainTab('map')">Journey</button>
-  <button class="main-tab" id="path-tab" type="button" role="tab" aria-controls="path-view" aria-selected="false" onclick="setMainTab('path')">Lesson library</button>
+  <button class="main-tab" id="path-tab" type="button" role="tab" aria-controls="path-view" aria-selected="false" onclick="setMainTab('path')">Recap &amp; mistakes</button>
   <button class="main-tab" id="script-tab" type="button" role="tab" aria-controls="script-view" aria-selected="false" onclick="setMainTab('script')">Learn the scripts</button>
 </nav>
 <main>
 <section id="path-view" class="view" role="tabpanel" aria-labelledby="path-tab" hidden>
-  <div class="hero">
-    <div>
-      <div class="eyebrow">A little language, a little every day</div>
-      <h1 id="hero-title">A new language, with a familiar bridge.</h1>
-      <p class="hero-copy">Follow the path, listen closely, and try each phrase out loud. <strong>Your language comes with you.</strong></p>
-    </div>
-    <div class="hero-art" role="img" aria-label="Illustrated Indian neighborhood with a bridge joining two colorful homes">
-      <svg viewBox="0 0 640 290" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect width="640" height="290" fill="#efc979"/>
-        <circle cx="520" cy="58" r="34" fill="#f7e8bb"/>
-        <path d="M0 196Q113 139 229 192t212 0q96-44 199-6v104H0Z" fill="#87966f"/>
-        <path d="M0 229q116-57 232-5t206 0q102-53 202-12v78H0Z" fill="#597d62"/>
-        <path d="M44 175V90l70-51 71 51v99H44Z" fill="#d76f4d"/>
-        <path d="M29 94l85-64 86 64-12 13-74-54-73 54Z" fill="#9d4f3d"/>
-        <rect x="69" y="115" width="29" height="38" rx="14" fill="#f4d78f"/>
-        <rect x="128" y="115" width="34" height="75" rx="14" fill="#744d3c"/>
-        <path d="M432 182V103l61-45 62 45v88h-123Z" fill="#e1a34b"/>
-        <path d="M417 105l76-58 77 58-10 12-67-49-66 49Z" fill="#ae6444"/>
-        <rect x="452" y="122" width="27" height="34" rx="13" fill="#f7e9c2"/>
-        <rect x="503" y="121" width="33" height="70" rx="14" fill="#72523f"/>
-        <path d="M178 218q142-92 286 0" fill="none" stroke="#f4dca8" stroke-width="15" stroke-linecap="round"/>
-        <path d="M186 221q135-73 270 0" fill="none" stroke="#805c45" stroke-width="5" stroke-linecap="round"/>
-        <path d="M0 249h640" stroke="#e9b65e" stroke-width="3"/>
-        <g fill="#f5e7c7"><circle cx="245" cy="65" r="3"/><circle cx="274" cy="51" r="2.5"/><circle cx="305" cy="75" r="2"/></g>
-        <g fill="#42694e"><path d="M353 199q-6-44 25-66 5 36-25 66Zm7-23q4-48 38-59-2 38-38 59Zm-14 3q-20-35-8-63 25 27 8 63Z"/><path d="M342 202h12v36h-12z" fill="#77553d"/></g>
-        <g fill="#f6e8c5"><circle cx="247" cy="222" r="4"/><circle cx="265" cy="213" r="4"/><circle cx="282" cy="208" r="4"/><circle cx="299" cy="207" r="4"/></g>
-      </svg>
-      <span class="art-caption">Two languages. One bridge.</span>
-    </div>
-  </div>
-  <div class="ornament" aria-hidden="true"></div>
   <div class="journey-layout">
-    <section aria-labelledby="lesson-library-heading">
+    <section aria-labelledby="recap-heading">
       <div class="journey-title">
-        <h2 id="lesson-library-heading">Your learning path</h2>
-        <p id="path-subtitle">A few useful words at a time</p>
+        <div>
+          <h2 id="recap-heading">Recap &amp; mistakes</h2>
+          <p id="recap-subtitle">Keep track of what you’ve learned and what to revisit.</p>
+        </div>
       </div>
-      <div id="path-units" class="path-list" aria-live="polite"></div>
+      <div id="recap-summary" class="recap-summary" aria-live="polite"></div>
+      <div class="recap-sections">
+        <section class="recap-section" aria-labelledby="mistakes-heading">
+          <h3 id="mistakes-heading">Mistakes to revisit</h3>
+          <div id="mistake-list" class="recap-list" aria-live="polite"></div>
+        </section>
+        <section class="recap-section" aria-labelledby="completed-heading">
+          <h3 id="completed-heading">Completed lessons</h3>
+          <div id="completed-list" class="recap-list" aria-live="polite"></div>
+        </section>
+      </div>
     </section>
     <aside class="side-card try-phrase" aria-labelledby="try-title">
       <div class="eyebrow">Make it yours</div>
@@ -558,7 +554,7 @@ body{background:var(--paper);font-family:"Trebuchet MS","Baloo 2",system-ui,sans
   <header class="script-intro">
     <div class="eyebrow">Two scripts, shared sounds</div>
     <h1>Meet the letters, one sound at a time.</h1>
-    <p>Explore familiar sound families in Devanagari and Telugu side by side. Their letters are different, and some sounds don’t match exactly—but learning one can help you notice patterns in the other.</p>
+    <p>Explore familiar sound families in Devanagari and Telugu side by side. Their letters are different, and some sounds don’t match exactly—but learning one can help you notice patterns in the other. Hover over or select a letter to hear it; correct writing checks save your progress on this device.</p>
   </header>
   <div class="script-filter" role="group" aria-label="Filter letters">
     <button type="button" data-script-filter="all" aria-pressed="true" onclick="renderScriptTiles('all')">All letters</button>
@@ -566,6 +562,7 @@ body{background:var(--paper);font-family:"Trebuchet MS","Baloo 2",system-ui,sans
     <button type="button" data-script-filter="consonants" aria-pressed="false" onclick="renderScriptTiles('consonants')">Consonants</button>
     <button type="button" data-script-filter="signs" aria-pressed="false" onclick="renderScriptTiles('signs')">Other signs</button>
   </div>
+  <p id="script-progress-summary" role="status" aria-live="polite"></p>
   <div id="script-tiles" class="script-grid" role="group" aria-label="Devanagari and Telugu letter tiles"></div>
   <section class="script-practice" aria-labelledby="script-practice-title">
     <div>
@@ -651,23 +648,30 @@ let lessonNodes = [];
 let activeLessonNodes = [];
 let nodeCards = [];
 let currentNodeIndex = 0;
-let activeUnitIndex = 0;
 let activeUnitNodes = [];
 let activeUnitTitle = '';
 let activeFromJourney = false;
 let activeLessonId = '';
 let pendingHub = null;
+let pendingReviewConceptId = null;
 let visitedConceptIds = new Set();
 let pairProgress = {
   completedLessonIds: [],
   completedConceptIds: [],
   flightTickets: [],
   passportStamps: [],
+  speechScores: {},
+  mistakes: [],
   lastPracticeDate: null
 };
 let activeScriptTile;
 let hasWriting = false;
 const PROGRESS_STORAGE_KEY = 'vantena-journey-progress-v1';
+const SCRIPT_PROGRESS_STORAGE_KEY = 'vantena-script-learning-v1';
+const SPEECH_MASTERY_THRESHOLD = 0.6;
+const LETTER_AUDIO_CACHE = new Map();
+let scriptProgress = {learnedGlyphs: []};
+let scriptTileHoverTimer;
 const SCRIPT_TILES = [
   {group:'vowels',deva:'अ',telugu:'అ',sound:'a'},
   {group:'vowels',deva:'आ',telugu:'ఆ',sound:'ā'},
@@ -738,20 +742,31 @@ function setMainTab(tab){
   document.getElementById('path-tab').setAttribute('aria-selected', String(showPathTab));
   document.getElementById('map-tab').setAttribute('aria-selected', String(showMapTab));
   document.getElementById('script-tab').setAttribute('aria-selected', String(tab === 'script'));
+  if(showPathTab && LESSONS) renderRecap();
   if(showPathTab) window.scrollTo({top:0, behavior:'smooth'});
 }
 function renderScriptTiles(filter='all'){
   const tiles = document.getElementById('script-tiles');
   tiles.replaceChildren();
+  const learnedGlyphs = new Set(scriptProgress.learnedGlyphs);
+  const learnedCount = SCRIPT_TILES.filter(tile =>
+    learnedGlyphs.has(LESSONS?.target === 'hi-IN' ? tile.deva : tile.telugu)
+  ).length;
+  document.getElementById('script-progress-summary').textContent =
+    `${learnedCount} of ${SCRIPT_TILES.length} ${LESSONS?.target_name || 'target-language'} script characters learned on this device. A correct writing check marks a character as learned.`;
   document.querySelectorAll('[data-script-filter]').forEach(button => {
     button.setAttribute('aria-pressed', String(button.dataset.scriptFilter === filter));
   });
   SCRIPT_TILES.filter(tile => filter === 'all' || tile.group === filter).forEach(tile => {
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'script-tile';
+    const learned = learnedGlyphs.has(LESSONS?.target === 'hi-IN' ? tile.deva : tile.telugu);
+    button.className = `script-tile${learned ? ' is-learned' : ''}`;
     button.setAttribute('aria-pressed', String(tile === activeScriptTile));
-    button.setAttribute('aria-label', `${tile.sound}: Devanagari ${tile.deva}, Telugu ${tile.telugu}`);
+    button.setAttribute(
+      'aria-label',
+      `${tile.sound}: Devanagari ${tile.deva}, Telugu ${tile.telugu}${learned ? ', learned' : ''}`
+    );
     const glyphs = document.createElement('span');
     glyphs.className = 'tile-glyphs';
     const dev = document.createElement('span');
@@ -765,9 +780,50 @@ function renderScriptTiles(filter='all'){
     sound.className = 'tile-sound';
     sound.textContent = tile.sound;
     button.append(glyphs, sound);
-    button.addEventListener('click', () => selectScriptTile(tile));
+    if(learned){
+      const learnedMark = document.createElement('span');
+      learnedMark.className = 'tile-learned';
+      learnedMark.textContent = '✓ Learned';
+      button.appendChild(learnedMark);
+    }
+    button.addEventListener('mouseenter', () => {
+      clearTimeout(scriptTileHoverTimer);
+      scriptTileHoverTimer = setTimeout(() => playLetter(tile), 350);
+    });
+    button.addEventListener('mouseleave', () => clearTimeout(scriptTileHoverTimer));
+    button.addEventListener('click', () => {
+      clearTimeout(scriptTileHoverTimer);
+      selectScriptTile(tile);
+      playLetter(tile);
+    });
     tiles.appendChild(button);
   });
+}
+function loadScriptProgress(target){
+  const raw = localStorage.getItem(SCRIPT_PROGRESS_STORAGE_KEY);
+  const store = raw ? JSON.parse(raw) : {};
+  if(!store || typeof store !== 'object' || Array.isArray(store)){
+    throw new Error('Saved script-learning progress is invalid. Clear this site’s saved data to start fresh.');
+  }
+  const saved = store[target] || {};
+  if(!saved || typeof saved !== 'object' || Array.isArray(saved)){
+    throw new Error('Saved script-learning progress is invalid. Clear this site’s saved data to start fresh.');
+  }
+  const learnedGlyphs = saved.learnedGlyphs ?? [];
+  if(!Array.isArray(learnedGlyphs) || learnedGlyphs.some(glyph => typeof glyph !== 'string')){
+    throw new Error('Saved script-learning progress is invalid. Clear this site’s saved data to start fresh.');
+  }
+  return {learnedGlyphs: [...new Set(learnedGlyphs)]};
+}
+function saveScriptProgress(nextProgress){
+  const raw = localStorage.getItem(SCRIPT_PROGRESS_STORAGE_KEY);
+  const store = raw ? JSON.parse(raw) : {};
+  if(!store || typeof store !== 'object' || Array.isArray(store)){
+    throw new Error('Saved script-learning progress is invalid. Clear this site’s saved data to start fresh.');
+  }
+  store[LESSONS.target] = nextProgress;
+  localStorage.setItem(SCRIPT_PROGRESS_STORAGE_KEY, JSON.stringify(store));
+  scriptProgress = nextProgress;
 }
 function selectScriptTile(tile){
   activeScriptTile = tile;
@@ -834,23 +890,46 @@ function toggleWritingGuide(){
     guide.hidden ? 'Show guide & trace' : 'Hide guide & write from memory';
   clearWriting();
 }
-async function playLetter(){
-  if(!activeScriptTile || !LESSONS) return;
+async function playLetter(tile=activeScriptTile){
+  if(!tile || !LESSONS) return;
   const language = LESSONS.target;
-  const glyph = language === 'hi-IN' ? activeScriptTile.deva : activeScriptTile.telugu;
-  const speaker = SPEAKERS_BY_TARGET[language][0];
-  const response = await fetch('/api/speak',{
-    method:'POST',
-    headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({text:glyph,language_code:language,speaker})
-  });
-  if(!response.ok) {
-    document.getElementById('script-check-status').textContent =
-      (await responseError(response, 'Letter audio is unavailable')).message;
-    return;
+  const glyph = language === 'hi-IN' ? tile.deva : tile.telugu;
+  const cacheKey = `${language}:${glyph}`;
+  let audioB64 = LETTER_AUDIO_CACHE.get(cacheKey);
+  try {
+    if(!audioB64){
+      const request = (async ()=>{
+        const response = await fetch('/api/speak',{
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({
+            text:glyph,
+            language_code:language,
+            speaker:SPEAKERS_BY_TARGET[language][0]
+          })
+        });
+        if(!response.ok) throw await responseError(response, 'Letter audio is unavailable');
+        const audio = await response.json();
+        if(typeof audio.audio_b64 !== 'string' || !audio.audio_b64){
+          throw new Error('Letter audio response did not contain audio.');
+        }
+        return audio.audio_b64;
+      })();
+      LETTER_AUDIO_CACHE.set(cacheKey, request);
+      audioB64 = await request;
+      LETTER_AUDIO_CACHE.set(cacheKey, audioB64);
+    } else if(typeof audioB64 !== 'string'){
+      audioB64 = await audioB64;
+      LETTER_AUDIO_CACHE.set(cacheKey, audioB64);
+    }
+    new Audio(`data:audio/wav;base64,${audioB64}`).play().catch(error => {
+      document.getElementById('script-check-status').textContent =
+        `Could not play this letter: ${error.message}`;
+    });
+  } catch(error) {
+    LETTER_AUDIO_CACHE.delete(cacheKey);
+    document.getElementById('script-check-status').textContent = error.message;
   }
-  const audio = await response.json();
-  new Audio('data:audio/wav;base64,'+audio.audio_b64).play();
 }
 async function checkWriting(){
   const status = document.getElementById('script-check-status');
@@ -887,8 +966,20 @@ async function checkWriting(){
     });
     if(!response.ok) throw await responseError(response, 'Could not check this writing');
     const result = await response.json();
+    if(typeof result.correct !== 'boolean' || typeof result.recognized_text !== 'string'){
+      throw new Error('Writing check returned an invalid result.');
+    }
+    if(result.correct){
+      const learnedGlyph = language === 'hi-IN' ? activeScriptTile.deva : activeScriptTile.telugu;
+      saveScriptProgress({
+        learnedGlyphs: [...new Set([...scriptProgress.learnedGlyphs, learnedGlyph])]
+      });
+      renderScriptTiles(
+        document.querySelector('[data-script-filter][aria-pressed="true"]')?.dataset.scriptFilter || 'all'
+      );
+    }
     status.textContent = result.correct
-      ? `Sarvam read “${result.recognized_text}” — that matches. Nice work!`
+      ? `Sarvam read “${result.recognized_text}” — that matches. Progress saved on this device. Nice work!`
       : result.recognized_text
         ? `Sarvam read “${result.recognized_text}”. Compare it with the guide and try once more.`
         : 'Sarvam could not read a clear letter yet. Try a larger, darker stroke.';
@@ -929,9 +1020,39 @@ function loadPairProgress(motherTongue, target){
       typeof item.lessonId !== 'string' ||
       typeof item.city !== 'string' ||
       typeof item.title !== 'string' ||
-      typeof item.earnedAt !== 'string'
+      typeof item.earnedAt !== 'string' ||
+      (item.kind !== undefined && !['completion', 'mastery'].includes(item.kind))
     )) {
       throw new Error('Saved journey rewards are invalid. Clear this site’s saved data to start fresh.');
+    }
+    return value;
+  };
+  const speechScoreMap = () => {
+    const value = saved.speechScores ?? {};
+    if(!value || typeof value !== 'object' || Array.isArray(value) ||
+      Object.entries(value).some(([key, score]) =>
+        !key || typeof score !== 'number' || !Number.isFinite(score) ||
+        score < 0 || score > 1
+      )
+    ) {
+      throw new Error('Saved speech practice is invalid. Clear this site’s saved data to start fresh.');
+    }
+    return value;
+  };
+  const mistakeList = () => {
+    const value = saved.mistakes ?? [];
+    if(!Array.isArray(value) || value.some(item =>
+      !item || typeof item !== 'object' ||
+      typeof item.lessonId !== 'string' ||
+      typeof item.conceptId !== 'string' ||
+      typeof item.heard !== 'string' ||
+      typeof item.feedback !== 'string' ||
+      typeof item.score !== 'number' || !Number.isFinite(item.score) ||
+      item.score < 0 || item.score > 1 ||
+      !Number.isInteger(item.attempts) || item.attempts < 1 ||
+      typeof item.updatedAt !== 'string'
+    )) {
+      throw new Error('Saved recap data is invalid. Clear this site’s saved data to start fresh.');
     }
     return value;
   };
@@ -982,6 +1103,8 @@ function loadPairProgress(motherTongue, target){
     completedConceptIds: stringList('completedConceptIds'),
     flightTickets: flightTicketList(),
     passportStamps: passportStampList(),
+    speechScores: speechScoreMap(),
+    mistakes: mistakeList(),
     lastPracticeDate: saved.lastPracticeDate || null
   };
 }
@@ -1139,6 +1262,9 @@ function renderRewards(){
   stamps.replaceChildren();
   for(const hub of hubs){
     const earned = completedLessons.has(hub.lesson_id);
+    const masteryEarned = pairProgress.passportStamps.some(item =>
+      item.lessonId === hub.lesson_id && item.kind === 'mastery'
+    );
     const stamp = document.createElement('div');
     stamp.className = `passport-stamp${earned ? ' earned' : ''}`;
     stamp.setAttribute('aria-label', `${hub.city} passport stamp ${earned ? 'earned' : 'not yet earned'}`);
@@ -1150,10 +1276,28 @@ function renderRewards(){
     label.textContent = hub.city;
     stamp.append(mark, label);
     stamps.appendChild(stamp);
+
+    const masteryStamp = document.createElement('div');
+    masteryStamp.className = `passport-stamp${masteryEarned ? ' earned mastery-stamp' : ' mastery-stamp'}`;
+    masteryStamp.setAttribute(
+      'aria-label',
+      `${hub.city} speaking mastery stamp ${masteryEarned ? 'earned' : 'not yet earned'}`
+    );
+    const masteryMark = document.createElement('span');
+    masteryMark.className = 'stamp-mark';
+    masteryMark.setAttribute('aria-hidden', 'true');
+    masteryMark.textContent = masteryEarned ? '★' : '·';
+    const masteryLabel = document.createElement('small');
+    masteryLabel.textContent = `${hub.city} · SPEAKING`;
+    masteryStamp.append(masteryMark, masteryLabel);
+    stamps.appendChild(masteryStamp);
   }
   const earnedCount = hubs.filter(hub => completedLessons.has(hub.lesson_id)).length;
+  const masteryCount = pairProgress.passportStamps.filter(stamp =>
+    stamp.kind === 'mastery'
+  ).length;
   document.getElementById('passport-count').textContent =
-    `${earnedCount} of ${hubs.length} destination stamps earned`;
+    `${earnedCount} of ${hubs.length} destination stamps · ${masteryCount} speaking mastery bonus${masteryCount === 1 ? '' : 'es'}`;
   document.getElementById('passport-pair').textContent =
     `${LESSONS.mother_tongue_name} → ${LESSONS.target_name}`;
   document.getElementById('ticket-total').textContent =
@@ -1292,8 +1436,10 @@ async function load(motherTongue='hi-IN', target='te-IN'){
   if(!response.ok) throw new Error(`Could not load lesson pair (${response.status})`);
   LESSONS = await response.json();
   pairProgress = loadPairProgress(motherTongue, target);
+  scriptProgress = loadScriptProgress(target);
   activeFromJourney = false;
   activeLessonId = '';
+  pendingReviewConceptId = null;
   visitedConceptIds = new Set();
   document.getElementById('journey-status').textContent = '';
   document.getElementById('lesson-celebration').hidden = true;
@@ -1305,8 +1451,6 @@ async function load(motherTongue='hi-IN', target='te-IN'){
   wrap.replaceChildren();
   document.getElementById('pair-switch').innerHTML =
     `${LESSONS.mother_tongue_name} <span aria-hidden="true">↔</span> ${LESSONS.target_name}`;
-  document.getElementById('hero-title').textContent =
-    `Learn ${LESSONS.target_name}, with ${LESSONS.mother_tongue_name} by your side.`;
   document.getElementById('try-prompt').textContent = `Your phrase in ${LESSONS.mother_tongue_name}`;
   document.getElementById('phrase-input').placeholder =
     `Type a phrase in ${LESSONS.mother_tongue_name}`;
@@ -1330,7 +1474,7 @@ async function load(motherTongue='hi-IN', target='te-IN'){
     wrap.appendChild(div);
     nodeCards.push(div);
   }
-  renderPath();
+  renderRecap();
   renderJourney();
   renderScriptTiles('all');
   selectScriptTile(SCRIPT_TILES[0]);
@@ -1405,6 +1549,7 @@ document.getElementById('welcome-continue').addEventListener('click', async () =
 
 function startJourneyStop(stop){
   if(!['next', 'completed'].includes(getHubState(stop))) return;
+  pendingReviewConceptId = null;
   const conceptIds = new Set(stop.concept_ids);
   activeLessonNodes = LESSONS.units
     .flatMap(unit => unit.nodes)
@@ -1459,6 +1604,7 @@ function startJourneyStop(stop){
 
 function returnFromBoarding(){
   pendingHub = null;
+  pendingReviewConceptId = null;
   showJourney();
   window.scrollTo({top:0, behavior:'smooth'});
 }
@@ -1484,14 +1630,19 @@ function beginJourneyLesson(){
   activeUnitTitle = `${stop.city} · ${stop.title}`;
   activeUnitNodes = activeLessonNodes;
   nodeCards = activeLessonNodes.map(node => document.getElementById(`node-${node.id}`));
-  currentNodeIndex = 0;
+  const reviewIndex = activeLessonNodes.findIndex(node =>
+    node.id === pendingReviewConceptId
+  );
+  pendingReviewConceptId = null;
+  currentNodeIndex = reviewIndex >= 0 ? reviewIndex : 0;
   visitedConceptIds = new Set(
     pairProgress.completedLessonIds.includes(activeLessonId)
       ? activeUnitNodes.map(node => node.id)
       : [activeUnitNodes[0].id]
   );
+  visitedConceptIds.add(activeUnitNodes[currentNodeIndex].id);
   document.querySelectorAll('#nodes .node').forEach(card => { card.hidden = true; });
-  nodeCards[0].hidden = false;
+  nodeCards[currentNodeIndex].hidden = false;
   document.getElementById('unit-heading').textContent = activeUnitTitle;
   document.getElementById('lesson-mascot-message').textContent =
     `${stop.context} We’ll practice ${activeUnitNodes.length} phrases together.`;
@@ -1515,47 +1666,114 @@ function beginJourneyLesson(){
   updateProgress();
   window.scrollTo({top:0, behavior:'smooth'});
 }
-function renderPath(){
-  const path = document.getElementById('path-units');
-  path.replaceChildren();
-  const descriptions = {
-    greetings: 'Start with hello, how are you, and a few kind words.',
-    introductions: 'Share your name, where you’re from, and meet someone new.',
-    'food-market': 'Ask for what you need and find something delicious.'
-  };
-  const icons = {greetings:'✿', introductions:'⌂', 'food-market':'❋'};
-  for(const [index, unit] of LESSONS.units.entries()){
-    const card = document.createElement('article');
-    card.className = 'unit-card';
-    card.dataset.unit = unit.id;
-    const marker = document.createElement('span');
-    marker.className = 'unit-marker';
-    marker.setAttribute('aria-hidden', 'true');
-    marker.textContent = index === 0 ? '✦' : String(index + 1);
-    const icon = document.createElement('span');
-    icon.className = 'unit-icon';
-    icon.setAttribute('aria-hidden', 'true');
-    icon.textContent = icons[unit.id] || '✿';
-    const copy = document.createElement('div');
-    copy.className = 'unit-copy';
-    const heading = document.createElement('h3');
-    heading.textContent = unit.title;
-    const description = document.createElement('p');
-    description.textContent = descriptions[unit.id] || `Practice ${unit.title.toLowerCase()} in ${LESSONS.target_name}.`;
-    const meta = document.createElement('div');
-    meta.className = 'unit-meta';
-    meta.textContent = `${unit.nodes.length} PHRASES · ${index === 0 ? 'SUGGESTED START' : 'READY WHEN YOU ARE'}`;
-    copy.append(heading, description, meta);
-    const action = document.createElement('button');
-    action.className = 'unit-action';
-    action.type = 'button';
-    action.textContent = index === 0 ? 'Start here →' : 'Explore →';
-    action.addEventListener('click', () => startUnit(index));
-    card.append(marker, icon, copy, action);
-    path.appendChild(card);
+function renderRecap(){
+  const mistakes = [...pairProgress.mistakes].sort((left, right) =>
+    right.updatedAt.localeCompare(left.updatedAt)
+  );
+  const completedHubs = LESSONS.journey.hubs.filter(hub =>
+    hub.available && pairProgress.completedLessonIds.includes(hub.lesson_id)
+  );
+  const summary = document.getElementById('recap-summary');
+  summary.replaceChildren();
+  const masteryCount = pairProgress.passportStamps.filter(stamp =>
+    stamp.kind === 'mastery'
+  ).length;
+  for(const label of [
+    `${completedHubs.length} completed lesson${completedHubs.length === 1 ? '' : 's'}`,
+    `${mistakes.length} phrase${mistakes.length === 1 ? '' : 's'} to revisit`,
+    `${masteryCount} speaking mastery bonus${masteryCount === 1 ? '' : 'es'}`
+  ]){
+    const item = document.createElement('span');
+    item.textContent = label;
+    summary.appendChild(item);
   }
-  document.getElementById('path-subtitle').textContent =
-    `${LESSONS.units.length} lesson groups · ${LESSONS.target_name} from ${LESSONS.mother_tongue_name}`;
+  document.getElementById('recap-subtitle').textContent =
+    `${LESSONS.target_name} practice saved on this device for ${LESSONS.mother_tongue_name} → ${LESSONS.target_name}.`;
+
+  const mistakeList = document.getElementById('mistake-list');
+  mistakeList.replaceChildren();
+  if(!mistakes.length){
+    const empty = document.createElement('p');
+    empty.className = 'recap-empty';
+    empty.textContent = 'No missed phrases to revisit. Failed speaking checks will be saved here.';
+    mistakeList.appendChild(empty);
+  }
+  for(const mistake of mistakes){
+    const node = findNode(mistake.conceptId);
+    const hub = LESSONS.journey.hubs.find(item => item.lesson_id === mistake.lessonId);
+    const card = document.createElement('article');
+    card.className = 'recap-card';
+    const heading = document.createElement('h4');
+    heading.textContent = node?.meaning || 'Phrase to revisit';
+    card.appendChild(heading);
+    if(node){
+      const target = document.createElement('p');
+      target.className = 'recap-target';
+      target.textContent = node.target_text;
+      card.appendChild(target);
+      const hint = document.createElement('p');
+      hint.textContent = `Say it like this: ${node.pronunciation_hint || node.sound_focus}`;
+      card.appendChild(hint);
+    }
+    const attempt = document.createElement('p');
+    attempt.textContent = `Your last attempt: ${mistake.heard || 'No transcript recognized'}`;
+    const feedback = document.createElement('p');
+    feedback.textContent = mistake.feedback;
+    const score = document.createElement('p');
+    score.textContent =
+      `${mistake.attempts} attempt${mistake.attempts === 1 ? '' : 's'} · best text-match score ${Math.round(mistake.score * 100)}%`;
+    card.append(attempt, feedback, score);
+    if(hub && node){
+      const action = document.createElement('button');
+      action.type = 'button';
+      action.textContent = 'Practice this phrase →';
+      action.addEventListener('click', () => reviewMistake(mistake.lessonId, mistake.conceptId));
+      card.appendChild(action);
+    } else {
+      const unavailable = document.createElement('p');
+      unavailable.textContent = 'This phrase is no longer available in the current route.';
+      card.appendChild(unavailable);
+    }
+    mistakeList.appendChild(card);
+  }
+
+  const completedList = document.getElementById('completed-list');
+  completedList.replaceChildren();
+  if(!completedHubs.length){
+    const empty = document.createElement('p');
+    empty.className = 'recap-empty';
+    empty.textContent = 'Completed lessons will appear here after you finish a destination.';
+    completedList.appendChild(empty);
+  }
+  for(const hub of completedHubs){
+    const card = document.createElement('article');
+    card.className = 'recap-card';
+    const heading = document.createElement('h4');
+    heading.textContent = `${hub.city} · ${hub.title}`;
+    const detail = document.createElement('p');
+    detail.textContent = `${hub.concept_ids.length} phrases completed.`;
+    const action = document.createElement('button');
+    action.type = 'button';
+    action.textContent = 'Review lesson →';
+    action.addEventListener('click', () => startJourneyStop(hub));
+    card.append(heading, detail, action);
+    completedList.appendChild(card);
+  }
+}
+function reviewMistake(lessonId, conceptId){
+  const hub = LESSONS.journey.hubs.find(item =>
+    item.lesson_id === lessonId && item.concept_ids.includes(conceptId)
+  );
+  if(!hub){
+    document.getElementById('journey-status').textContent =
+      'This phrase is no longer available in the current route.';
+    setMainTab('map');
+    return;
+  }
+  startJourneyStop(hub);
+  if(!document.getElementById('boarding-view').hidden){
+    pendingReviewConceptId = conceptId;
+  }
 }
 function showPath(){
   activeFromJourney = false;
@@ -1573,29 +1791,6 @@ function returnFromLesson(){
     return;
   }
   showPath();
-}
-function startUnit(unitIndex){
-  activeFromJourney = false;
-  activeLessonId = '';
-  visitedConceptIds = new Set();
-  activeUnitIndex = unitIndex;
-  activeLessonNodes = lessonNodes;
-  const unit = LESSONS.units[unitIndex];
-  activeUnitTitle = unit.title;
-  activeUnitNodes = unit.nodes;
-  const firstNodeIndex = lessonNodes.findIndex(node => node.id === activeUnitNodes[0].id);
-  currentNodeIndex = firstNodeIndex;
-  nodeCards.forEach((card, index) => {
-    card.hidden = index !== currentNodeIndex;
-  });
-  document.getElementById('unit-heading').textContent = unit.title;
-  document.getElementById('finish-note').textContent = '';
-  document.getElementById('finish-button').hidden = true;
-  document.getElementById('lesson-celebration').hidden = true;
-  document.getElementById('path-view').hidden = true;
-  document.getElementById('lesson-view').hidden = false;
-  updateProgress();
-  window.scrollTo({top:0, behavior:'smooth'});
 }
 function updateProgress(){
   const progress = document.getElementById('progress');
@@ -1619,20 +1814,32 @@ function updateProgress(){
   finishButton.hidden = !atEnd;
   const isComplete = activeLessonId &&
     pairProgress.completedLessonIds.includes(activeLessonId);
+  const hasMasteryStamp = pairProgress.passportStamps.some(stamp =>
+    stamp.lessonId === activeLessonId && stamp.kind === 'mastery'
+  );
   const hasSeenAllPhrases = activeUnitNodes.every(node =>
     visitedConceptIds.has(node.id)
   );
   finishButton.disabled = activeFromJourney && !isComplete && !hasSeenAllPhrases;
   finishButton.textContent = isComplete
     ? 'Back to your journey →'
-    : activeFromJourney ? 'Complete lesson' : 'Back to lesson library';
+    : activeFromJourney ? 'Complete lesson' : 'Back to recap';
   document.getElementById('finish-note').textContent = !atEnd
     ? ''
     : isComplete
-      ? 'This lesson is complete. Your rewards are saved in your passport.'
+      ? hasMasteryStamp
+        ? 'This lesson and its speaking mastery bonus are saved in your passport.'
+        : 'This lesson is complete. Repeat every speaking exercise with a best text-match score over 60% to earn the mastery stamp.'
       : hasSeenAllPhrases
-        ? `Ready to complete ${activeUnitTitle}.`
+        ? unitHasMasteryScore(activeLessonId, activeUnitNodes, pairProgress.speechScores)
+          ? `Ready to complete ${activeUnitTitle}. You’ve earned the speaking mastery bonus.`
+          : `Ready to complete ${activeUnitTitle}. Get every phrase’s best speech-match score over 60% for a bonus passport stamp.`
         : 'Visit each phrase before completing this lesson.';
+}
+function unitHasMasteryScore(lessonId, nodes, scores){
+  return nodes.length > 0 && nodes.every(node =>
+    scores[`${lessonId}:${node.id}`] > SPEECH_MASTERY_THRESHOLD
+  );
 }
 function finishLesson(){
   if(!activeFromJourney) {
@@ -1668,26 +1875,48 @@ function finishLesson(){
     status: 'complete',
     completedAt
   };
-  const stampAlreadyEarned = pairProgress.passportStamps.some(stamp =>
-    stamp.lessonId === activeLessonId
+  const passportStamps = [...pairProgress.passportStamps];
+  const completionStampAlreadyEarned = passportStamps.some(stamp =>
+    stamp.lessonId === activeLessonId && stamp.kind !== 'mastery'
   );
+  const masteryStampAlreadyEarned = passportStamps.some(stamp =>
+    stamp.lessonId === activeLessonId && stamp.kind === 'mastery'
+  );
+  if(!completionStampAlreadyEarned){
+    passportStamps.push({
+      lessonId: activeLessonId,
+      city: hub.city,
+      title: hub.title,
+      kind: 'completion',
+      earnedAt: completedAt
+    });
+  }
+  const earnsMasteryStamp = unitHasMasteryScore(
+    activeLessonId,
+    activeUnitNodes,
+    pairProgress.speechScores
+  );
+  if(earnsMasteryStamp && !masteryStampAlreadyEarned){
+    passportStamps.push({
+      lessonId: activeLessonId,
+      city: hub.city,
+      title: hub.title,
+      kind: 'mastery',
+      earnedAt: completedAt
+    });
+  }
   const nextProgress = {
     completedLessonIds: [...pairProgress.completedLessonIds, activeLessonId],
     completedConceptIds: [...new Set([
       ...pairProgress.completedConceptIds,
       ...activeUnitNodes.map(node => node.id)
     ])],
+    speechScores: pairProgress.speechScores,
+    mistakes: pairProgress.mistakes,
     flightTickets: pairProgress.flightTickets.map(ticket =>
       ticket.lessonId === activeLessonId ? completedTicket : ticket
     ),
-    passportStamps: stampAlreadyEarned
-      ? pairProgress.passportStamps
-      : [...pairProgress.passportStamps, {
-        lessonId: activeLessonId,
-        city: hub.city,
-        title: hub.title,
-        earnedAt: completedAt
-      }],
+    passportStamps,
     lastPracticeDate: completedAt
   };
   try {
@@ -1699,10 +1928,58 @@ function finishLesson(){
   }
   renderJourney();
   document.getElementById('journey-status').textContent =
-    `Lesson complete! Your ${completedTicket.origin} → ${completedTicket.destination} ticket is stamped, and your ${hub.city} passport stamp is saved on this device.`;
+    earnsMasteryStamp
+      ? `Lesson complete! Your ${completedTicket.origin} → ${completedTicket.destination} ticket is stamped. You earned the ${hub.city} destination stamp and a speaking mastery bonus on this device.`
+      : `Lesson complete! Your ${completedTicket.origin} → ${completedTicket.destination} ticket is stamped, and your ${hub.city} passport stamp is saved on this device.`;
+  renderRecap();
   const celebration = document.getElementById('lesson-celebration');
   celebration.replaceChildren(createTicketElement(completedTicket));
   celebration.hidden = false;
+  updateProgress();
+}
+function recordSpeakingAttempt(conceptId, result){
+  const scoreKey = `${activeLessonId}:${conceptId}`;
+  const score = Math.max(pairProgress.speechScores[scoreKey] || 0, result.score);
+  const speechScores = {...pairProgress.speechScores, [scoreKey]: score};
+  const previousMistake = pairProgress.mistakes.find(mistake =>
+    mistake.lessonId === activeLessonId && mistake.conceptId === conceptId
+  );
+  const mistakes = pairProgress.mistakes.filter(mistake =>
+    mistake.lessonId !== activeLessonId || mistake.conceptId !== conceptId
+  );
+  if(!result.passed){
+    mistakes.push({
+      lessonId: activeLessonId,
+      conceptId,
+      heard: result.heard || '',
+      feedback: result.feedback,
+      score: Math.max(previousMistake?.score || 0, result.score),
+      attempts: (previousMistake?.attempts || 0) + 1,
+      updatedAt: new Date().toISOString()
+    });
+  }
+  const nextProgress = {...pairProgress, speechScores, mistakes};
+  const hub = LESSONS.journey.hubs.find(item => item.lesson_id === activeLessonId);
+  const alreadyMastered = pairProgress.passportStamps.some(stamp =>
+    stamp.lessonId === activeLessonId && stamp.kind === 'mastery'
+  );
+  if(
+    hub &&
+    pairProgress.completedLessonIds.includes(activeLessonId) &&
+    !alreadyMastered &&
+    unitHasMasteryScore(activeLessonId, hub.concept_ids.map(findNode).filter(Boolean), speechScores)
+  ){
+    nextProgress.passportStamps = [...pairProgress.passportStamps, {
+      lessonId: activeLessonId,
+      city: hub.city,
+      title: hub.title,
+      kind: 'mastery',
+      earnedAt: new Date().toISOString()
+    }];
+  }
+  savePairProgress(nextProgress);
+  renderRewards();
+  renderRecap();
   updateProgress();
 }
 function findNode(id){ for(const u of LESSONS.units) for(const n of u.nodes) if(n.id===id) return n; }
@@ -1857,6 +2134,13 @@ function handleListenResult(id, result){
     }
   });
   feedback.appendChild(playButton);
+  try {
+    recordSpeakingAttempt(id, result);
+  } catch(error) {
+    const saveError = document.createElement('span');
+    saveError.textContent = `Could not save practice progress: ${error.message}`;
+    feedback.appendChild(saveError);
+  }
 }
 async function record(id){
   const node=findNode(id);
@@ -1874,7 +2158,12 @@ async function record(id){
         {method:'POST',body:fd});
       if(!response.ok) throw new Error(`Speech check failed (${response.status})`);
       const r=await response.json();
-      if(typeof r.passed !== 'boolean' || typeof r.feedback !== 'string' || !r.feedback.trim()) {
+      if(
+        typeof r.passed !== 'boolean' ||
+        typeof r.score !== 'number' || !Number.isFinite(r.score) || r.score < 0 || r.score > 1 ||
+        typeof r.heard !== 'string' ||
+        typeof r.feedback !== 'string' || !r.feedback.trim()
+      ) {
         throw new Error('Speech check returned an invalid result');
       }
       handleListenResult(id, r);

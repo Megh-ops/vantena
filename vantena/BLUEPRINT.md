@@ -20,8 +20,9 @@ implemented behavior.
 - **Practice:** target-language audio with Bulbul, microphone capture and
   Saaras transcription, text-similarity matching, 105B feedback, retries,
   phrase navigation, and custom phrase translation/practice.
-- **Script practice:** paired Devanagari/Telugu tiles, tracing, and optional
-  handwriting recognition through Document AI.
+- **Script practice:** paired Devanagari/Telugu tiles, letter audio on hover
+  or selection, tracing, optional handwriting recognition through Document
+  AI, and device-local progress for correctly recognized target letters.
 - **Journey UI:** the airport-inspired journey is the home screen. Routes are
   configured separately for Hindi → Telugu (Delhi to Hyderabad) and Telugu →
   Hindi (Hyderabad to Delhi). They use a schematic map on desktop and a
@@ -30,18 +31,21 @@ implemented behavior.
 - **Progress and rewards:** entering an available lesson issues its
   city-to-city flight ticket before practice. Completing the lesson after
   visiting each phrase stamps that same ticket and saves its lesson/concept
-  IDs plus a passport stamp in device-local storage. Reviewing a completed
-  lesson does not duplicate rewards. Completing a lesson unlocks the next
-  playable hub. Progress is separate for each direction and is not synced
-  between devices.
+  IDs plus a destination stamp in device-local storage. A separate speaking
+  mastery stamp is awarded when every phrase's best speech-match score is
+  strictly above 60%; the score is transcript text similarity, not acoustic
+  pronunciation accuracy. Failed speech checks appear in the recap until
+  passed. Reviewing a completed lesson does not duplicate rewards.
+  Completing a lesson unlocks the next playable hub. Progress is separate
+  for each direction and is not synced between devices.
 - **Mascots:** Vee, an original travel-bird guide, introduces the next
   destination; Ollie the ostrich accompanies learners in lessons.
 - **Not implemented yet:** meaning checks, phrase construction, a final
   spoken roleplay, account sync, and additional reviewed lesson content.
 
-The interface has Journey, Lesson library, and Learn the scripts tabs. The
-journey is the default home and progression experience; the library remains
-available for browsing phrases outside the ordered route.
+The interface has Journey, Recap & mistakes, and Learn the scripts tabs.
+The journey is the default home and progression experience; the recap keeps
+failed speaking checks and completed lessons available for review.
 
 ## Product direction
 
@@ -68,8 +72,10 @@ interface.
 
 Before a lesson, issue a physical-looking **flight ticket** for its
 city-to-city leg. On completion, stamp that same ticket and add a
-**passport stamp** to the learner's collection. A hub can show the set of
-stamps earned there.
+**destination passport stamp** to the learner's collection. Add one
+**speaking mastery stamp** when every phrase's best transcript text-match
+score is strictly above 60%; do not present this similarity score as
+acoustic pronunciation accuracy.
 
 ### End-to-end learning loop
 
@@ -87,10 +93,12 @@ stamps earned there.
    current text-match assessment limitation and do not label it a phonetic
    pronunciation score.
 7. **Complete the lesson.** Stamp the issued ticket, add a passport stamp,
-   and unlock the next lesson or hub.
-8. **Revisit.** Offer completed phrases for review without duplicating
-   rewards, and a final spoken roleplay after its source content and
-   evaluation behavior are designed.
+   add the optional speaking mastery stamp when eligible, and unlock the
+   next lesson or hub.
+8. **Revisit.** Keep failed speaking checks and completed lessons in Recap &
+   mistakes; reviewing a phrase does not duplicate rewards. A final spoken
+   roleplay can follow once its source content and evaluation behavior are
+   designed.
 
 ### Pair-specific routes and content
 
@@ -190,19 +198,24 @@ completedLessonIds[]
 completedConceptIds[]
 flightTickets[]
 passportStamps[]
+speechScores{}        # best transcript text-match score per lesson/concept
+mistakes[]            # unresolved failed speaking checks
 lastPracticeDate
 ```
 
 Pair switching loads a separate progress record; revisiting a completed
 lesson does not award duplicate rewards. A reset control is not implemented.
 Account sync, streaks, XP, leaderboards, and social features are later
-decisions.
+decisions. Script-writing progress is stored separately by target script,
+also in device-local storage.
 
 ## Suggested implementation phases
 
 1. **Foundation and journey shell — implemented:** per-pair airport-route
    data, complete-pair filtering, destination map/list, local ordered
-   unlocks, flight tickets, passport stamps, and the Vee guide.
+   unlocks, flight tickets, destination and speaking-mastery passport
+   stamps, recap/mistake review, device-local script-writing progress, and
+   the Vee guide.
 2. **Lesson interactions:** add meaning checks and phrase construction with
    accessible alternatives; preserve listen/speak and transcript feedback.
 3. **Culture and pair expansion:** author and review missing destination
@@ -332,14 +345,16 @@ fluent speaker before teaching them.
 ## Implemented versus planned
 
 Implemented: both complete lesson directions, pair-specific Delhi ↔
-Hyderabad airport itineraries, local lesson/concept progress, sequential
-hub unlocks, per-lesson flight tickets and passport stamps, the Vee guide,
+Hyderabad airport itineraries, local lesson/concept/speech progress,
+sequential hub unlocks, per-lesson flight tickets, destination and
+speaking-mastery passport stamps, recap/mistake review, the Vee guide,
 desktop map and phone itinerary layouts, the existing three lesson units,
 migrated phrase-level comparison notes, learner-script pronunciation hints,
 language-matched Bulbul voices, Saaras transcription, text-based matching,
 unlimited retries, manual navigation, custom phrase translation/practice,
-script tiles with handwritten recognition, and 105B pronunciation cues with
-optional Bulbul audio playback.
+script tiles with hover/click audio, device-local writing progress and
+handwriting recognition, and 105B pronunciation cues with optional Bulbul
+audio playback.
 
 Still planned: reviewed phrases for unavailable hubs, a final spoken
 roleplay, additional lesson language pairs, meaning checks, phrase building,
