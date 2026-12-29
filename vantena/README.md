@@ -4,8 +4,8 @@
 
 Vantena (వంతెన, “bridge” in Telugu) is a Sarvam AI Hackathon prototype
 for learning Indian languages through a familiar language. The demo
-supports Hindi speakers learning Telugu and Telugu speakers learning
-Hindi.
+supports Hindi ↔ Telugu, plus beta pairs between Hindi and Tamil,
+Kannada, Malayalam or Bengali.
 
 ## Why Vantena
 
@@ -65,9 +65,10 @@ text similarity, not acoustic pronunciation accuracy. Failed speaking checks
 are saved to **Recap & mistakes** until a later check passes. Lesson progress,
 recaps, and script-writing progress are stored on this device and separated
 by language pair or target script; they do not sync to another device.
-Reviewing a completed lesson does not duplicate its rewards. Only
-destinations with reviewed phrases can be played; the remaining hubs are
-shown as coming soon.
+Reviewing a completed lesson does not duplicate its rewards.
+
+Two mascots guide the learner: Vee, the travel bird, on the journey map and
+Ollie the ostrich inside lessons.
 
 See [BLUEPRINT.md](./BLUEPRINT.md) for the product direction, current
 prototype inventory, phased roadmap, and Mermaid diagrams of the browser,
@@ -119,9 +120,9 @@ classes.
 
 ## Sarvam AI integration
 
-- **Bulbul v4 Flash:** target-phrase text-to-speech. Telugu uses Tarun
-  and Kavitha; Hindi rotates through Simran, Suman, Roopa, Ratan Social,
-  and Shubh Stories Mixed.
+- **Bulbul v4 Flash:** target-phrase text-to-speech with voices chosen per
+  language (for example Tarun and Kavitha for Telugu, Meenakshi and Gokul
+  for Tamil).
 - **Saaras v4:** speech-to-text in Romanized transliteration mode.
 - **Transliteration API:** the backend helper supports transliteration,
   including Indic-to-Indic requests chained through English. The
@@ -142,27 +143,27 @@ language identification, not pronunciation correctness.
 
 ## Prototype scope
 
-- Curated lesson pairs currently include Hindi to Telugu and Telugu to
-  Hindi. The onboarding offers only pairs with complete phrase, romanization,
-  and reviewed learner-script pronunciation data.
+- Ten directions: Hindi ↔ Telugu, Tamil, Kannada, Malayalam and Bengali.
+  The onboarding offers only pairs with complete phrase, romanization, and
+  learner-script pronunciation data.
 - Lesson content is stored once in `data/lessons.json` as units containing
   stable concepts. Each concept has native text and romanization by language,
   plus pronunciation hints for supported learner/target directions.
-- Pair-specific airport journeys are Delhi → Agra → Bhopal → Nagpur →
-  Warangal → Hyderabad for Hindi → Telugu, and the reverse itinerary for
-  Telugu → Hindi. Each route uses the existing reviewed phrases at its
-  playable hubs; other destinations are shown as coming soon.
+- The Hindi → Telugu railway journey runs Delhi → Agra → Bhopal → Nagpur →
+  Warangal → Hyderabad, and Telugu → Hindi runs it in reverse. Flight routes
+  join Delhi with Chennai, Bengaluru, Kochi or Kolkata. The last stop on
+  every route is the phone call.
 - Language-bridge notes compare selected phrases directly. They do not infer
   a phrase's history from a broad north/south language-family label.
-- Three units—Greetings, Introductions, and Food & Market—with five
-  phrases each per pair.
+- Five units: Greetings, Introductions, and Food & Market (five phrases
+  each), plus Autos & Fares and Directions (three each).
 - Custom phrase practice using Mayura and generated transliteration.
 - One phrase displayed at a time, with manual Previous/Next controls.
 - Listen, speak, encouraging text feedback with optional audio playback,
   and target-script reveal after a qualifying transcript match.
 
-Additional city lessons, a Telugu → Hindi finale, meaning checks, phrase
-building, and image-based lessons are future work. Lesson unlocks and
+Fluent-speaker review of the beta pairs, meaning checks, phrase building,
+and image-based lessons are future work. Lesson unlocks and
 device-local tickets, completion/mastery stamps, recap mistakes, and
 script-writing progress are implemented.
 

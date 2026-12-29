@@ -27,11 +27,10 @@ implemented behavior.
   through Document AI, and device-local progress for recognized target
   letters, including known Kannada equivalents and vowel-mark OCR variants
   for Telugu.
-- **Journey UI:** the airport-inspired journey is the home screen. Routes are
-  configured separately for Hindi → Telugu (Delhi to Hyderabad) and Telugu →
-  Hindi (Hyderabad to Delhi). The same schematic map adapts to phone screens,
-  with compact, tappable destination markers. Only hubs with reviewed phrase
-  content can be played; the other hubs remain visible as coming soon.
+- **Journey UI:** the travel journey is the home screen. Each direction has its
+  own route: a railway between Delhi and Hyderabad for Hindi ↔ Telugu, and
+  dashed flight arcs for the beta pairs. The same schematic map adapts to
+  phone screens, with compact, tappable destination markers.
 - **Progress and rewards:** entering an available lesson issues its
   city-to-city flight ticket before practice. Completing the lesson after
   visiting each phrase stamps that same ticket and saves its lesson/concept
@@ -69,13 +68,12 @@ not make the learner navigate a generic list of disconnected units.
 | **Rail journey** | Makes a sequence of Indian cities and everyday encounters feel natural; stations, vendors, directions, and local transport fit the current route idea. | Most natural for India-focused routes; routes need pair-specific geography and reviewed local details. |
 | **Airport journey** | Passport stamps and flight tickets are clear collectibles; airports can support routes between far-apart regions and countries. | The airport metaphor is less connected to street-level scenes like bargaining, autos, and local food unless each stop is framed as a destination excursion. |
 
-**Chosen direction:** use an airport-inspired map of India/the world with
-pair-specific destination hubs. A hub is a learning destination, not a
-claim that a real airport or direct commercial flight exists there. Preserve
-the Delhi-to-Hyderabad city sequence as a Telugu-learning itinerary if it
-fits the content, but model each language pair's origin, destination, and
-intermediate hubs independently. Do not mix rail controls into the airport
-interface.
+**Chosen direction:** a schematic map of India with pair-specific destination
+hubs: a railway for Hindi ↔ Telugu and flight arcs for the other pairs. Flight
+tickets and passport stamps are the collectibles on every route. A hub is a
+learning destination, not a claim that a real station, airport, or direct
+service exists there. Each language pair's origin, destination, and
+intermediate hubs are modelled independently.
 
 Before a lesson, issue a physical-looking **flight ticket** for its
 city-to-city leg. On completion, stamp that same ticket and add a
@@ -103,9 +101,8 @@ acoustic pronunciation accuracy.
    add the optional speaking mastery stamp when eligible, and unlock the
    next lesson or hub.
 8. **Revisit.** Keep failed speaking checks and completed lessons in Recap &
-   mistakes; reviewing a phrase does not duplicate rewards. A final spoken
-   roleplay can follow once its source content and evaluation behavior are
-   designed.
+   mistakes; reviewing a phrase does not duplicate rewards. Each route ends
+   with a spoken roleplay: the phone call with a grandmother.
 
 ### Pair-specific routes and content
 
@@ -218,7 +215,7 @@ also in device-local storage.
 
 ## Suggested implementation phases
 
-1. **Foundation and journey shell — implemented:** per-pair airport-route
+1. **Foundation and journey shell — implemented:** per-pair route
    data, complete-pair filtering, destination map/list, local ordered
    unlocks, flight tickets, destination and speaking-mastery passport
    stamps, recap/mistake review, device-local script-writing progress, and
@@ -227,8 +224,8 @@ also in device-local storage.
    accessible alternatives; preserve listen/speak and transcript feedback.
 3. **Culture and pair expansion:** author and review missing destination
    lessons, local context, and new routes one complete pair at a time.
-4. **Roleplay and sync:** add a final spoken roleplay only when its phrases
-   and behavior are specified, then consider optional account-backed sync.
+4. **Roleplay and sync:** the final spoken roleplay is implemented (its lines
+   still need fluent-speaker review); optional account-backed sync comes later.
 
 ### Not in the first journey milestone
 
@@ -284,8 +281,9 @@ names applied at startup. Reviewed pronunciation hints are attached to the targe
 phrase for each supported learner language. `/api/lesson-pairs` returns only
 pairs with complete phrases and a valid itinerary; `/api/lessons` builds the
 existing lesson response and its route for one requested direction. Hubs
-reference stable concept IDs. Hubs with no reviewed phrase references are
-shown as coming soon rather than translated or generated at runtime.
+reference stable concept IDs. Fixed lesson phrases are never translated or
+generated at runtime. The last stop on each route is the call, served by
+`GET /api/call` from `data/call_ammamma.json`.
 
 `GET /api/health` is available without credentials and reports whether
 Sarvam features are configured. Sarvam-dependent routes return HTTP 503
@@ -355,8 +353,9 @@ fluent speaker before teaching them.
 Implemented: ten lesson directions (two Hindi ↔ Telugu, eight beta),
 pair-specific railway and flight itineraries, local lesson/concept/speech progress,
 sequential hub unlocks, per-lesson flight tickets, destination and
-speaking-mastery passport stamps, recap/mistake review, the Vee guide,
-responsive desktop and phone maps, the existing three lesson units,
+speaking-mastery passport stamps, recap/mistake review, the Vee and Ollie
+mascots, the grandmother call finale, responsive desktop and phone maps,
+five lesson units,
 migrated phrase-level comparison notes, learner-script pronunciation hints,
 language-matched Bulbul voices, Saaras transcription, text-based matching,
 unlimited retries, manual navigation, custom phrase translation/practice,
@@ -364,6 +363,5 @@ script tiles with selection/press audio, device-local writing progress and
 handwriting recognition, and 105B pronunciation cues with optional Bulbul
 audio playback.
 
-Still planned: reviewed phrases for unavailable hubs, fluent-speaker review of
-the call lines and beta lesson text,
+Still planned: fluent-speaker review of the call lines and beta lesson text,
 meaning checks, phrase building, and optional account-backed progress sync.
