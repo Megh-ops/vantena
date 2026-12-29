@@ -9,10 +9,11 @@ implemented behavior.
 - **Product:** a speaking-first language-learning prototype. Learners use a
   familiar language as a bridge to the target language and see its script
   after practice.
-- **Curated content:** Hindi → Telugu and Telugu → Hindi. The shared
-  `data/lessons.json` has three units—Greetings, Introductions, and Food &
-  Market—with five stable concepts in each. Native text, romanization, and
-  reviewed pronunciation hints are available in both directions.
+- **Lesson content:** the shared `data/lessons.json` holds stable concepts
+  with native text, romanization, and pronunciation hints. Hindi ↔ Telugu uses
+  railway routes. Hindi ↔ Tamil, Kannada, Malayalam, and Bengali are
+  machine-translated beta pairs on flight routes, awaiting fluent-speaker
+  review. Beta speaking checks also compare a native-script transcript.
 - **Pair handling:** `/api/lesson-pairs` exposes only complete stored
   curricula; `/api/lessons` builds the existing response shape for a chosen
   direction. Other language codes exist for experimental on-demand scenario
@@ -21,7 +22,7 @@ implemented behavior.
   Saaras transcription, a displayed transcript text-match percentage,
   105B feedback informed by that percentage, retries,
   phrase navigation, and custom phrase translation/practice.
-- **Script practice:** paired Devanagari/Telugu tiles, letter audio on
+- **Script practice:** paired tiles for all six scripts, letter audio on
   selection/press (not hover), tracing, optional handwriting recognition
   through Document AI, and device-local progress for recognized target
   letters, including known Kannada equivalents and vowel-mark OCR variants
@@ -269,15 +270,16 @@ flowchart TD
     W --> X["Transliteration provides Romanized target for Say it like this"]
     X --> Y["Bulbul speaks target-language audio"]
     Y --> Z["Practice with Saaras and receive 105B feedback"]
-    A -->|Learn the scripts tab| AA["Browse paired Devanagari and Telugu letter tiles"]
+    A -->|Learn the scripts tab| AA["Browse paired source and target letter tiles"]
     AA --> AB["Trace a tile and write it from memory"]
     AB --> AC["POST /api/script-practice/check"]
     AC --> AD["Sarvam Vision Parse reads handwritten PNG"]
 ```
 
 `data/lessons.json` stores language-neutral concepts with per-language
-native text and romanization, plus distinct airport itineraries keyed by
-language direction. Reviewed pronunciation hints are attached to the target
+native text and romanization, plus distinct railway or flight itineraries
+keyed by language direction. Intermediate flight hubs carry placeholder city
+names applied at startup. Reviewed pronunciation hints are attached to the target
 phrase for each supported learner language. `/api/lesson-pairs` returns only
 pairs with complete phrases and a valid itinerary; `/api/lessons` builds the
 existing lesson response and its route for one requested direction. Hubs
@@ -349,8 +351,8 @@ fluent speaker before teaching them.
 
 ## Implemented versus planned
 
-Implemented: both complete lesson directions, pair-specific Delhi ↔
-Hyderabad airport itineraries, local lesson/concept/speech progress,
+Implemented: ten lesson directions (two Hindi ↔ Telugu, eight beta),
+pair-specific railway and flight itineraries, local lesson/concept/speech progress,
 sequential hub unlocks, per-lesson flight tickets, destination and
 speaking-mastery passport stamps, recap/mistake review, the Vee guide,
 responsive desktop and phone maps, the existing three lesson units,
@@ -362,5 +364,5 @@ handwriting recognition, and 105B pronunciation cues with optional Bulbul
 audio playback.
 
 Still planned: reviewed phrases for unavailable hubs, fluent-speaker review of
-the new call lines, a Telugu → Hindi finale, additional lesson language pairs,
+the new call lines and beta lesson text, a Telugu → Hindi finale,
 meaning checks, phrase building, and optional account-backed progress sync.

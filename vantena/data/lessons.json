@@ -11,9 +11,16 @@
           "context": "Start with a greeting, then share a little about yourself.",
           "lesson_id": "delhi-introductions",
           "concept_ids": [
-            "greet-hello", "greet-how-are-you", "greet-i-am-well", "greet-thanks",
-            "greet-name", "intro-my-name", "intro-from-hyderabad",
-            "intro-nice-to-meet", "intro-where-from", "intro-student"
+            "greet-hello",
+            "greet-how-are-you",
+            "greet-i-am-well",
+            "greet-thanks",
+            "greet-name",
+            "intro-my-name",
+            "intro-from-hyderabad",
+            "intro-nice-to-meet",
+            "intro-where-from",
+            "intro-student"
           ],
           "map_x": 590,
           "map_y": 100
@@ -22,9 +29,13 @@
           "id": "agra",
           "city": "Agra",
           "title": "Autos & fares",
-          "context": "This lesson will cover asking for a ride and agreeing on a fare.",
+          "context": "Practice asking for a ride, the fare and a stop.",
           "lesson_id": "agra-rides",
-          "concept_ids": [],
+          "concept_ids": [
+            "ride-station",
+            "ride-fare",
+            "ride-stop"
+          ],
           "map_x": 615,
           "map_y": 150
         },
@@ -34,7 +45,11 @@
           "title": "Food & drinks",
           "context": "Practice asking for water and describing how you like your food.",
           "lesson_id": "bhopal-food",
-          "concept_ids": ["food-water", "food-less-chili", "food-tasty"],
+          "concept_ids": [
+            "food-water",
+            "food-less-chili",
+            "food-tasty"
+          ],
           "map_x": 510,
           "map_y": 240
         },
@@ -44,7 +59,10 @@
           "title": "Market & bargaining",
           "context": "Practice asking a price and requesting a quantity at the market.",
           "lesson_id": "nagpur-market",
-          "concept_ids": ["market-price", "market-quantity"],
+          "concept_ids": [
+            "market-price",
+            "market-quantity"
+          ],
           "map_x": 565,
           "map_y": 315
         },
@@ -52,9 +70,13 @@
           "id": "warangal",
           "city": "Warangal",
           "title": "Asking directions",
-          "context": "This lesson will cover asking for nearby places and directions.",
+          "context": "Practice finding the bus stand and following directions.",
           "lesson_id": "warangal-directions",
-          "concept_ids": [],
+          "concept_ids": [
+            "dir-bus-stand",
+            "dir-straight",
+            "dir-left"
+          ],
           "map_x": 625,
           "map_y": 385
         },
@@ -82,9 +104,16 @@
           "context": "Start with a greeting, then share a little about yourself.",
           "lesson_id": "hyderabad-introductions",
           "concept_ids": [
-            "greet-hello", "greet-how-are-you", "greet-i-am-well", "greet-thanks",
-            "greet-name", "intro-my-name", "intro-from-hyderabad",
-            "intro-nice-to-meet", "intro-where-from", "intro-student"
+            "greet-hello",
+            "greet-how-are-you",
+            "greet-i-am-well",
+            "greet-thanks",
+            "greet-name",
+            "intro-my-name",
+            "intro-from-hyderabad",
+            "intro-nice-to-meet",
+            "intro-where-from",
+            "intro-student"
           ],
           "map_x": 590,
           "map_y": 435
@@ -93,9 +122,13 @@
           "id": "warangal",
           "city": "Warangal",
           "title": "Asking directions",
-          "context": "This lesson will cover asking for nearby places and directions.",
+          "context": "Practice finding the bus stand and following directions.",
           "lesson_id": "warangal-directions",
-          "concept_ids": [],
+          "concept_ids": [
+            "dir-bus-stand",
+            "dir-straight",
+            "dir-left"
+          ],
           "map_x": 625,
           "map_y": 385
         },
@@ -105,7 +138,10 @@
           "title": "Market & bargaining",
           "context": "Practice asking a price and requesting a quantity at the market.",
           "lesson_id": "nagpur-market",
-          "concept_ids": ["market-price", "market-quantity"],
+          "concept_ids": [
+            "market-price",
+            "market-quantity"
+          ],
           "map_x": 565,
           "map_y": 315
         },
@@ -115,7 +151,11 @@
           "title": "Food & drinks",
           "context": "Practice asking for water and describing how you like your food.",
           "lesson_id": "bhopal-food",
-          "concept_ids": ["food-water", "food-less-chili", "food-tasty"],
+          "concept_ids": [
+            "food-water",
+            "food-less-chili",
+            "food-tasty"
+          ],
           "map_x": 510,
           "map_y": 240
         },
@@ -123,19 +163,830 @@
           "id": "agra",
           "city": "Agra",
           "title": "Autos & fares",
-          "context": "This lesson will cover asking for a ride and agreeing on a fare.",
+          "context": "Practice asking for a ride, the fare and a stop.",
           "lesson_id": "agra-rides",
-          "concept_ids": [],
+          "concept_ids": [
+            "ride-station",
+            "ride-fare",
+            "ride-stop"
+          ],
           "map_x": 615,
           "map_y": 150
         },
         {
           "id": "delhi",
           "city": "Delhi",
-          "title": "Your spoken journey",
-          "context": "Finish with a spoken roleplay that brings the journey together.",
+          "title": "Journey recap",
+          "context": "Say the key phrases from your journey once more.",
           "lesson_id": "delhi-roleplay",
-          "concept_ids": [],
+          "concept_ids": [
+            "greet-hello",
+            "intro-my-name",
+            "ride-fare",
+            "food-water",
+            "market-price",
+            "dir-bus-stand"
+          ],
+          "map_x": 590,
+          "map_y": 100
+        }
+      ]
+    },
+    "hi-IN:ta-IN": {
+      "origin": "Delhi",
+      "destination": "Chennai",
+      "mode": "flight",
+      "hubs": [
+        {
+          "id": "stop-0",
+          "lesson_id": "stop-0-lesson",
+          "city": "Delhi",
+          "title": "Greetings & introductions",
+          "context": "Start with a greeting, then share a little about yourself.",
+          "concept_ids": [
+            "greet-hello",
+            "greet-how-are-you",
+            "greet-i-am-well",
+            "greet-thanks",
+            "greet-name",
+            "intro-my-name",
+            "intro-from-hyderabad",
+            "intro-nice-to-meet",
+            "intro-where-from",
+            "intro-student"
+          ],
+          "map_x": 590,
+          "map_y": 100
+        },
+        {
+          "id": "stop-1",
+          "lesson_id": "stop-1-lesson",
+          "city": "Checkpoint 1",
+          "title": "Autos & fares",
+          "context": "Practice asking for a ride, the fare and a stop.",
+          "concept_ids": [
+            "ride-station",
+            "ride-fare",
+            "ride-stop"
+          ],
+          "map_x": 604,
+          "map_y": 181
+        },
+        {
+          "id": "stop-2",
+          "lesson_id": "stop-2-lesson",
+          "city": "Checkpoint 2",
+          "title": "Food & drinks",
+          "context": "Practice asking for water and describing how you like your food.",
+          "concept_ids": [
+            "food-water",
+            "food-less-chili",
+            "food-tasty"
+          ],
+          "map_x": 618,
+          "map_y": 262
+        },
+        {
+          "id": "stop-3",
+          "lesson_id": "stop-3-lesson",
+          "city": "Checkpoint 3",
+          "title": "Market & bargaining",
+          "context": "Practice asking a price and requesting a quantity at the market.",
+          "concept_ids": [
+            "market-price",
+            "market-quantity"
+          ],
+          "map_x": 632,
+          "map_y": 343
+        },
+        {
+          "id": "stop-4",
+          "lesson_id": "stop-4-lesson",
+          "city": "Checkpoint 4",
+          "title": "Asking directions",
+          "context": "Practice finding the bus stand and following directions.",
+          "concept_ids": [
+            "dir-bus-stand",
+            "dir-straight",
+            "dir-left"
+          ],
+          "map_x": 646,
+          "map_y": 424
+        },
+        {
+          "id": "stop-5",
+          "lesson_id": "stop-5-lesson",
+          "city": "Chennai",
+          "title": "Journey recap",
+          "context": "Say the key phrases from your flight once more.",
+          "concept_ids": [
+            "greet-hello",
+            "intro-my-name",
+            "ride-fare",
+            "food-water",
+            "market-price",
+            "dir-bus-stand"
+          ],
+          "map_x": 660,
+          "map_y": 505
+        }
+      ]
+    },
+    "ta-IN:hi-IN": {
+      "origin": "Chennai",
+      "destination": "Delhi",
+      "mode": "flight",
+      "hubs": [
+        {
+          "id": "stop-0",
+          "lesson_id": "stop-0-lesson",
+          "city": "Chennai",
+          "title": "Greetings & introductions",
+          "context": "Start with a greeting, then share a little about yourself.",
+          "concept_ids": [
+            "greet-hello",
+            "greet-how-are-you",
+            "greet-i-am-well",
+            "greet-thanks",
+            "greet-name",
+            "intro-my-name",
+            "intro-from-hyderabad",
+            "intro-nice-to-meet",
+            "intro-where-from",
+            "intro-student"
+          ],
+          "map_x": 660,
+          "map_y": 505
+        },
+        {
+          "id": "stop-1",
+          "lesson_id": "stop-1-lesson",
+          "city": "Checkpoint 1",
+          "title": "Autos & fares",
+          "context": "Practice asking for a ride, the fare and a stop.",
+          "concept_ids": [
+            "ride-station",
+            "ride-fare",
+            "ride-stop"
+          ],
+          "map_x": 646,
+          "map_y": 424
+        },
+        {
+          "id": "stop-2",
+          "lesson_id": "stop-2-lesson",
+          "city": "Checkpoint 2",
+          "title": "Food & drinks",
+          "context": "Practice asking for water and describing how you like your food.",
+          "concept_ids": [
+            "food-water",
+            "food-less-chili",
+            "food-tasty"
+          ],
+          "map_x": 632,
+          "map_y": 343
+        },
+        {
+          "id": "stop-3",
+          "lesson_id": "stop-3-lesson",
+          "city": "Checkpoint 3",
+          "title": "Market & bargaining",
+          "context": "Practice asking a price and requesting a quantity at the market.",
+          "concept_ids": [
+            "market-price",
+            "market-quantity"
+          ],
+          "map_x": 618,
+          "map_y": 262
+        },
+        {
+          "id": "stop-4",
+          "lesson_id": "stop-4-lesson",
+          "city": "Checkpoint 4",
+          "title": "Asking directions",
+          "context": "Practice finding the bus stand and following directions.",
+          "concept_ids": [
+            "dir-bus-stand",
+            "dir-straight",
+            "dir-left"
+          ],
+          "map_x": 604,
+          "map_y": 181
+        },
+        {
+          "id": "stop-5",
+          "lesson_id": "stop-5-lesson",
+          "city": "Delhi",
+          "title": "Journey recap",
+          "context": "Say the key phrases from your flight once more.",
+          "concept_ids": [
+            "greet-hello",
+            "intro-my-name",
+            "ride-fare",
+            "food-water",
+            "market-price",
+            "dir-bus-stand"
+          ],
+          "map_x": 590,
+          "map_y": 100
+        }
+      ]
+    },
+    "hi-IN:kn-IN": {
+      "origin": "Delhi",
+      "destination": "Bengaluru",
+      "mode": "flight",
+      "hubs": [
+        {
+          "id": "stop-0",
+          "lesson_id": "stop-0-lesson",
+          "city": "Delhi",
+          "title": "Greetings & introductions",
+          "context": "Start with a greeting, then share a little about yourself.",
+          "concept_ids": [
+            "greet-hello",
+            "greet-how-are-you",
+            "greet-i-am-well",
+            "greet-thanks",
+            "greet-name",
+            "intro-my-name",
+            "intro-from-hyderabad",
+            "intro-nice-to-meet",
+            "intro-where-from",
+            "intro-student"
+          ],
+          "map_x": 590,
+          "map_y": 100
+        },
+        {
+          "id": "stop-1",
+          "lesson_id": "stop-1-lesson",
+          "city": "Checkpoint 1",
+          "title": "Autos & fares",
+          "context": "Practice asking for a ride, the fare and a stop.",
+          "concept_ids": [
+            "ride-station",
+            "ride-fare",
+            "ride-stop"
+          ],
+          "map_x": 592,
+          "map_y": 180
+        },
+        {
+          "id": "stop-2",
+          "lesson_id": "stop-2-lesson",
+          "city": "Checkpoint 2",
+          "title": "Food & drinks",
+          "context": "Practice asking for water and describing how you like your food.",
+          "concept_ids": [
+            "food-water",
+            "food-less-chili",
+            "food-tasty"
+          ],
+          "map_x": 594,
+          "map_y": 260
+        },
+        {
+          "id": "stop-3",
+          "lesson_id": "stop-3-lesson",
+          "city": "Checkpoint 3",
+          "title": "Market & bargaining",
+          "context": "Practice asking a price and requesting a quantity at the market.",
+          "concept_ids": [
+            "market-price",
+            "market-quantity"
+          ],
+          "map_x": 596,
+          "map_y": 340
+        },
+        {
+          "id": "stop-4",
+          "lesson_id": "stop-4-lesson",
+          "city": "Checkpoint 4",
+          "title": "Asking directions",
+          "context": "Practice finding the bus stand and following directions.",
+          "concept_ids": [
+            "dir-bus-stand",
+            "dir-straight",
+            "dir-left"
+          ],
+          "map_x": 598,
+          "map_y": 420
+        },
+        {
+          "id": "stop-5",
+          "lesson_id": "stop-5-lesson",
+          "city": "Bengaluru",
+          "title": "Journey recap",
+          "context": "Say the key phrases from your flight once more.",
+          "concept_ids": [
+            "greet-hello",
+            "intro-my-name",
+            "ride-fare",
+            "food-water",
+            "market-price",
+            "dir-bus-stand"
+          ],
+          "map_x": 600,
+          "map_y": 500
+        }
+      ]
+    },
+    "kn-IN:hi-IN": {
+      "origin": "Bengaluru",
+      "destination": "Delhi",
+      "mode": "flight",
+      "hubs": [
+        {
+          "id": "stop-0",
+          "lesson_id": "stop-0-lesson",
+          "city": "Bengaluru",
+          "title": "Greetings & introductions",
+          "context": "Start with a greeting, then share a little about yourself.",
+          "concept_ids": [
+            "greet-hello",
+            "greet-how-are-you",
+            "greet-i-am-well",
+            "greet-thanks",
+            "greet-name",
+            "intro-my-name",
+            "intro-from-hyderabad",
+            "intro-nice-to-meet",
+            "intro-where-from",
+            "intro-student"
+          ],
+          "map_x": 600,
+          "map_y": 500
+        },
+        {
+          "id": "stop-1",
+          "lesson_id": "stop-1-lesson",
+          "city": "Checkpoint 1",
+          "title": "Autos & fares",
+          "context": "Practice asking for a ride, the fare and a stop.",
+          "concept_ids": [
+            "ride-station",
+            "ride-fare",
+            "ride-stop"
+          ],
+          "map_x": 598,
+          "map_y": 420
+        },
+        {
+          "id": "stop-2",
+          "lesson_id": "stop-2-lesson",
+          "city": "Checkpoint 2",
+          "title": "Food & drinks",
+          "context": "Practice asking for water and describing how you like your food.",
+          "concept_ids": [
+            "food-water",
+            "food-less-chili",
+            "food-tasty"
+          ],
+          "map_x": 596,
+          "map_y": 340
+        },
+        {
+          "id": "stop-3",
+          "lesson_id": "stop-3-lesson",
+          "city": "Checkpoint 3",
+          "title": "Market & bargaining",
+          "context": "Practice asking a price and requesting a quantity at the market.",
+          "concept_ids": [
+            "market-price",
+            "market-quantity"
+          ],
+          "map_x": 594,
+          "map_y": 260
+        },
+        {
+          "id": "stop-4",
+          "lesson_id": "stop-4-lesson",
+          "city": "Checkpoint 4",
+          "title": "Asking directions",
+          "context": "Practice finding the bus stand and following directions.",
+          "concept_ids": [
+            "dir-bus-stand",
+            "dir-straight",
+            "dir-left"
+          ],
+          "map_x": 592,
+          "map_y": 180
+        },
+        {
+          "id": "stop-5",
+          "lesson_id": "stop-5-lesson",
+          "city": "Delhi",
+          "title": "Journey recap",
+          "context": "Say the key phrases from your flight once more.",
+          "concept_ids": [
+            "greet-hello",
+            "intro-my-name",
+            "ride-fare",
+            "food-water",
+            "market-price",
+            "dir-bus-stand"
+          ],
+          "map_x": 590,
+          "map_y": 100
+        }
+      ]
+    },
+    "hi-IN:ml-IN": {
+      "origin": "Delhi",
+      "destination": "Kochi",
+      "mode": "flight",
+      "hubs": [
+        {
+          "id": "stop-0",
+          "lesson_id": "stop-0-lesson",
+          "city": "Delhi",
+          "title": "Greetings & introductions",
+          "context": "Start with a greeting, then share a little about yourself.",
+          "concept_ids": [
+            "greet-hello",
+            "greet-how-are-you",
+            "greet-i-am-well",
+            "greet-thanks",
+            "greet-name",
+            "intro-my-name",
+            "intro-from-hyderabad",
+            "intro-nice-to-meet",
+            "intro-where-from",
+            "intro-student"
+          ],
+          "map_x": 590,
+          "map_y": 100
+        },
+        {
+          "id": "stop-1",
+          "lesson_id": "stop-1-lesson",
+          "city": "Checkpoint 1",
+          "title": "Autos & fares",
+          "context": "Practice asking for a ride, the fare and a stop.",
+          "concept_ids": [
+            "ride-station",
+            "ride-fare",
+            "ride-stop"
+          ],
+          "map_x": 584,
+          "map_y": 182
+        },
+        {
+          "id": "stop-2",
+          "lesson_id": "stop-2-lesson",
+          "city": "Checkpoint 2",
+          "title": "Food & drinks",
+          "context": "Practice asking for water and describing how you like your food.",
+          "concept_ids": [
+            "food-water",
+            "food-less-chili",
+            "food-tasty"
+          ],
+          "map_x": 578,
+          "map_y": 264
+        },
+        {
+          "id": "stop-3",
+          "lesson_id": "stop-3-lesson",
+          "city": "Checkpoint 3",
+          "title": "Market & bargaining",
+          "context": "Practice asking a price and requesting a quantity at the market.",
+          "concept_ids": [
+            "market-price",
+            "market-quantity"
+          ],
+          "map_x": 572,
+          "map_y": 346
+        },
+        {
+          "id": "stop-4",
+          "lesson_id": "stop-4-lesson",
+          "city": "Checkpoint 4",
+          "title": "Asking directions",
+          "context": "Practice finding the bus stand and following directions.",
+          "concept_ids": [
+            "dir-bus-stand",
+            "dir-straight",
+            "dir-left"
+          ],
+          "map_x": 566,
+          "map_y": 428
+        },
+        {
+          "id": "stop-5",
+          "lesson_id": "stop-5-lesson",
+          "city": "Kochi",
+          "title": "Journey recap",
+          "context": "Say the key phrases from your flight once more.",
+          "concept_ids": [
+            "greet-hello",
+            "intro-my-name",
+            "ride-fare",
+            "food-water",
+            "market-price",
+            "dir-bus-stand"
+          ],
+          "map_x": 560,
+          "map_y": 510
+        }
+      ]
+    },
+    "ml-IN:hi-IN": {
+      "origin": "Kochi",
+      "destination": "Delhi",
+      "mode": "flight",
+      "hubs": [
+        {
+          "id": "stop-0",
+          "lesson_id": "stop-0-lesson",
+          "city": "Kochi",
+          "title": "Greetings & introductions",
+          "context": "Start with a greeting, then share a little about yourself.",
+          "concept_ids": [
+            "greet-hello",
+            "greet-how-are-you",
+            "greet-i-am-well",
+            "greet-thanks",
+            "greet-name",
+            "intro-my-name",
+            "intro-from-hyderabad",
+            "intro-nice-to-meet",
+            "intro-where-from",
+            "intro-student"
+          ],
+          "map_x": 560,
+          "map_y": 510
+        },
+        {
+          "id": "stop-1",
+          "lesson_id": "stop-1-lesson",
+          "city": "Checkpoint 1",
+          "title": "Autos & fares",
+          "context": "Practice asking for a ride, the fare and a stop.",
+          "concept_ids": [
+            "ride-station",
+            "ride-fare",
+            "ride-stop"
+          ],
+          "map_x": 566,
+          "map_y": 428
+        },
+        {
+          "id": "stop-2",
+          "lesson_id": "stop-2-lesson",
+          "city": "Checkpoint 2",
+          "title": "Food & drinks",
+          "context": "Practice asking for water and describing how you like your food.",
+          "concept_ids": [
+            "food-water",
+            "food-less-chili",
+            "food-tasty"
+          ],
+          "map_x": 572,
+          "map_y": 346
+        },
+        {
+          "id": "stop-3",
+          "lesson_id": "stop-3-lesson",
+          "city": "Checkpoint 3",
+          "title": "Market & bargaining",
+          "context": "Practice asking a price and requesting a quantity at the market.",
+          "concept_ids": [
+            "market-price",
+            "market-quantity"
+          ],
+          "map_x": 578,
+          "map_y": 264
+        },
+        {
+          "id": "stop-4",
+          "lesson_id": "stop-4-lesson",
+          "city": "Checkpoint 4",
+          "title": "Asking directions",
+          "context": "Practice finding the bus stand and following directions.",
+          "concept_ids": [
+            "dir-bus-stand",
+            "dir-straight",
+            "dir-left"
+          ],
+          "map_x": 584,
+          "map_y": 182
+        },
+        {
+          "id": "stop-5",
+          "lesson_id": "stop-5-lesson",
+          "city": "Delhi",
+          "title": "Journey recap",
+          "context": "Say the key phrases from your flight once more.",
+          "concept_ids": [
+            "greet-hello",
+            "intro-my-name",
+            "ride-fare",
+            "food-water",
+            "market-price",
+            "dir-bus-stand"
+          ],
+          "map_x": 590,
+          "map_y": 100
+        }
+      ]
+    },
+    "hi-IN:bn-IN": {
+      "origin": "Delhi",
+      "destination": "Kolkata",
+      "mode": "flight",
+      "hubs": [
+        {
+          "id": "stop-0",
+          "lesson_id": "stop-0-lesson",
+          "city": "Delhi",
+          "title": "Greetings & introductions",
+          "context": "Start with a greeting, then share a little about yourself.",
+          "concept_ids": [
+            "greet-hello",
+            "greet-how-are-you",
+            "greet-i-am-well",
+            "greet-thanks",
+            "greet-name",
+            "intro-my-name",
+            "intro-from-hyderabad",
+            "intro-nice-to-meet",
+            "intro-where-from",
+            "intro-student"
+          ],
+          "map_x": 590,
+          "map_y": 100
+        },
+        {
+          "id": "stop-1",
+          "lesson_id": "stop-1-lesson",
+          "city": "Checkpoint 1",
+          "title": "Autos & fares",
+          "context": "Practice asking for a ride, the fare and a stop.",
+          "concept_ids": [
+            "ride-station",
+            "ride-fare",
+            "ride-stop"
+          ],
+          "map_x": 642,
+          "map_y": 132
+        },
+        {
+          "id": "stop-2",
+          "lesson_id": "stop-2-lesson",
+          "city": "Checkpoint 2",
+          "title": "Food & drinks",
+          "context": "Practice asking for water and describing how you like your food.",
+          "concept_ids": [
+            "food-water",
+            "food-less-chili",
+            "food-tasty"
+          ],
+          "map_x": 694,
+          "map_y": 164
+        },
+        {
+          "id": "stop-3",
+          "lesson_id": "stop-3-lesson",
+          "city": "Checkpoint 3",
+          "title": "Market & bargaining",
+          "context": "Practice asking a price and requesting a quantity at the market.",
+          "concept_ids": [
+            "market-price",
+            "market-quantity"
+          ],
+          "map_x": 746,
+          "map_y": 196
+        },
+        {
+          "id": "stop-4",
+          "lesson_id": "stop-4-lesson",
+          "city": "Checkpoint 4",
+          "title": "Asking directions",
+          "context": "Practice finding the bus stand and following directions.",
+          "concept_ids": [
+            "dir-bus-stand",
+            "dir-straight",
+            "dir-left"
+          ],
+          "map_x": 798,
+          "map_y": 228
+        },
+        {
+          "id": "stop-5",
+          "lesson_id": "stop-5-lesson",
+          "city": "Kolkata",
+          "title": "Journey recap",
+          "context": "Say the key phrases from your flight once more.",
+          "concept_ids": [
+            "greet-hello",
+            "intro-my-name",
+            "ride-fare",
+            "food-water",
+            "market-price",
+            "dir-bus-stand"
+          ],
+          "map_x": 850,
+          "map_y": 260
+        }
+      ]
+    },
+    "bn-IN:hi-IN": {
+      "origin": "Kolkata",
+      "destination": "Delhi",
+      "mode": "flight",
+      "hubs": [
+        {
+          "id": "stop-0",
+          "lesson_id": "stop-0-lesson",
+          "city": "Kolkata",
+          "title": "Greetings & introductions",
+          "context": "Start with a greeting, then share a little about yourself.",
+          "concept_ids": [
+            "greet-hello",
+            "greet-how-are-you",
+            "greet-i-am-well",
+            "greet-thanks",
+            "greet-name",
+            "intro-my-name",
+            "intro-from-hyderabad",
+            "intro-nice-to-meet",
+            "intro-where-from",
+            "intro-student"
+          ],
+          "map_x": 850,
+          "map_y": 260
+        },
+        {
+          "id": "stop-1",
+          "lesson_id": "stop-1-lesson",
+          "city": "Checkpoint 1",
+          "title": "Autos & fares",
+          "context": "Practice asking for a ride, the fare and a stop.",
+          "concept_ids": [
+            "ride-station",
+            "ride-fare",
+            "ride-stop"
+          ],
+          "map_x": 798,
+          "map_y": 228
+        },
+        {
+          "id": "stop-2",
+          "lesson_id": "stop-2-lesson",
+          "city": "Checkpoint 2",
+          "title": "Food & drinks",
+          "context": "Practice asking for water and describing how you like your food.",
+          "concept_ids": [
+            "food-water",
+            "food-less-chili",
+            "food-tasty"
+          ],
+          "map_x": 746,
+          "map_y": 196
+        },
+        {
+          "id": "stop-3",
+          "lesson_id": "stop-3-lesson",
+          "city": "Checkpoint 3",
+          "title": "Market & bargaining",
+          "context": "Practice asking a price and requesting a quantity at the market.",
+          "concept_ids": [
+            "market-price",
+            "market-quantity"
+          ],
+          "map_x": 694,
+          "map_y": 164
+        },
+        {
+          "id": "stop-4",
+          "lesson_id": "stop-4-lesson",
+          "city": "Checkpoint 4",
+          "title": "Asking directions",
+          "context": "Practice finding the bus stand and following directions.",
+          "concept_ids": [
+            "dir-bus-stand",
+            "dir-straight",
+            "dir-left"
+          ],
+          "map_x": 642,
+          "map_y": 132
+        },
+        {
+          "id": "stop-5",
+          "lesson_id": "stop-5-lesson",
+          "city": "Delhi",
+          "title": "Journey recap",
+          "context": "Say the key phrases from your flight once more.",
+          "concept_ids": [
+            "greet-hello",
+            "intro-my-name",
+            "ride-fare",
+            "food-water",
+            "market-price",
+            "dir-bus-stand"
+          ],
           "map_x": 590,
           "map_y": 100
         }
@@ -150,9 +1001,54 @@
         {
           "id": "greet-hello",
           "languages": {
-            "hi-IN": {"text": "नमस्ते", "romanization": "namaste", "pronunciation_hints": {"te-IN": "నమస్తే"}},
-            "te-IN": {"text": "నమస్కారం", "romanization": "namaskaaram", "pronunciation_hints": {"hi-IN": "नमस्कारम्"}}
-          }
+            "hi-IN": {
+              "text": "नमस्ते",
+              "romanization": "namaste",
+              "pronunciation_hints": {
+                "te-IN": "నమస్తే",
+                "ta-IN": "நமஸ்தே",
+                "kn-IN": "ನಮಸ್ಕಾರ",
+                "ml-IN": "നമസ്തേ",
+                "bn-IN": "নমস্তে"
+              }
+            },
+            "te-IN": {
+              "text": "నమస్కారం",
+              "romanization": "namaskaaram",
+              "pronunciation_hints": {
+                "hi-IN": "नमस्कारम्"
+              }
+            },
+            "ta-IN": {
+              "text": "வணக்கம்",
+              "romanization": "Vanakkam",
+              "pronunciation_hints": {
+                "hi-IN": "वांकम"
+              }
+            },
+            "kn-IN": {
+              "text": "ನಮಸ್ಕಾರ",
+              "romanization": "Namaskara",
+              "pronunciation_hints": {
+                "hi-IN": "नमस्कार"
+              }
+            },
+            "ml-IN": {
+              "text": "നമസ്തേ",
+              "romanization": "Namaste",
+              "pronunciation_hints": {
+                "hi-IN": "नमस्ते"
+              }
+            },
+            "bn-IN": {
+              "text": "হ্যালো",
+              "romanization": "Hello",
+              "pronunciation_hints": {
+                "hi-IN": "हेलो"
+              }
+            }
+          },
+          "needs_review": true
         },
         {
           "id": "greet-how-are-you",
@@ -161,30 +1057,210 @@
             "te-IN:hi-IN": "Both examples use a respectful form of “you”: మీరు in Telugu and आप in Hindi."
           },
           "languages": {
-            "hi-IN": {"text": "आप कैसे हैं?", "romanization": "aap kaise hain", "pronunciation_hints": {"te-IN": "ఆప్ కైసే హైం"}},
-            "te-IN": {"text": "మీరు ఎలా ఉన్నారు?", "romanization": "meeru elaa unnaaru", "pronunciation_hints": {"hi-IN": "मीरु एला उन्नारु"}}
-          }
+            "hi-IN": {
+              "text": "आप कैसे हैं?",
+              "romanization": "aap kaise hain",
+              "pronunciation_hints": {
+                "te-IN": "ఆప్ కైసే హైం",
+                "ta-IN": "ஆப் காய் சே ஹேன்?",
+                "kn-IN": "ಆಪ್ ಕೈಸೇ ಹೈನ್?",
+                "ml-IN": "ആപ്പ് കെയ്സ് ഹെയ്ൻ?",
+                "bn-IN": "আপ কাইসে হ্যায়?"
+              }
+            },
+            "te-IN": {
+              "text": "మీరు ఎలా ఉన్నారు?",
+              "romanization": "meeru elaa unnaaru",
+              "pronunciation_hints": {
+                "hi-IN": "मीरु एला उन्नारु"
+              }
+            },
+            "ta-IN": {
+              "text": "எப்படி இருக்கீங்க?",
+              "romanization": "Eppadi irukeenga?",
+              "pronunciation_hints": {
+                "hi-IN": "बराबर इर्किंगेगा?"
+              }
+            },
+            "kn-IN": {
+              "text": "ಹೇಗಿದ್ದೀರಿ?",
+              "romanization": "Heegiddeeri?",
+              "pronunciation_hints": {
+                "hi-IN": "हीघीदेरी?"
+              }
+            },
+            "ml-IN": {
+              "text": "എങ്ങനെയുണ്ട്?",
+              "romanization": "Enek-e und?",
+              "pronunciation_hints": {
+                "hi-IN": "एनेक-दिए?"
+              }
+            },
+            "bn-IN": {
+              "text": "কেমন আছেন?",
+              "romanization": "Keuman achhen?",
+              "pronunciation_hints": {
+                "hi-IN": "केउमन अचेन?"
+              }
+            }
+          },
+          "needs_review": true
         },
         {
           "id": "greet-i-am-well",
           "languages": {
-            "hi-IN": {"text": "मैं ठीक हूँ", "romanization": "main theek hoon", "pronunciation_hints": {"te-IN": "మైం ఠీక్ హూం"}},
-            "te-IN": {"text": "నేను బాగున్నాను", "romanization": "nenu baagunnaanu", "pronunciation_hints": {"hi-IN": "नेनु बागुन्नानु"}}
-          }
+            "hi-IN": {
+              "text": "मैं ठीक हूँ",
+              "romanization": "main theek hoon",
+              "pronunciation_hints": {
+                "te-IN": "మైం ఠీక్ హూం",
+                "ta-IN": "மெயின் தீக் ஹன்",
+                "kn-IN": "ಮೇನ್ ಥೀಕ್ ಹನ್",
+                "ml-IN": "മെയിൻ തീക്ക് ഹുൻ",
+                "bn-IN": "মেইন ঠিক হুন"
+              }
+            },
+            "te-IN": {
+              "text": "నేను బాగున్నాను",
+              "romanization": "nenu baagunnaanu",
+              "pronunciation_hints": {
+                "hi-IN": "नेनु बागुन्नानु"
+              }
+            },
+            "ta-IN": {
+              "text": "நான் நல்லா இருக்கேன்",
+              "romanization": "Nanu nalla irken",
+              "pronunciation_hints": {
+                "hi-IN": "नानु नल्ला इरकेन"
+              }
+            },
+            "kn-IN": {
+              "text": "ನಾನು ಚೆನ್ನಾಗಿದ್ದೀನಿ",
+              "romanization": "Maine chena hoin",
+              "pronunciation_hints": {
+                "hi-IN": "मैंने चेना हुई"
+              }
+            },
+            "ml-IN": {
+              "text": "ഞാൻ ഫൈൻ ആണ്",
+              "romanization": "Nanu fine aahen",
+              "pronunciation_hints": {
+                "hi-IN": "नानु फाइन आंहें"
+              }
+            },
+            "bn-IN": {
+              "text": "আমি ঠিক আছি",
+              "romanization": "Main thik achhi",
+              "pronunciation_hints": {
+                "hi-IN": "मैं ठीक अच्छी"
+              }
+            }
+          },
+          "needs_review": true
         },
         {
           "id": "greet-thanks",
           "languages": {
-            "hi-IN": {"text": "धन्यवाद", "romanization": "dhanyavaad", "pronunciation_hints": {"te-IN": "ధన్యవాద్"}},
-            "te-IN": {"text": "ధన్యవాదాలు", "romanization": "dhanyavaadaalu", "pronunciation_hints": {"hi-IN": "धन्यवादालु"}}
-          }
+            "hi-IN": {
+              "text": "धन्यवाद",
+              "romanization": "dhanyavaad",
+              "pronunciation_hints": {
+                "te-IN": "ధన్యవాద్",
+                "ta-IN": "தானியவாட்",
+                "kn-IN": "ಧನ್ಯವಾದ",
+                "ml-IN": "ധന്യവാദം",
+                "bn-IN": "ধন্যবাদ"
+              }
+            },
+            "te-IN": {
+              "text": "ధన్యవాదాలు",
+              "romanization": "dhanyavaadaalu",
+              "pronunciation_hints": {
+                "hi-IN": "धन्यवादालु"
+              }
+            },
+            "ta-IN": {
+              "text": "ரொம்ப தேங்க்ஸ்",
+              "romanization": "Romba thanks",
+              "pronunciation_hints": {
+                "hi-IN": "रोमबा थैंक्स"
+              }
+            },
+            "kn-IN": {
+              "text": "ಥ್ಯಾಂಕ್ ಯು",
+              "romanization": "Thank you",
+              "pronunciation_hints": {
+                "hi-IN": "थैंक यू"
+              }
+            },
+            "ml-IN": {
+              "text": "താങ്ക്സ്",
+              "romanization": "Thanks",
+              "pronunciation_hints": {
+                "hi-IN": "थैंक्स"
+              }
+            },
+            "bn-IN": {
+              "text": "ধন্যবাদ",
+              "romanization": "Dhanyavad",
+              "pronunciation_hints": {
+                "hi-IN": "धन्यवाद"
+              }
+            }
+          },
+          "needs_review": true
         },
         {
           "id": "greet-name",
           "languages": {
-            "hi-IN": {"text": "आपका नाम क्या है?", "romanization": "aapka naam kya hai", "pronunciation_hints": {"te-IN": "ఆప్కా నామ్ క్యా హై"}},
-            "te-IN": {"text": "మీ పేరు ఏమిటి?", "romanization": "mee peru emiti", "pronunciation_hints": {"hi-IN": "मी पेरु एमिटी"}}
-          }
+            "hi-IN": {
+              "text": "आपका नाम क्या है?",
+              "romanization": "aapka naam kya hai",
+              "pronunciation_hints": {
+                "te-IN": "ఆప్కా నామ్ క్యా హై",
+                "ta-IN": "ஆஃப்கா நாம க்யா ஹை?",
+                "kn-IN": "ಆಪ್ಕಾ ನಮ್ ಕ್ಯಾ ಹೈ?",
+                "ml-IN": "ആപ്ക നാം കയാ ഹൈ?",
+                "bn-IN": "আপা-র নাম কী?"
+              }
+            },
+            "te-IN": {
+              "text": "మీ పేరు ఏమిటి?",
+              "romanization": "mee peru emiti",
+              "pronunciation_hints": {
+                "hi-IN": "मी पेरु एमिटी"
+              }
+            },
+            "ta-IN": {
+              "text": "உங்க பேர் என்ன?",
+              "romanization": "Unga per enna?",
+              "pronunciation_hints": {
+                "hi-IN": "तुमगा पर एन्ना?"
+              }
+            },
+            "kn-IN": {
+              "text": "ನಿಮ್ಮ ಹೆಸರೇನು?",
+              "romanization": "Nimma hesarenu?",
+              "pronunciation_hints": {
+                "hi-IN": "निम्मा हेसारेनु?"
+              }
+            },
+            "ml-IN": {
+              "text": "താങ്കളുടെ പേരെന്താണ്?",
+              "romanization": "Thaangalude pereenthaanu?",
+              "pronunciation_hints": {
+                "hi-IN": "थांगुलिदुए पेरेंटेन्दुए?"
+              }
+            },
+            "bn-IN": {
+              "text": "আপনার নাম কি?",
+              "romanization": "Aapna naam ki?",
+              "pronunciation_hints": {
+                "hi-IN": "अपना नाम की?"
+              }
+            }
+          },
+          "needs_review": true
         }
       ]
     },
@@ -195,9 +1271,54 @@
         {
           "id": "intro-my-name",
           "languages": {
-            "hi-IN": {"text": "मेरा नाम रवि है", "romanization": "mera naam ravi hai", "pronunciation_hints": {"te-IN": "మేరా నామ్ రవి హై"}},
-            "te-IN": {"text": "నా పేరు రవి", "romanization": "naa peru ravi", "pronunciation_hints": {"hi-IN": "ना पेरु रवि"}}
-          }
+            "hi-IN": {
+              "text": "मेरा नाम रवि है",
+              "romanization": "mera naam ravi hai",
+              "pronunciation_hints": {
+                "te-IN": "మేరా నామ్ రవి హై",
+                "ta-IN": "மேரா நாம் ரவி ஹை",
+                "kn-IN": "ಮೇರಾ ನಾಮ್ ರವಿ ಹೈ",
+                "ml-IN": "മേരാ നാം രവി ഹൈ",
+                "bn-IN": "মেরা নাম রবি হাই"
+              }
+            },
+            "te-IN": {
+              "text": "నా పేరు రవి",
+              "romanization": "naa peru ravi",
+              "pronunciation_hints": {
+                "hi-IN": "ना पेरु रवि"
+              }
+            },
+            "ta-IN": {
+              "text": "என் பேர் ரவி",
+              "romanization": "En bere Ravi",
+              "pronunciation_hints": {
+                "hi-IN": "एन बेरे रवि"
+              }
+            },
+            "kn-IN": {
+              "text": "ನನ್ನ ಹೆಸರು ರವಿ",
+              "romanization": "Nanna naam Ravi",
+              "pronunciation_hints": {
+                "hi-IN": "नाना नाम रवि"
+              }
+            },
+            "ml-IN": {
+              "text": "എൻ്റെ നെയിം രവി ആണ്",
+              "romanization": "Enne naam Ravi aanu",
+              "pronunciation_hints": {
+                "hi-IN": "इतने नाम रवि अनू"
+              }
+            },
+            "bn-IN": {
+              "text": "আমার নাম রবি",
+              "romanization": "Mera naam Ravi",
+              "pronunciation_hints": {
+                "hi-IN": "मेरा नाम रवि"
+              }
+            }
+          },
+          "needs_review": true
         },
         {
           "id": "intro-from-hyderabad",
@@ -206,30 +1327,210 @@
             "te-IN:hi-IN": "Hyderabad is the shared place name in both examples; the surrounding sentence is expressed differently."
           },
           "languages": {
-            "hi-IN": {"text": "मैं हैदराबाद से आया हूँ", "romanization": "main hyderabad se aaya hoon", "pronunciation_hints": {"te-IN": "మైం హైదరాబాద్ సే ఆయా హూం"}},
-            "te-IN": {"text": "నేను హైదరాబాద్ నుండి వచ్చాను", "romanization": "nenu hyderabad nundi vachchaanu", "pronunciation_hints": {"hi-IN": "नेनु हैदराबाद नुंडि वच्चानु"}}
-          }
+            "hi-IN": {
+              "text": "मैं हैदराबाद से आया हूँ",
+              "romanization": "main hyderabad se aaya hoon",
+              "pronunciation_hints": {
+                "te-IN": "మైం హైదరాబాద్ సే ఆయా హూం",
+                "ta-IN": "மெயின் ஹைதராபாத் செ ஆயா ஹன்",
+                "kn-IN": "ಮೇನ್ ಹೈದರಾಬಾದ್ ಸೆ ಆಯಾ ಹನ್",
+                "ml-IN": "മെയിൻ ഹൈദരാബാദ് സെ ആയ ഹുൻ",
+                "bn-IN": "মেইন হয়ারাদাবাদ সে আয়া হুন"
+              }
+            },
+            "te-IN": {
+              "text": "నేను హైదరాబాద్ నుండి వచ్చాను",
+              "romanization": "nenu hyderabad nundi vachchaanu",
+              "pronunciation_hints": {
+                "hi-IN": "नेनु हैदराबाद नुंडि वच्चानु"
+              }
+            },
+            "ta-IN": {
+              "text": "நான் ஹைதராபாத்-ல இருந்து வந்திருக்கேன்",
+              "romanization": "Nan Hyderabad-la thi aaṇdhi chhie",
+              "pronunciation_hints": {
+                "hi-IN": "नान हैदराबाद-ला थी आंधी छी"
+              }
+            },
+            "kn-IN": {
+              "text": "ನಾನು ಹೈದರಾಬಾದ್-ನಿಂದ ಬಂದಿದ್ದೀನಿ",
+              "romanization": "\"Naanu Hyderabad-ninda bandiddini.\"",
+              "pronunciation_hints": {
+                "hi-IN": "\"नानु हैदराबाद-निंदा बंदिदिनी।\""
+              }
+            },
+            "ml-IN": {
+              "text": "ഞാൻ ഹൈദരാബാദിൽ നിന്നാണ് വന്നത്",
+              "romanization": "Nanu Hyderabad-l ninjaṭu.",
+              "pronunciation_hints": {
+                "hi-IN": "नानु हैदराबाद-ल निंजाथु"
+              }
+            },
+            "bn-IN": {
+              "text": "আমি হায়দ্রাবাদ থেকে এসেছি",
+              "romanization": "Main Hyderabad se aaichi",
+              "pronunciation_hints": {
+                "hi-IN": "मैं हैदराबाद से ऐचि"
+              }
+            }
+          },
+          "needs_review": true
         },
         {
           "id": "intro-nice-to-meet",
           "languages": {
-            "hi-IN": {"text": "आपसे मिलकर खुशी हुई", "romanization": "aapse milkar khushi hui", "pronunciation_hints": {"te-IN": "ఆప్సే మిల్కర్ ఖుషీ హుయీ"}},
-            "te-IN": {"text": "మిమ్మల్ని కలవడం సంతోషం", "romanization": "mimmalni kalavadam santoshham", "pronunciation_hints": {"hi-IN": "मिम्मल्नि कलवडम् संतोषम्"}}
-          }
+            "hi-IN": {
+              "text": "आपसे मिलकर खुशी हुई",
+              "romanization": "aapse milkar khushi hui",
+              "pronunciation_hints": {
+                "te-IN": "ఆప్సే మిల్కర్ ఖుషీ హుయీ",
+                "ta-IN": "அஸ்ஸாப் மில்கர் குஷி ஹுய்",
+                "kn-IN": "ಅapse ಮಿಲಕಾರ್ ಖುಷಿ ಹುಯಿ",
+                "ml-IN": "അതുപോലെ മിളകര് സന്തോഷ്",
+                "bn-IN": "আপসে মিলকার খুশি হই"
+              }
+            },
+            "te-IN": {
+              "text": "మిమ్మల్ని కలవడం సంతోషం",
+              "romanization": "mimmalni kalavadam santoshham",
+              "pronunciation_hints": {
+                "hi-IN": "मिम्मल्नि कलवडम् संतोषम्"
+              }
+            },
+            "ta-IN": {
+              "text": "உங்களை மீட் பண்றதுல ரொம்ப சந்தோஷம்",
+              "romanization": "Ungala meet panrathula bahuta santosham",
+              "pronunciation_hints": {
+                "hi-IN": "उंगाला मीट पानराथुला बहुतता संतोषम"
+              }
+            },
+            "kn-IN": {
+              "text": "ನಿಮ್ಮನ್ನು ಮೀಟ್ ಮಾಡಿ ಖುಷಿ ಆಯ್ತು",
+              "romanization": "Nimmannu meet maadi khushi aaytu",
+              "pronunciation_hints": {
+                "hi-IN": "निम्मनू मीट मादी खुशी आयतु"
+              }
+            },
+            "ml-IN": {
+              "text": "താങ്കളെ കണ്ടതിൽ സന്തോഷം",
+              "romanization": "Thaangalee kandatthil santhosham",
+              "pronunciation_hints": {
+                "hi-IN": "थांगली कंदतिल्ल संतोषम"
+              }
+            },
+            "bn-IN": {
+              "text": "আপনার সাথে দেখা হয়ে ভালো লাগলো",
+              "romanization": "Aapnar sathe dekha hoye bhalo laglo",
+              "pronunciation_hints": {
+                "hi-IN": "आपनार साथ देखा हुए भलो लगलो"
+              }
+            }
+          },
+          "needs_review": true
         },
         {
           "id": "intro-where-from",
           "languages": {
-            "hi-IN": {"text": "आप कहाँ से आए हैं?", "romanization": "aap kahaan se aaye hain", "pronunciation_hints": {"te-IN": "ఆప్ కహాం సే ఆయే హైం"}},
-            "te-IN": {"text": "మీరు ఎక్కడి నుండి వచ్చారు?", "romanization": "meeru ekkadi nundi vachchaaru", "pronunciation_hints": {"hi-IN": "मीरु एक्कडि नुंडि वच्चारु"}}
-          }
+            "hi-IN": {
+              "text": "आप कहाँ से आए हैं?",
+              "romanization": "aap kahaan se aaye hain",
+              "pronunciation_hints": {
+                "te-IN": "ఆప్ కహాం సే ఆయే హైం",
+                "ta-IN": "ஆப் கஹான் செ ஆயே ஹேய்ன்?",
+                "kn-IN": "ಆಪ್ ಕಹಾನ್ ಸೆ ಆಯ್ ಹೇನ್?",
+                "ml-IN": "ആപ്പ് കഹാൻ സെ ആയ് ഹെയ്ൻ?",
+                "bn-IN": "আপ কাহন সে আয়ে হাইন?"
+              }
+            },
+            "te-IN": {
+              "text": "మీరు ఎక్కడి నుండి వచ్చారు?",
+              "romanization": "meeru ekkadi nundi vachchaaru",
+              "pronunciation_hints": {
+                "hi-IN": "मीरु एक्कडि नुंडि वच्चारु"
+              }
+            },
+            "ta-IN": {
+              "text": "நீங்க எங்க ஊர்ல இருந்து வர்றீங்க?",
+              "romanization": "Ningala oor-la irunthu varreenga?",
+              "pronunciation_hints": {
+                "hi-IN": "निंगाला ऊर-ला इरुन्थु वरेइंगा?"
+              }
+            },
+            "kn-IN": {
+              "text": "ನೀವು ಎಲ್ಲಿಂದ ಬರ್ತೀರಿ?",
+              "romanization": "Tum elli-nda bartaree?",
+              "pronunciation_hints": {
+                "hi-IN": "तुमि एथिंन्दा बारतीरी?"
+              }
+            },
+            "ml-IN": {
+              "text": "താങ്കൾ എവിടെ നിന്നാണ് വരുന്നത്?",
+              "romanization": "Taangal ekadinaanu tharaththu?",
+              "pronunciation_hints": {
+                "hi-IN": "तुम्हें एक दिन में कितना समय लगता है?"
+              }
+            },
+            "bn-IN": {
+              "text": "আপনি কোথা থেকে আসছেন?",
+              "romanization": "Tumi kotha theke aschhen?",
+              "pronunciation_hints": {
+                "hi-IN": "तुमि कोठा ठेके आश्हें?"
+              }
+            }
+          },
+          "needs_review": true
         },
         {
           "id": "intro-student",
           "languages": {
-            "hi-IN": {"text": "मैं विद्यार्थी हूँ", "romanization": "main vidyaarthi hoon", "pronunciation_hints": {"te-IN": "మైం విద్యార్థీ హూం"}},
-            "te-IN": {"text": "నేను విద్యార్థిని", "romanization": "nenu vidyaarthini", "pronunciation_hints": {"hi-IN": "नेनु विद्यार्थीनि"}}
-          }
+            "hi-IN": {
+              "text": "मैं विद्यार्थी हूँ",
+              "romanization": "main vidyaarthi hoon",
+              "pronunciation_hints": {
+                "te-IN": "మైం విద్యార్థీ హూం",
+                "ta-IN": "மெயின் மாணவர் ஹன்",
+                "kn-IN": "ಮೇನ್ ವಿದ್ಯಾರ್ಥಿ ಹ್ಞೂ",
+                "ml-IN": "മെയിൻ വിദ്യാർത്ഥി ഹുൻ",
+                "bn-IN": "মেইন ছাত্রী হুন"
+              }
+            },
+            "te-IN": {
+              "text": "నేను విద్యార్థిని",
+              "romanization": "nenu vidyaarthini",
+              "pronunciation_hints": {
+                "hi-IN": "नेनु विद्यार्थीनि"
+              }
+            },
+            "ta-IN": {
+              "text": "நான் ஒரு ஸ்டூடண்ட்",
+              "romanization": "Nanu ek student",
+              "pronunciation_hints": {
+                "hi-IN": "नानू एक स्टूडेंट"
+              }
+            },
+            "kn-IN": {
+              "text": "ನಾನು ಸ್ಟೂಡೆಂಟ್",
+              "romanization": "Main student",
+              "pronunciation_hints": {
+                "hi-IN": "मैंने स्टूडेंट"
+              }
+            },
+            "ml-IN": {
+              "text": "ഞാൻ ഒരു സ്റ്റുഡൻ്റ് ആണ്",
+              "romanization": "Nanu oru student aanu",
+              "pronunciation_hints": {
+                "hi-IN": "नानु ओरु स्टूडेंट आनु"
+              }
+            },
+            "bn-IN": {
+              "text": "আমি একজন স্টুডেন্ট",
+              "romanization": "Main ek student",
+              "pronunciation_hints": {
+                "hi-IN": "मैं एक स्टूडेंट"
+              }
+            }
+          },
+          "needs_review": true
         }
       ]
     },
@@ -244,36 +1545,585 @@
             "te-IN:hi-IN": "Both phrases ask about a price. Compare ఎంత in Telugu with कितने का in Hindi."
           },
           "languages": {
-            "hi-IN": {"text": "यह कितने का है?", "romanization": "yah kitne ka hai", "pronunciation_hints": {"te-IN": "యహ్ కిత్నే కా హై"}},
-            "te-IN": {"text": "ఇది ఎంత?", "romanization": "idi entha", "pronunciation_hints": {"hi-IN": "इदि एन्त"}}
-          }
+            "hi-IN": {
+              "text": "यह कितने का है?",
+              "romanization": "yah kitne ka hai",
+              "pronunciation_hints": {
+                "te-IN": "యహ్ కిత్నే కా హై",
+                "ta-IN": "யாக் கின்னே கா ஹை?",
+                "kn-IN": "ಯಹ್ ಕಿಟ್ನೆ ಕಾ ಹೈ?",
+                "ml-IN": "യഹ് എത്രേ ക ഹൈ?",
+                "bn-IN": "ইয়া কত্নে ক হ্যায়?"
+              }
+            },
+            "te-IN": {
+              "text": "ఇది ఎంత?",
+              "romanization": "idi entha",
+              "pronunciation_hints": {
+                "hi-IN": "इदि एन्त"
+              }
+            },
+            "ta-IN": {
+              "text": "இது எவ்ளோ?",
+              "romanization": "Ehvlo?",
+              "pronunciation_hints": {
+                "hi-IN": "एहलो?"
+              }
+            },
+            "kn-IN": {
+              "text": "ಇದು ಎಷ್ಟು?",
+              "romanization": "Eha kitna?",
+              "pronunciation_hints": {
+                "hi-IN": "एहा कितना?"
+              }
+            },
+            "ml-IN": {
+              "text": "ഇതേത്രയാ?",
+              "romanization": "Ithethraaya?",
+              "pronunciation_hints": {
+                "hi-IN": "इथेथ्राया?"
+              }
+            },
+            "bn-IN": {
+              "text": "এই জিনিসটার দাম কত?",
+              "romanization": "Ee jinnta dam kete?",
+              "pronunciation_hints": {
+                "hi-IN": "ई जिनिश्तार दाम केते?"
+              }
+            }
+          },
+          "needs_review": true
         },
         {
           "id": "market-quantity",
           "languages": {
-            "hi-IN": {"text": "एक किलो दीजिए", "romanization": "ek kilo deejiye", "pronunciation_hints": {"te-IN": "ఏక్ కిలో దీజియే"}},
-            "te-IN": {"text": "ఒక కిలో ఇవ్వండి", "romanization": "oka kilo ivvandi", "pronunciation_hints": {"hi-IN": "ओक किलो इव्वंडि"}}
-          }
+            "hi-IN": {
+              "text": "एक किलो दीजिए",
+              "romanization": "ek kilo deejiye",
+              "pronunciation_hints": {
+                "te-IN": "ఏక్ కిలో దీజియే",
+                "ta-IN": "எக் கிலோ டிகியே",
+                "kn-IN": "ಏಕ್ ಕಿಲೋ ಡಿಜಿಯೇ",
+                "ml-IN": "ഏക് കിലോ ഡിജി",
+                "bn-IN": "এক কিলো দিয়ে"
+              }
+            },
+            "te-IN": {
+              "text": "ఒక కిలో ఇవ్వండి",
+              "romanization": "oka kilo ivvandi",
+              "pronunciation_hints": {
+                "hi-IN": "ओक किलो इव्वंडि"
+              }
+            },
+            "ta-IN": {
+              "text": "ஒரு கிலோ கொடுங்க",
+              "romanization": "Oru kilo donga",
+              "pronunciation_hints": {
+                "hi-IN": "ओके, एक किलो डोंगा"
+              }
+            },
+            "kn-IN": {
+              "text": "ಒಂದು ಕಿಲೋ ಕೊಡಿ",
+              "romanization": "Ek kilo kodi",
+              "pronunciation_hints": {
+                "hi-IN": "एक किलो कोडी"
+              }
+            },
+            "ml-IN": {
+              "text": "ഒരു കിലോ തന്നേ",
+              "romanization": "Oru kilo thanne",
+              "pronunciation_hints": {
+                "hi-IN": "ओरू किलो ठाने"
+              }
+            },
+            "bn-IN": {
+              "text": "এক কেজি দিন",
+              "romanization": "Ek kg din",
+              "pronunciation_hints": {
+                "hi-IN": "एक के.जी दिन"
+              }
+            }
+          },
+          "needs_review": true
         },
         {
           "id": "food-water",
           "languages": {
-            "hi-IN": {"text": "मुझे पानी चाहिए", "romanization": "mujhe paani chaahiye", "pronunciation_hints": {"te-IN": "ముఝే పానీ చాహియే"}},
-            "te-IN": {"text": "నాకు నీళ్లు కావాలి", "romanization": "naaku neellu kaavaali", "pronunciation_hints": {"hi-IN": "नाकु नील्लु कावालि"}}
-          }
+            "hi-IN": {
+              "text": "मुझे पानी चाहिए",
+              "romanization": "mujhe paani chaahiye",
+              "pronunciation_hints": {
+                "te-IN": "ముఝే పానీ చాహియే",
+                "ta-IN": "மேன் பானி சாஹியே",
+                "kn-IN": "ಮನೆ ಪಾನಿ ಚಹಿಯೇ",
+                "ml-IN": "മാന് പാനി ചാഹിയേ",
+                "bn-IN": "মানে পানি চাহিত"
+              }
+            },
+            "te-IN": {
+              "text": "నాకు నీళ్లు కావాలి",
+              "romanization": "naaku neellu kaavaali",
+              "pronunciation_hints": {
+                "hi-IN": "नाकु नील्लु कावालि"
+              }
+            },
+            "ta-IN": {
+              "text": "எனக்கு தண்ணி வேணும்",
+              "romanization": "Enakku thanni venum",
+              "pronunciation_hints": {
+                "hi-IN": "एनक्कु थन्नी वेन्नुम"
+              }
+            },
+            "kn-IN": {
+              "text": "ನನಗೆ ವಾಟರ್ ಬೇಕು",
+              "romanization": "Mane water beku",
+              "pronunciation_hints": {
+                "hi-IN": "मेन वॉटर बेक़ु"
+              }
+            },
+            "ml-IN": {
+              "text": "എനിക്ക് വാട്ടർ വേണം",
+              "romanization": "Enakku water venum",
+              "pronunciation_hints": {
+                "hi-IN": "एनक्कु वाटर वेenum"
+              }
+            },
+            "bn-IN": {
+              "text": "আমার জল লাগবে",
+              "romanization": "\"Mera jal lagbe",
+              "pronunciation_hints": {
+                "hi-IN": "\"मेरा जाल लब्वे"
+              }
+            }
+          },
+          "needs_review": true
         },
         {
           "id": "food-less-chili",
           "languages": {
-            "hi-IN": {"text": "मिर्च कम डालिए", "romanization": "mirch kam daaliye", "pronunciation_hints": {"te-IN": "మిర్చ్ కమ్ డాలియే"}},
-            "te-IN": {"text": "కారం తక్కువగా వేయండి", "romanization": "kaaram takkuvagaa veyandi", "pronunciation_hints": {"hi-IN": "कारम् तक्कुवगा वेयंडि"}}
-          }
+            "hi-IN": {
+              "text": "मिर्च कम डालिए",
+              "romanization": "mirch kam daaliye",
+              "pronunciation_hints": {
+                "te-IN": "మిర్చ్ కమ్ డాలియే",
+                "ta-IN": "மிர்ச் கம் டாலியே",
+                "kn-IN": "ಮಿರ್ಚ್ ಕಮ್ ದಲೀಯೇ",
+                "ml-IN": "മിർച്ച് കാം ദാലിയെ",
+                "bn-IN": "মরিচ কম ডালিয়ে"
+              }
+            },
+            "te-IN": {
+              "text": "కారం తక్కువగా వేయండి",
+              "romanization": "kaaram takkuvagaa veyandi",
+              "pronunciation_hints": {
+                "hi-IN": "कारम् तक्कुवगा वेयंडि"
+              }
+            },
+            "ta-IN": {
+              "text": "கொஞ்சம் சில்லி குறைச்சுக்கோங்க",
+              "romanization": "Kanchchho kuchh silly gudichukoonga",
+              "pronunciation_hints": {
+                "hi-IN": "कच्छाप"
+              }
+            },
+            "kn-IN": {
+              "text": "ಸ್ವಲ್ಪ ಕಡಿಮೆ ಚಿಲಿ ಹಾಕಿ",
+              "romanization": "Swalp kam kami chili haki",
+              "pronunciation_hints": {
+                "hi-IN": "स्वल्प कम कमी चिली हैकी"
+              }
+            },
+            "ml-IN": {
+              "text": "കുറച്ച് ചില്ലി കുറയ്ക്കണം",
+              "romanization": "Kurach chilli kurakkanam",
+              "pronunciation_hints": {
+                "hi-IN": "कुरच चिल्ली कुरकायम"
+              }
+            },
+            "bn-IN": {
+              "text": "একটু কম চিলি অ্যাড করুন",
+              "romanization": "Ekto kam chili add karan",
+              "pronunciation_hints": {
+                "hi-IN": "एकटो कम चिली ऐड करण"
+              }
+            }
+          },
+          "needs_review": true
         },
         {
           "id": "food-tasty",
           "languages": {
-            "hi-IN": {"text": "बहुत स्वादिष्ट है", "romanization": "bahut swaadisht hai", "pronunciation_hints": {"te-IN": "బహుత్ స్వాదిష్ట్ హై"}},
-            "te-IN": {"text": "చాలా బాగుంది", "romanization": "chaalaa baagundi", "pronunciation_hints": {"hi-IN": "चाला बागुंडि"}}
+            "hi-IN": {
+              "text": "बहुत स्वादिष्ट है",
+              "romanization": "bahut swaadisht hai",
+              "pronunciation_hints": {
+                "te-IN": "బహుత్ స్వాదిష్ట్ హై",
+                "ta-IN": "பஹுட் ஸ்வாதீஷ்ட ஹை",
+                "kn-IN": "ಬಹಳ ಸ್ವಾದಿಷ್ಟ ಹೈ",
+                "ml-IN": "വളരെയധികം സ്വാദിഷ്ട ഹൈ",
+                "bn-IN": "বহুত স্বাদिष्ट হাই"
+              }
+            },
+            "te-IN": {
+              "text": "చాలా బాగుంది",
+              "romanization": "chaalaa baagundi",
+              "pronunciation_hints": {
+                "hi-IN": "चाला बागुंडि"
+              }
+            },
+            "ta-IN": {
+              "text": "ரொம்ப டேஸ்டி-ஆ இருக்கு",
+              "romanization": "Romba tasty-aa irukku",
+              "pronunciation_hints": {
+                "hi-IN": "रोम्बा टेस्टी-आ इरुकु"
+              }
+            },
+            "kn-IN": {
+              "text": "ಅದು ತುಂಬಾ ಡೆಲಿಷಿಯಸ್ ಇದೆ",
+              "romanization": "It's very delicious",
+              "pronunciation_hints": {
+                "hi-IN": "इट्स वेरी डिलीशियस"
+              }
+            },
+            "ml-IN": {
+              "text": "അത് വളരെ ഡെലീഷ്യസ് ആണ്",
+              "romanization": "Athu bahuta delicious aanu",
+              "pronunciation_hints": {
+                "hi-IN": "अथू बढ़ाते डिलिशियस आनु"
+              }
+            },
+            "bn-IN": {
+              "text": "এটা খুব ডিলিশাস",
+              "romanization": "Eta khub delicious",
+              "pronunciation_hints": {
+                "hi-IN": "एटा खूब डिलीशियस"
+              }
+            }
+          },
+          "needs_review": true
+        }
+      ]
+    },
+    {
+      "id": "rides",
+      "title": "Autos & Fares",
+      "concepts": [
+        {
+          "id": "ride-station",
+          "needs_review": true,
+          "languages": {
+            "hi-IN": {
+              "text": "स्टेशन चलेंगे?",
+              "romanization": "station chalenge",
+              "pronunciation_hints": {
+                "te-IN": "స్టేషన్ చలేంగే",
+                "ta-IN": "ஸ்டேஷன் சேலஞ்ச்?",
+                "kn-IN": "ಸ್ಟೇಷನ್ ಚಾಲೆಂಜ್?",
+                "ml-IN": "സ്റ്റേഷൻ ചാലഞ്ച്?",
+                "bn-IN": "স্টেশন চ্যালেঞ্জ?"
+              }
+            },
+            "te-IN": {
+              "text": "స్టేషన్‌కి వస్తారా?",
+              "romanization": "stationki vastaaraa",
+              "pronunciation_hints": {
+                "hi-IN": "स्टेशन्की वस्तारा"
+              }
+            },
+            "ta-IN": {
+              "text": "ஸ்டேஷன்-க்கு போலாமா?",
+              "romanization": "Station-ku polaama?",
+              "pronunciation_hints": {
+                "hi-IN": "स्टेशन-कु पोलामा?"
+              }
+            },
+            "kn-IN": {
+              "text": "ಸ್ಟೇಷನ್-ಗೆ ಹೋಗೋಣವಾ?",
+              "romanization": "Station-ge jaavonava?",
+              "pronunciation_hints": {
+                "hi-IN": "स्टेशन-गे जावनवा?"
+              }
+            },
+            "ml-IN": {
+              "text": "നമ്മൾ സ്റ്റേഷനിലേക്ക് പോകണോ?",
+              "romanization": "Namma station-e jaavano?",
+              "pronunciation_hints": {
+                "hi-IN": "नम्मा स्टेशन-ए जावानो?"
+              }
+            },
+            "bn-IN": {
+              "text": "স্টেশন-এ যাবো?",
+              "romanization": "Station-e jaabo?",
+              "pronunciation_hints": {
+                "hi-IN": "स्टेशन-ए जाबो?"
+              }
+            }
+          }
+        },
+        {
+          "id": "ride-fare",
+          "needs_review": true,
+          "languages": {
+            "hi-IN": {
+              "text": "किराया कितना है?",
+              "romanization": "kiraaya kitna hai",
+              "pronunciation_hints": {
+                "te-IN": "కిరాయా కిత్నా హై",
+                "ta-IN": "க்ரியா கிட்டா ஹை?",
+                "kn-IN": "ಕಿರಾ ಕಿಟ್ನ ಹೈ?",
+                "ml-IN": "എത്രയാണ്?",
+                "bn-IN": "কিরায়া কিতনা হাই?"
+              }
+            },
+            "te-IN": {
+              "text": "చార్జీ ఎంత?",
+              "romanization": "chaarjee entha",
+              "pronunciation_hints": {
+                "hi-IN": "चार्जी एन्त"
+              }
+            },
+            "ta-IN": {
+              "text": "ரெண்ட் எவ்ளோ?",
+              "romanization": "Rent evlo?",
+              "pronunciation_hints": {
+                "hi-IN": "रेंट एव्वलो?"
+              }
+            },
+            "kn-IN": {
+              "text": "ರೆಂಟ್ ಎಷ್ಟು?",
+              "romanization": "Rent kitna?",
+              "pronunciation_hints": {
+                "hi-IN": "रेंट कितना?"
+              }
+            },
+            "ml-IN": {
+              "text": "റെൻ്റ് എത്രയാണ്?",
+              "romanization": "Rent ethaanu?",
+              "pronunciation_hints": {
+                "hi-IN": "रेंट एथाँउ?"
+              }
+            },
+            "bn-IN": {
+              "text": "রেন্ট কত?",
+              "romanization": "Rent kete?",
+              "pronunciation_hints": {
+                "hi-IN": "रेंट केते?"
+              }
+            }
+          }
+        },
+        {
+          "id": "ride-stop",
+          "needs_review": true,
+          "languages": {
+            "hi-IN": {
+              "text": "यहाँ रोक दीजिए",
+              "romanization": "yahaan rok deejiye",
+              "pronunciation_hints": {
+                "te-IN": "యహాఁ రోక్ దీజియే",
+                "ta-IN": "யஹான் ரோக் திஜீயே",
+                "kn-IN": "ಯಹಾನ್ ರೋಕ್ ದಿಜೀಯೇ",
+                "ml-IN": "യഹാന് റോക് ദിജിയെ",
+                "bn-IN": "যাহান রোকে দিজিয়ে"
+              }
+            },
+            "te-IN": {
+              "text": "ఇక్కడ ఆపండి",
+              "romanization": "ikkada aapandi",
+              "pronunciation_hints": {
+                "hi-IN": "इक्कड आपंडि"
+              }
+            },
+            "ta-IN": {
+              "text": "இங்க நிறுத்துங்க",
+              "romanization": "Inga nhattuunga",
+              "pronunciation_hints": {
+                "hi-IN": "इंगा निलकुन्नु"
+              }
+            },
+            "kn-IN": {
+              "text": "ಇಲ್ಲಿ ನಿಲ್ಲಿ",
+              "romanization": "I'll leave you here.",
+              "pronunciation_hints": {
+                "hi-IN": "आईल लीव इट हियर।"
+              }
+            },
+            "ml-IN": {
+              "text": "ഇവിടെ സ്റ്റോപ്പ് ചെയ്യൂ",
+              "romanization": "Ethe stop karoo",
+              "pronunciation_hints": {
+                "hi-IN": "यहाँ स्टॉप करो"
+              }
+            },
+            "bn-IN": {
+              "text": "এখানে থামুন",
+              "romanization": "Ekha thaamun",
+              "pronunciation_hints": {
+                "hi-IN": "एकहा ठमूँ"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "directions",
+      "title": "Directions",
+      "concepts": [
+        {
+          "id": "dir-bus-stand",
+          "needs_review": true,
+          "languages": {
+            "hi-IN": {
+              "text": "बस स्टैंड कहाँ है?",
+              "romanization": "bas stand kahaan hai",
+              "pronunciation_hints": {
+                "te-IN": "బస్ స్టాండ్ కహాఁ హై",
+                "ta-IN": "பஸ் ஸ்டேண்ட் கஹான் ஹை?",
+                "kn-IN": "ಬಸ್ ಸ್ಟ್ಯಾಂಡ್ ಕಹಾನ್ ಹೈ?",
+                "ml-IN": "ബസ് സ്റ്റാൻഡ് കഹാൻ ഹൈ?",
+                "bn-IN": "বাস স্ট্যান্ড কোথায়?"
+              }
+            },
+            "te-IN": {
+              "text": "బస్ స్టాండ్ ఎక్కడ ఉంది?",
+              "romanization": "bas stand ekkada undi",
+              "pronunciation_hints": {
+                "hi-IN": "बस स्टांड एक्कड उंदि"
+              }
+            },
+            "ta-IN": {
+              "text": "பஸ் ஸ்டேண்ட் எங்க இருக்கு?",
+              "romanization": "Bus stand enga irukku?",
+              "pronunciation_hints": {
+                "hi-IN": "बस स्टैंड एंगे इरुक्कु?"
+              }
+            },
+            "kn-IN": {
+              "text": "ಬಸ್ ಸ್ಟ್ಯಾಂಡ್ ಎಲ್ಲಿದೆ?",
+              "romanization": "Bus stand ellide?",
+              "pronunciation_hints": {
+                "hi-IN": "बस स्टैंड एलाइड?"
+              }
+            },
+            "ml-IN": {
+              "text": "ബസ് സ്റ്റാൻ്റ് എവിടെയാണ്?",
+              "romanization": "Bus stand ethaanu?",
+              "pronunciation_hints": {
+                "hi-IN": "बस स्टैंड एठाँउ?"
+              }
+            },
+            "bn-IN": {
+              "text": "বাস স্ট্যান্ড-টা কোথায়?",
+              "romanization": "Bus stand-ta kethe?",
+              "pronunciation_hints": {
+                "hi-IN": "बस स्टैंड-ता केथे?"
+              }
+            }
+          }
+        },
+        {
+          "id": "dir-straight",
+          "needs_review": true,
+          "languages": {
+            "hi-IN": {
+              "text": "सीधे जाइए",
+              "romanization": "seedhe jaaiye",
+              "pronunciation_hints": {
+                "te-IN": "సీధే జాయియే",
+                "ta-IN": "சீதே ஜெய்யே",
+                "kn-IN": "ಸಿದೆ ಜೈಯೆ",
+                "ml-IN": "സെയ്ദേ ജൈയെ",
+                "bn-IN": "সেইহে যাই"
+              }
+            },
+            "te-IN": {
+              "text": "నేరుగా వెళ్ళండి",
+              "romanization": "nerugaa vellandi",
+              "pronunciation_hints": {
+                "hi-IN": "नेरुगा वेळ्ळंडि"
+              }
+            },
+            "ta-IN": {
+              "text": "ஸ்ட்ரெய்ட்-ஆ போங்க",
+              "romanization": "Straight-aa ponga",
+              "pronunciation_hints": {
+                "hi-IN": "स्ट्रेट-आ पोंगा"
+              }
+            },
+            "kn-IN": {
+              "text": "ನೇರ ಹೋಗಿ",
+              "romanization": "Nera jaiki",
+              "pronunciation_hints": {
+                "hi-IN": "नेरा जैकी"
+              }
+            },
+            "ml-IN": {
+              "text": "നേരെ പോകൂ",
+              "romanization": "Nere jao",
+              "pronunciation_hints": {
+                "hi-IN": "नेरे जाओ"
+              }
+            },
+            "bn-IN": {
+              "text": "সোজা চলে যান",
+              "romanization": "Soja chale jaan",
+              "pronunciation_hints": {
+                "hi-IN": "सोजा चले जान"
+              }
+            }
+          }
+        },
+        {
+          "id": "dir-left",
+          "needs_review": true,
+          "languages": {
+            "hi-IN": {
+              "text": "बाएँ मुड़िए",
+              "romanization": "baayen mudiye",
+              "pronunciation_hints": {
+                "te-IN": "బాయేఁ ముడియే",
+                "ta-IN": "பாய்ன் முஹி",
+                "kn-IN": "ಬಾಯೆನ್ ಮುನೀ",
+                "ml-IN": "ബായീൻ മുദിയേ",
+                "bn-IN": "বায়েন মূদী"
+              }
+            },
+            "te-IN": {
+              "text": "ఎడమ వైపు తిరగండి",
+              "romanization": "edama vaipu tiragandi",
+              "pronunciation_hints": {
+                "hi-IN": "एडम वैपु तिरगंडि"
+              }
+            },
+            "ta-IN": {
+              "text": "லெஃப்ட்-க்கு டர்ன் பண்ணுங்க",
+              "romanization": "Left-ku turn pannunga",
+              "pronunciation_hints": {
+                "hi-IN": "लेफ्ट-कू टर्न पन्नूंगा"
+              }
+            },
+            "kn-IN": {
+              "text": "ಲೆಫ್ಟ್ ಟರ್ನ್ ಮಾಡಿ",
+              "romanization": "Left turn kari",
+              "pronunciation_hints": {
+                "hi-IN": "लेफ्ट टर्न करी"
+              }
+            },
+            "ml-IN": {
+              "text": "ലെഫ്റ്റ് ടേൺ ചെയ്യൂ",
+              "romanization": "Left turn karoo",
+              "pronunciation_hints": {
+                "hi-IN": "लेफ्ट टर्न करो"
+              }
+            },
+            "bn-IN": {
+              "text": "লেফ্ট টার্ন করুন",
+              "romanization": "Left turn karon",
+              "pronunciation_hints": {
+                "hi-IN": "लेफ्ट टर्न करो"
+              }
+            }
           }
         }
       ]

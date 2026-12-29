@@ -44,11 +44,11 @@ def speak(text, language_code, speaker, pace=0.95):
     )
     return resp.audios[0]
 
-def listen(audio_file, language_code="unknown"):
-    """Saaras STT in translit mode -> romanised transcript we can diff."""
+def listen(audio_file, language_code="unknown", mode="translit"):
+    """Saaras STT: "translit" gives romanised text, "transcribe" native script."""
     resp = _client().speech_to_text.transcribe(
         file=audio_file, model="saaras:v4",
-        language_code=language_code, mode="translit")
+        language_code=language_code, mode=mode)
     return resp.transcript
 
 def transliterate(text, source, target):

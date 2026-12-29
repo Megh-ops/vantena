@@ -1,6 +1,7 @@
 import base64
 import binascii
 import json
+import logging
 import re
 import unicodedata
 from difflib import SequenceMatcher
@@ -11,10 +12,44 @@ from typing import Literal
 import sarvam_client as sarvam
 from pathlib import Path
 
+logger = logging.getLogger(__name__)
 app = FastAPI()
 DATA_DIR = Path(__file__).parent / "data"
 with (DATA_DIR / "lessons.json").open(encoding="utf-8") as source:
     LESSON_DATA = json.load(source)
+
+
+def apply_lesson_corrections(data, corrections):
+    """Override machine-drafted phrases, romanizations and pronunciation hints."""
+    for unit in data["units"]:
+        for concept in unit["concepts"]:
+            for language, fix in corrections.get(concept["id"], {}).items():
+                entry = concept["languages"][language]
+                if "text" in fix:
+                    entry["text"] = fix["text"]
+                if "romanization" in fix:
+                    entry["romanization"] = fix["romanization"]
+                entry.setdefault("pronunciation_hints", {}).update(
+                    fix.get("pronunciation_hints", {})
+                )
+
+
+# Kept separate so rerunning generate_languages.py cannot overwrite the fixes.
+with (DATA_DIR / "lesson_corrections.json").open(encoding="utf-8") as source:
+    apply_lesson_corrections(LESSON_DATA, json.load(source))
+
+# Illustrative stops between Delhi and each flight destination. They replace the
+# generator's "Checkpoint N" names; map positions stay schematic.
+FLIGHT_STOPS = {
+    "ta-IN": ["Gwalior", "Bhopal", "Nagpur", "Vijayawada"],
+    "kn-IN": ["Kota", "Indore", "Pune", "Hubballi"],
+    "ml-IN": ["Jaipur", "Ahmedabad", "Mumbai", "Mangaluru"],
+    "bn-IN": ["Agra", "Lucknow", "Varanasi", "Patna"],
+}
+for code, cities in FLIGHT_STOPS.items():
+    for pair, ordered in ((f"hi-IN:{code}", cities), (f"{code}:hi-IN", cities[::-1])):
+        for hub, city in zip(LESSON_DATA["journeys"][pair]["hubs"][1:-1], ordered):
+            hub["city"] = city
 with (DATA_DIR / "call_ammamma.json").open(encoding="utf-8") as source:
     CALL_DATA = json.load(source)
 PASS_THRESHOLD = 0.30
@@ -113,19 +148,19 @@ class TryPhraseReq(BaseModel):
 
 class ScriptCheckReq(BaseModel):
     image_data: str = Field(max_length=1_500_000)
-    language_code: Literal["hi-IN", "te-IN"]
+    language_code: Literal["hi-IN", "te-IN", "ta-IN", "kn-IN", "ml-IN", "bn-IN"]
     expected_character: str = Field(min_length=1, max_length=4)
 
 SPEAKERS_BY_TARGET = {
     "te-IN": "tarun_te_narration",
     "hi-IN": "simran_hi_social_energetic",
-    "ta-IN": "anushka",
-    "kn-IN": "anushka",
-    "bn-IN": "anushka",
-    "mr-IN": "anushka",
-    "gu-IN": "anushka",
-    "ml-IN": "anushka",
-    "od-IN": "anushka",
+    "ta-IN": "meenakshi_ta_narration",
+    "kn-IN": "chaitra_kn_conversation",
+    "bn-IN": "roopa_bn_conversational",
+    "mr-IN": "ritu_mr_narration",
+    "gu-IN": "pooja_gu_conversational",
+    "ml-IN": "anagha_ml_companion",
+    "od-IN": "barsha_or_stories",
     "ur-IN": "anushka",
 }
 
@@ -137,6 +172,20 @@ def sarvam_call(operation, *args):
 
 def speech_match_score(heard, target):
     normalize = lambda text: re.sub(r"[^a-z]", "", text.lower())
+    heard_normalized = normalize(heard)
+    target_normalized = normalize(target)
+    if not heard_normalized or not target_normalized:
+        return 0.0
+    return SequenceMatcher(
+        None, heard_normalized, target_normalized, autojunk=False
+    ).ratio()
+
+def native_match_score(heard, target):
+    # Keeps letters, vowel signs and digits of any script.
+    normalize = lambda text: "".join(
+        char for char in unicodedata.normalize("NFC", text)
+        if unicodedata.category(char)[0] in "LMN"
+    )
     heard_normalized = normalize(heard)
     target_normalized = normalize(target)
     if not heard_normalized or not target_normalized:
@@ -340,6 +389,8 @@ def lesson_pairs():
             "mother_tongue_name": LANGUAGE_NAMES[mother_tongue],
             "target": target,
             "target_name": LANGUAGE_NAMES[target],
+            # Flight routes carry the machine-translated, unreviewed pairs.
+            "beta": LESSON_DATA["journeys"][f"{mother_tongue}:{target}"].get("mode") == "flight",
         }
         for mother_tongue in LANGUAGE_NAMES
         for target in LANGUAGE_NAMES
@@ -484,13 +535,23 @@ KANNADA_TO_TELUGU_SCRIPT_PRACTICE = {
 }
 
 
+TELUGU_TO_KANNADA_SCRIPT_PRACTICE = {
+    telugu: kannada for kannada, telugu in KANNADA_TO_TELUGU_SCRIPT_PRACTICE.items()
+}
+SCRIPT_BLOCK_STARTS = {
+    "hi-IN": 0x0900,
+    "bn-IN": 0x0980,
+    "ta-IN": 0x0B80,
+    "te-IN": 0x0C00,
+    "kn-IN": 0x0C80,
+    "ml-IN": 0x0D00,
+}
+
+
 @app.post("/api/script-practice/check")
 def check_script_practice(req: ScriptCheckReq):
-    expected_range = (
-        range(0x0900, 0x0980)
-        if req.language_code == "hi-IN"
-        else range(0x0C00, 0x0C80)
-    )
+    start = SCRIPT_BLOCK_STARTS[req.language_code]
+    expected_range = range(start, start + 0x80)
     if not all(ord(character) in expected_range for character in req.expected_character):
         raise HTTPException(
             status_code=400, detail="Character does not match the selected script"
@@ -531,6 +592,11 @@ def check_script_practice(req: ScriptCheckReq):
     normalized_expected = normalize_indic_text(req.expected_character)
     exact_match = normalized_recognized == normalized_expected
     close_match = False
+    if not exact_match and req.language_code == "kn-IN":
+        close_match = "".join(
+            TELUGU_TO_KANNADA_SCRIPT_PRACTICE.get(character, character)
+            for character in normalized_recognized
+        ) == normalized_expected
     if not exact_match and req.language_code == "te-IN":
         recognized_as_telugu = "".join(
             KANNADA_TO_TELUGU_SCRIPT_PRACTICE.get(character, character)
@@ -581,18 +647,32 @@ async def listen(
     target: str,
     target_language: str = "te-IN",
     mother_tongue: str = "hi-IN",
+    native_text: str = "",
 ):
     if target_language not in LANGUAGE_NAMES or mother_tongue not in LANGUAGE_NAMES:
         raise HTTPException(status_code=400, detail="Unsupported language pair")
 
     heard = sarvam_call(sarvam.listen, file.file, target_language)
     score = speech_match_score(heard, target)
+    compared = heard
+    # Machine-written romanizations can be wrong, so beta lessons also send the
+    # native phrase and the learner is scored against the closer comparison.
+    if native_text:
+        try:
+            file.file.seek(0)
+            native_heard = sarvam.listen(file.file, target_language, mode="transcribe")
+        except Exception:
+            logger.warning("Could not transcribe in native script", exc_info=True)
+        else:
+            native_score = native_match_score(native_heard, native_text)
+            if native_score > score:
+                score, target, compared = native_score, native_text, native_heard
     passed = score >= PASS_THRESHOLD
     match_percentage = round(score * 100, 1)
     feedback = sarvam_call(
         sarvam.tutor_feedback,
         target,
-        heard,
+        compared,
         LANGUAGE_NAMES[mother_tongue],
         passed,
         match_percentage,

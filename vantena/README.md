@@ -40,13 +40,23 @@ than a prerequisite for beginning.
    auto-advance. A button can read the feedback aloud in the learner's
    language using Bulbul.
 
-Use **Switch language pair** to move between Hindi → Telugu and
-Telugu → Hindi. Each direction has its own airport-inspired journey:
-Delhi → Hyderabad for Hindi → Telugu, and Hyderabad → Delhi for
-Telugu → Hindi. The route is a schematic learning map, not a flight
-schedule or a claim that those destinations have direct air service.
+Use **Change language** to pick a pair. Hindi ↔ Telugu follows a railway
+route (Delhi → Hyderabad and back). Hindi ↔ Tamil, Kannada, Malayalam and
+Bengali follow flight routes, drawn as dashed arcs with a plane, and are
+labelled **Beta: machine translated** because their phrases have not had a
+fluent-speaker review. The maps are schematic, not travel schedules, and the
+intermediate cities on flight routes are placeholders. Script practice covers
+all six languages; the Ammamma call is Hindi → Telugu only.
 
-Choose an available destination to receive its city-to-city flight ticket
+For beta pairs, a recording is also transcribed in the target's native script
+and compared with the native phrase; the closer of the two matches counts,
+because machine-written romanizations can be wrong.
+
+Corrections to machine-drafted phrases, romanizations and pronunciation hints live in
+`data/lesson_corrections.json` and override `data/lessons.json` at startup, so
+rerunning `generate_languages.py` does not undo them.
+
+Choose an available destination to receive its city-to-city ticket
 before the lesson. Complete the lesson by viewing each phrase and choosing
 **Complete lesson**; the same ticket is stamped and a passport stamp is
 saved. An additional speaking-mastery stamp is awarded when every phrase's
@@ -70,8 +80,11 @@ a Romanized “say it like this” line, plays target-language audio with
 Bulbul, and checks a recording with Saaras plus a 105B cue that says what
 went right and what to practice next.
 
-The **Learn the scripts** tab pairs common Devanagari and Telugu sound
-families, speaks the target-script letter on selection, and lets learners
+The **Learn the scripts** tab shows each common sound in the learner's script
+beside the target script (Devanagari, Telugu, Tamil, Kannada, Malayalam or
+Bengali). A dash means the learner's script has no matching letter, and sounds
+the target script lacks are left out, so Tamil has fewer tiles. It speaks the
+target-script letter on selection and lets learners
 trace and write it from memory. Letter audio plays only when a
 learner selects a letter or presses its audio button. Correct writing checks
 save learned letters on this device. An optional writing check sends the

@@ -1,0 +1,149 @@
+{
+  "greet-hello": {
+    "hi-IN": {"pronunciation_hints": {"ta-IN": "நமஸ்தே", "kn-IN": "ನಮಸ್ತೇ", "ml-IN": "നമസ്തേ", "bn-IN": "নমস্তে"}},
+    "ta-IN": {"romanization": "Vanakkam", "pronunciation_hints": {"hi-IN": "वणक्कम"}},
+    "kn-IN": {"romanization": "Namaskara", "pronunciation_hints": {"hi-IN": "नमस्कार"}},
+    "ml-IN": {"romanization": "Namaste", "pronunciation_hints": {"hi-IN": "नमस्ते"}},
+    "bn-IN": {"text": "নমস্কার", "romanization": "Nomoshkar", "pronunciation_hints": {"hi-IN": "नोमोश्कार"}}
+  },
+  "greet-how-are-you": {
+    "hi-IN": {"pronunciation_hints": {"ta-IN": "ஆப் கைஸே ஹைன்?", "kn-IN": "ಆಪ್ ಕೈಸೇ ಹೈಂ?", "ml-IN": "ആപ് കൈസേ ഹൈം?", "bn-IN": "আপ ক্যায়সে হ্যায়ঁ?"}},
+    "ta-IN": {"romanization": "Eppadi irukkeenga?", "pronunciation_hints": {"hi-IN": "एप्पडि इरुक्कींगा?"}},
+    "kn-IN": {"romanization": "Hegiddeeri?", "pronunciation_hints": {"hi-IN": "हेगिद्दीरि?"}},
+    "ml-IN": {"romanization": "Enganeyundu?", "pronunciation_hints": {"hi-IN": "एङ्ङनेयुण्ड?"}},
+    "bn-IN": {"romanization": "Kemon achhen?", "pronunciation_hints": {"hi-IN": "केमोन आछेन?"}}
+  },
+  "greet-i-am-well": {
+    "hi-IN": {"pronunciation_hints": {"ta-IN": "மைன் டீக் ஹூன்", "kn-IN": "ಮೈಂ ಠೀಕ್ ಹೂಂ", "ml-IN": "മൈം ഠീക് ഹൂം", "bn-IN": "ম্যায়ঁ ঠিক হুঁ"}},
+    "ta-IN": {"romanization": "Naan nallaa irukken", "pronunciation_hints": {"hi-IN": "नान नल्ला इरुक्केन"}},
+    "kn-IN": {"romanization": "Naanu chennaagiddeeni", "pronunciation_hints": {"hi-IN": "नानु चेन्नागिद्दीनि"}},
+    "ml-IN": {"text": "എനിക്ക് സുഖമാണ്", "romanization": "Enikku sukhamaanu", "pronunciation_hints": {"hi-IN": "एनिक्कु सुखमाणु"}},
+    "bn-IN": {"romanization": "Ami thik achhi", "pronunciation_hints": {"hi-IN": "आमि ठीक आछि"}}
+  },
+  "greet-thanks": {
+    "hi-IN": {"pronunciation_hints": {"ta-IN": "தன்யவாத்", "kn-IN": "ಧನ್ಯವಾದ್", "ml-IN": "ധന്യവാദ്", "bn-IN": "ধন্যবাদ"}},
+    "ta-IN": {"text": "ரொம்ப நன்றி", "romanization": "Romba nandri", "pronunciation_hints": {"hi-IN": "रोम्ब नन्ड्रि"}},
+    "kn-IN": {"text": "ಧನ್ಯವಾದಗಳು", "romanization": "Dhanyavaadagalu", "pronunciation_hints": {"hi-IN": "धन्यवादगळु"}},
+    "ml-IN": {"text": "നന്ദി", "romanization": "Nandi", "pronunciation_hints": {"hi-IN": "नन्दि"}},
+    "bn-IN": {"romanization": "Dhonnobad", "pronunciation_hints": {"hi-IN": "धोन्नोबाद"}}
+  },
+  "greet-name": {
+    "hi-IN": {"pronunciation_hints": {"ta-IN": "ஆப்கா நாம் க்யா ஹை?", "kn-IN": "ಆಪ್ಕಾ ನಾಮ್ ಕ್ಯಾ ಹೈ?", "ml-IN": "ആപ്കാ നാം ക്യാ ഹൈ?", "bn-IN": "আপকা নাম ক্যা হ্যায়?"}},
+    "ta-IN": {"romanization": "Unga peru enna?", "pronunciation_hints": {"hi-IN": "उंग पेर एन्ना?"}},
+    "kn-IN": {"romanization": "Nimma hesarenu?", "pronunciation_hints": {"hi-IN": "निम्म हेसरेनु?"}},
+    "ml-IN": {"romanization": "Thaankalude perenthaanu?", "pronunciation_hints": {"hi-IN": "ताङ्कळुडे पेरेन्ताणु?"}},
+    "bn-IN": {"romanization": "Apnar naam ki?", "pronunciation_hints": {"hi-IN": "आपनार नाम कि?"}}
+  },
+  "intro-my-name": {
+    "hi-IN": {"pronunciation_hints": {"ta-IN": "மேரா நாம் ரவி ஹை", "kn-IN": "ಮೇರಾ ನಾಮ್ ರವಿ ಹೈ", "ml-IN": "മേരാ നാം രവി ഹൈ", "bn-IN": "মেরা নাম রবি হ্যায়"}},
+    "ta-IN": {"romanization": "En peru Ravi", "pronunciation_hints": {"hi-IN": "एन पेर रवि"}},
+    "kn-IN": {"romanization": "Nanna hesaru Ravi", "pronunciation_hints": {"hi-IN": "नन्न हेसरु रवि"}},
+    "ml-IN": {"text": "എൻ്റെ പേര് രവി എന്നാണ്", "romanization": "Ente peru Ravi ennaanu", "pronunciation_hints": {"hi-IN": "एन्टे पेर रवि एन्नाणु"}},
+    "bn-IN": {"romanization": "Amar naam Robi", "pronunciation_hints": {"hi-IN": "आमार नाम रोबि"}}
+  },
+  "intro-from-hyderabad": {
+    "hi-IN": {"pronunciation_hints": {"ta-IN": "மைன் ஹைதராபாத் ஸே ஆயா ஹூன்", "kn-IN": "ಮೈಂ ಹೈದರಾಬಾದ್ ಸೇ ಆಯಾ ಹೂಂ", "ml-IN": "മൈം ഹൈദരാബാദ് സേ ആയാ ഹൂം", "bn-IN": "ম্যায়ঁ হায়দরাবাদ সে আয়া হুঁ"}},
+    "ta-IN": {"romanization": "Naan Hyderabad-la irundhu vandhirukken", "pronunciation_hints": {"hi-IN": "नान हैदराबाद-ल इरुन्दु वन्दिरुक्केन"}},
+    "kn-IN": {"romanization": "Naanu Hyderabad-ninda bandiddeeni", "pronunciation_hints": {"hi-IN": "नानु हैदराबाद-निन्द बन्दिद्दीनि"}},
+    "ml-IN": {"romanization": "Njaan Hyderabadil ninnaanu vannathu", "pronunciation_hints": {"hi-IN": "ञान हैदराबादिल निन्नाणु वन्नतु"}},
+    "bn-IN": {"romanization": "Ami Hyderabad theke esechhi", "pronunciation_hints": {"hi-IN": "आमि हायद्राबाद थेके एशेछि"}}
+  },
+  "intro-nice-to-meet": {
+    "hi-IN": {"pronunciation_hints": {"ta-IN": "ஆப்ஸே மில்கர் குஷீ ஹுயீ", "kn-IN": "ಆಪ್ಸೇ ಮಿಲ್ಕರ್ ಖುಶೀ ಹುಯೀ", "ml-IN": "ആപ്സേ മിൽകർ ഖുശീ ഹുയീ", "bn-IN": "আপসে মিলকর খুশি হুই"}},
+    "ta-IN": {"text": "உங்களை சந்திச்சதுல ரொம்ப சந்தோஷம்", "romanization": "Ungala sandhichadhula romba sandhosham", "pronunciation_hints": {"hi-IN": "उंगळ सन्दिच्चदुल रोम्ब सन्दोषम"}},
+    "kn-IN": {"text": "ನಿಮ್ಮನ್ನು ಭೇಟಿಯಾಗಿ ಖುಷಿ ಆಯ್ತು", "romanization": "Nimmannu bhetiyaagi khushi aaytu", "pronunciation_hints": {"hi-IN": "निम्मन्नु भेटियागि खुशि आय्तु"}},
+    "ml-IN": {"romanization": "Thaankale kandathil santhosham", "pronunciation_hints": {"hi-IN": "ताङ्कळे कण्डतिल सन्तोषम"}},
+    "bn-IN": {"romanization": "Apnar sathe dekha hoye bhalo laglo", "pronunciation_hints": {"hi-IN": "आपनार शाथे देखा होये भालो लागलो"}}
+  },
+  "intro-where-from": {
+    "hi-IN": {"pronunciation_hints": {"ta-IN": "ஆப் கஹான் ஸே ஆயே ஹைன்?", "kn-IN": "ಆಪ್ ಕಹಾಂ ಸೇ ಆಏ ಹೈಂ?", "ml-IN": "ആപ് കഹാം സേ ആയേ ഹൈം?", "bn-IN": "আপ কাহাঁ সে আয়ে হ্যায়ঁ?"}},
+    "ta-IN": {"romanization": "Neenga enga oorla irundhu varreenga?", "pronunciation_hints": {"hi-IN": "नींग एंग ऊर्ल इरुन्दु वर्रींगा?"}},
+    "kn-IN": {"romanization": "Neevu ellinda bartheeri?", "pronunciation_hints": {"hi-IN": "नीवु एल्लिन्द बर्तीरि?"}},
+    "ml-IN": {"romanization": "Thaankal evide ninnaanu varunnathu?", "pronunciation_hints": {"hi-IN": "ताङ्कळ एविडे निन्नाणु वरुन्नतु?"}},
+    "bn-IN": {"romanization": "Apni kotha theke aschhen?", "pronunciation_hints": {"hi-IN": "आपनि कोथा थेके आशछेन?"}}
+  },
+  "intro-student": {
+    "hi-IN": {"pronunciation_hints": {"ta-IN": "மைன் வித்யார்த்தீ ஹூன்", "kn-IN": "ಮೈಂ ವಿದ್ಯಾರ್ಥೀ ಹೂಂ", "ml-IN": "മൈം വിദ്യാർഥീ ഹൂം", "bn-IN": "ম্যায়ঁ বিদ্যার্থী হুঁ"}},
+    "ta-IN": {"text": "நான் ஒரு மாணவன்", "romanization": "Naan oru maanavan", "pronunciation_hints": {"hi-IN": "नान ओरु माणवन"}},
+    "kn-IN": {"text": "ನಾನು ವಿದ್ಯಾರ್ಥಿ", "romanization": "Naanu vidyaarthi", "pronunciation_hints": {"hi-IN": "नानु विद्यार्थि"}},
+    "ml-IN": {"text": "ഞാൻ ഒരു വിദ്യാർത്ഥി ആണ്", "romanization": "Njaan oru vidyaarthi aanu", "pronunciation_hints": {"hi-IN": "ञान ओरु विद्यार्थि आणु"}},
+    "bn-IN": {"text": "আমি একজন ছাত্র", "romanization": "Ami ekjon chhatro", "pronunciation_hints": {"hi-IN": "आमि एकजोन छात्रो"}}
+  },
+  "market-price": {
+    "hi-IN": {"pronunciation_hints": {"ta-IN": "யஹ் கித்னே கா ஹை?", "kn-IN": "ಯಹ್ ಕಿತ್ನೇ ಕಾ ಹೈ?", "ml-IN": "യഹ് കിത്നേ കാ ഹൈ?", "bn-IN": "ইয়হ কিতনে কা হ্যায়?"}},
+    "ta-IN": {"romanization": "Idhu evlo?", "pronunciation_hints": {"hi-IN": "इदु एव्लो?"}},
+    "kn-IN": {"romanization": "Idu eshtu?", "pronunciation_hints": {"hi-IN": "इदु एष्टु?"}},
+    "ml-IN": {"romanization": "Ithethrayaa?", "pronunciation_hints": {"hi-IN": "इतेत्रया?"}},
+    "bn-IN": {"romanization": "Ei jinistar daam koto?", "pronunciation_hints": {"hi-IN": "एइ जिनिशटार दाम कोतो?"}}
+  },
+  "market-quantity": {
+    "hi-IN": {"pronunciation_hints": {"ta-IN": "ஏக் கிலோ தீஜியே", "kn-IN": "ಏಕ್ ಕಿಲೋ ದೀಜಿಯೇ", "ml-IN": "ഏക് കിലോ ദീജിയേ", "bn-IN": "এক কিলো দিজিয়ে"}},
+    "ta-IN": {"romanization": "Oru kilo kodunga", "pronunciation_hints": {"hi-IN": "ओरु किलो कोडुंग"}},
+    "kn-IN": {"romanization": "Ondu kilo kodi", "pronunciation_hints": {"hi-IN": "ओन्दु किलो कोडि"}},
+    "ml-IN": {"romanization": "Oru kilo thanne", "pronunciation_hints": {"hi-IN": "ओरु किलो तन्ने"}},
+    "bn-IN": {"romanization": "Ek keji din", "pronunciation_hints": {"hi-IN": "एक केजि दिन"}}
+  },
+  "food-water": {
+    "hi-IN": {"pronunciation_hints": {"ta-IN": "முஜே பானீ சாஹியே", "kn-IN": "ಮುಝೇ ಪಾನೀ ಚಾಹಿಯೇ", "ml-IN": "മുഝേ പാനീ ചാഹിയേ", "bn-IN": "মুঝে পানি চাহিয়ে"}},
+    "ta-IN": {"romanization": "Enakku thanni venum", "pronunciation_hints": {"hi-IN": "एनक्कु तण्णि वेणुम"}},
+    "kn-IN": {"text": "ನನಗೆ ನೀರು ಬೇಕು", "romanization": "Nanage neeru beku", "pronunciation_hints": {"hi-IN": "ननगे नीरु बेकु"}},
+    "ml-IN": {"text": "എനിക്ക് വെള്ളം വേണം", "romanization": "Enikku vellam venam", "pronunciation_hints": {"hi-IN": "एनिक्कु वेळ्ळम वेणम"}},
+    "bn-IN": {"romanization": "Amar jol lagbe", "pronunciation_hints": {"hi-IN": "आमार जोल लागबे"}}
+  },
+  "food-less-chili": {
+    "hi-IN": {"pronunciation_hints": {"ta-IN": "மிர்ச் கம் டாலியே", "kn-IN": "ಮಿರ್ಚ್ ಕಮ್ ಡಾಲಿಯೇ", "ml-IN": "മിർച്ച് കം ഡാലിയേ", "bn-IN": "মির্চ কম ডালিয়ে"}},
+    "ta-IN": {"text": "மிளகாய் கொஞ்சம் குறைவா போடுங்க", "romanization": "Milagaai konjam kuraivaa podunga", "pronunciation_hints": {"hi-IN": "मिळगाय कोंजम कुरैवा पोडुंग"}},
+    "kn-IN": {"text": "ಮೆಣಸಿನಕಾಯಿ ಸ್ವಲ್ಪ ಕಡಿಮೆ ಹಾಕಿ", "romanization": "Menasinakaayi swalpa kadime haaki", "pronunciation_hints": {"hi-IN": "मेणसिनकायि स्वल्प कडिमे हाकि"}},
+    "ml-IN": {"text": "മുളക് കുറച്ച് ഇട്ടാൽ മതി", "romanization": "Mulaku kurachu ittaal mathi", "pronunciation_hints": {"hi-IN": "मुळकु कुरच्चु इट्टाल मति"}},
+    "bn-IN": {"text": "লঙ্কা একটু কম দিন", "romanization": "Lonka ektu kom din", "pronunciation_hints": {"hi-IN": "लोंका एकटु कोम दिन"}}
+  },
+  "food-tasty": {
+    "hi-IN": {"pronunciation_hints": {"ta-IN": "பஹுத் ஸ்வாதிஷ்ட் ஹை", "kn-IN": "ಬಹುತ್ ಸ್ವಾದಿಷ್ಟ್ ಹೈ", "ml-IN": "ബഹുത് സ്വാദിഷ്ട് ഹൈ", "bn-IN": "বহুত স্বাদিষ্ট হ্যায়"}},
+    "ta-IN": {"text": "ரொம்ப சுவையா இருக்கு", "romanization": "Romba suvaiyaa irukku", "pronunciation_hints": {"hi-IN": "रोम्ब सुवैया इरुक्कु"}},
+    "kn-IN": {"text": "ತುಂಬಾ ರುಚಿಯಾಗಿದೆ", "romanization": "Thumba ruchiyaagide", "pronunciation_hints": {"hi-IN": "तुम्बा रुचियागिदे"}},
+    "ml-IN": {"text": "നല്ല രുചിയുണ്ട്", "romanization": "Nalla ruchiyundu", "pronunciation_hints": {"hi-IN": "नल्ल रुचियुण्ड"}},
+    "bn-IN": {"text": "খুব সুস্বাদু", "romanization": "Khub susshadu", "pronunciation_hints": {"hi-IN": "खूब शुश्शादु"}}
+  },
+  "ride-station": {
+    "hi-IN": {"pronunciation_hints": {"ta-IN": "ஸ்டேஷன் சலேங்கே?", "kn-IN": "ಸ್ಟೇಷನ್ ಚಲೇಂಗೇ?", "ml-IN": "സ്റ്റേഷൻ ചലേംഗേ?", "bn-IN": "স্টেশন চলেঙ্গে?"}},
+    "ta-IN": {"text": "ரயில் நிலையத்துக்கு போலாமா?", "romanization": "Rayil nilaiyathukku polaama?", "pronunciation_hints": {"hi-IN": "रयिल निलैयत्तुक्कु पोलामा?"}},
+    "kn-IN": {"text": "ರೈಲು ನಿಲ್ದಾಣಕ್ಕೆ ಹೋಗೋಣವಾ?", "romanization": "Railu nildaanakke hogonavaa?", "pronunciation_hints": {"hi-IN": "रैलु निल्दाणक्के होगोणवा?"}},
+    "ml-IN": {"romanization": "Nammal stationilekku pokano?", "pronunciation_hints": {"hi-IN": "नम्मळ स्टेशनिलेक्कु पोकणो?"}},
+    "bn-IN": {"romanization": "Station-e jabo?", "pronunciation_hints": {"hi-IN": "स्टेशन-ए जाबो?"}}
+  },
+  "ride-fare": {
+    "hi-IN": {"pronunciation_hints": {"ta-IN": "கிராயா கித்னா ஹை?", "kn-IN": "ಕಿರಾಯಾ ಕಿತ್ನಾ ಹೈ?", "ml-IN": "കിരായാ കിത്നാ ഹൈ?", "bn-IN": "কিরায়া কিতনা হ্যায়?"}},
+    "ta-IN": {"text": "கட்டணம் எவ்ளோ?", "romanization": "Kattanam evlo?", "pronunciation_hints": {"hi-IN": "कट्टणम एव्लो?"}},
+    "kn-IN": {"text": "ಬಾಡಿಗೆ ಎಷ್ಟು?", "romanization": "Baadige eshtu?", "pronunciation_hints": {"hi-IN": "बाडिगे एष्टु?"}},
+    "ml-IN": {"text": "കൂലി എത്രയാണ്?", "romanization": "Kooli ethrayaanu?", "pronunciation_hints": {"hi-IN": "कूलि एत्रयाणु?"}},
+    "bn-IN": {"text": "ভাড়া কত?", "romanization": "Bhara koto?", "pronunciation_hints": {"hi-IN": "भाड़ा कोतो?"}}
+  },
+  "ride-stop": {
+    "hi-IN": {"pronunciation_hints": {"ta-IN": "யஹான் ரோக் தீஜியே", "kn-IN": "ಯಹಾಂ ರೋಕ್ ದೀಜಿಯೇ", "ml-IN": "യഹാം രോക് ദീജിയേ", "bn-IN": "ইয়াহাঁ রোক দিজিয়ে"}},
+    "ta-IN": {"romanization": "Inga niruthunga", "pronunciation_hints": {"hi-IN": "इंग निरुत्तुंग"}},
+    "kn-IN": {"romanization": "Illi nilli", "pronunciation_hints": {"hi-IN": "इल्लि निल्लि"}},
+    "ml-IN": {"text": "ഇവിടെ നിർത്തൂ", "romanization": "Ivide niruthoo", "pronunciation_hints": {"hi-IN": "इविडे निर्तू"}},
+    "bn-IN": {"romanization": "Ekhane thamun", "pronunciation_hints": {"hi-IN": "एखाने थामुन"}}
+  },
+  "dir-bus-stand": {
+    "hi-IN": {"pronunciation_hints": {"ta-IN": "பஸ் ஸ்டாண்ட் கஹான் ஹை?", "kn-IN": "ಬಸ್ ಸ್ಟ್ಯಾಂಡ್ ಕಹಾಂ ಹೈ?", "ml-IN": "ബസ് സ്റ്റാൻഡ് കഹാം ഹൈ?", "bn-IN": "বাস স্ট্যান্ড কাহাঁ হ্যায়?"}},
+    "ta-IN": {"text": "பேருந்து நிலையம் எங்க இருக்கு?", "romanization": "Perundhu nilaiyam enga irukku?", "pronunciation_hints": {"hi-IN": "पेरुन्दु निलैयम एंग इरुक्कु?"}},
+    "kn-IN": {"text": "ಬಸ್ ನಿಲ್ದಾಣ ಎಲ್ಲಿದೆ?", "romanization": "Bus nildaana ellide?", "pronunciation_hints": {"hi-IN": "बस निल्दाण एल्लिदे?"}},
+    "ml-IN": {"romanization": "Bus stand evideyaanu?", "pronunciation_hints": {"hi-IN": "बस स्टैंड एविडेयाणु?"}},
+    "bn-IN": {"romanization": "Bus stand-ta kothay?", "pronunciation_hints": {"hi-IN": "बस स्टैंड-टा कोथाय?"}}
+  },
+  "dir-straight": {
+    "hi-IN": {"pronunciation_hints": {"ta-IN": "ஸீதே ஜாயியே", "kn-IN": "ಸೀಧೇ ಜಾಇಯೇ", "ml-IN": "സീധേ ജായിയേ", "bn-IN": "সিধে যাইয়ে"}},
+    "ta-IN": {"text": "நேரா போங்க", "romanization": "Neraa ponga", "pronunciation_hints": {"hi-IN": "नेरा पोंग"}},
+    "kn-IN": {"romanization": "Nera hogi", "pronunciation_hints": {"hi-IN": "नेर होगि"}},
+    "ml-IN": {"romanization": "Nere pokoo", "pronunciation_hints": {"hi-IN": "नेरे पोकू"}},
+    "bn-IN": {"romanization": "Soja chole jan", "pronunciation_hints": {"hi-IN": "शोजा चोले जान"}}
+  },
+  "dir-left": {
+    "hi-IN": {"pronunciation_hints": {"ta-IN": "பாயேன் முடியே", "kn-IN": "ಬಾಏಂ ಮುಡಿಯೇ", "ml-IN": "ബായേം മുഡിയേ", "bn-IN": "বায়েঁ মুড়িয়ে"}},
+    "ta-IN": {"text": "இடது பக்கம் திரும்புங்க", "romanization": "Idadhu pakkam thirumbunga", "pronunciation_hints": {"hi-IN": "इडदु पक्कम तिरुम्बुंग"}},
+    "kn-IN": {"text": "ಎಡಕ್ಕೆ ತಿರುಗಿ", "romanization": "Edakke thirugi", "pronunciation_hints": {"hi-IN": "एडक्के तिरुगि"}},
+    "ml-IN": {"text": "ഇടത്തോട്ട് തിരിയൂ", "romanization": "Idathottu thiriyoo", "pronunciation_hints": {"hi-IN": "इडत्तोट्टु तिरियू"}},
+    "bn-IN": {"text": "বাঁ দিকে ঘুরুন", "romanization": "Baan dike ghurun", "pronunciation_hints": {"hi-IN": "बाँ दिके घुरुन"}}
+  }
+}

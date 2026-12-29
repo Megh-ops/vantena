@@ -76,7 +76,7 @@ h1,h2,h3,p{margin-top:0}
 .node .translit{margin:10px 0 8px;font-size:30px}
 .node .meaning{margin:12px 0 18px;font-size:18px}
 .parallel-note{margin:14px 0;padding:12px 14px;border-left:4px solid var(--saffron);border-radius:0 12px 12px 0;background:#fff7dc;color:#44534c;font-size:14px;line-height:1.5}
-.node .target-script{margin:18px 0;font:34px Georgia,serif}
+.node .target-script{margin:18px 0;font:34px Georgia,"Nirmala UI","Noto Sans Tamil","Noto Sans Kannada","Noto Sans Malayalam","Noto Sans Bengali",serif}
 .node button{border:1px solid var(--line);background:#fffaf1;border-radius:999px;padding:10px 17px;color:var(--ink);font-weight:700}
 .node button:hover{background:#f3e7d5}
 .speech-match-score{display:inline-block;margin:8px 8px 8px 0;padding:5px 10px;border-radius:999px;background:#e7eddf;color:#365e48;font-size:12px;font-weight:900}
@@ -98,20 +98,20 @@ h1,h2,h3,p{margin-top:0}
 .script-tile{min-height:112px;padding:12px 8px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 4px 14px #6543210a}
 .script-tile:hover,.script-tile[aria-pressed="true"]{border-color:#6c9278;box-shadow:0 0 0 2px #6c927825}
 .script-tile.is-learned{background:#f0f8f0;border-color:#86b294}
-.tile-glyphs{display:flex;justify-content:center;gap:12px;font-family:Georgia,"Noto Sans Devanagari","Noto Sans Telugu",serif;font-size:27px;line-height:1.2}
+.tile-glyphs{display:flex;justify-content:center;gap:12px;font-family:Georgia,"Nirmala UI","Noto Sans Devanagari","Noto Sans Telugu","Noto Sans Tamil","Noto Sans Kannada","Noto Sans Malayalam","Noto Sans Bengali",serif;font-size:27px;line-height:1.2}
 .tile-sound{display:block;margin-top:7px;color:var(--muted);font-size:12px;font-weight:800}
 .tile-learned{display:block;margin-top:5px;color:var(--leaf);font-size:10px;font-weight:900}
 #script-progress-summary{margin:0 0 14px;color:var(--muted);font-size:13px}
 .script-practice{display:grid;grid-template-columns:minmax(180px,.7fr) minmax(0,1.3fr);gap:22px;margin:24px 0 60px;padding:24px;background:#f2e7d2;border:1px solid #e7d6b8;border-radius:24px}
 .script-model{display:flex;gap:12px;align-items:center;margin:15px 0}
-.script-model span{display:grid;place-items:center;width:78px;height:86px;border:1px solid #e4d0af;border-radius:18px;background:#fffdf8;font:48px Georgia,"Noto Sans Devanagari","Noto Sans Telugu",serif}
-.script-model span[lang="te"]{color:#ad5e3e}
+.script-model span{display:grid;place-items:center;width:78px;height:86px;border:1px solid #e4d0af;border-radius:18px;background:#fffdf8;font:48px Georgia,"Nirmala UI","Noto Sans Devanagari","Noto Sans Telugu","Noto Sans Tamil","Noto Sans Kannada","Noto Sans Malayalam","Noto Sans Bengali",serif}
+.script-model span:last-child{color:#ad5e3e}
 .script-sound{color:var(--leaf);font-weight:800}
 .script-write h2{margin:0 0 7px;font:700 23px Georgia,"Times New Roman",serif}
 .script-write p{color:var(--muted);font-size:13px;line-height:1.5}
 .drawing-board{position:relative;overflow:hidden;border:2px dashed #cdb894;border-radius:16px;background-color:#fffdf8;background-image:linear-gradient(#eadcc7 1px,transparent 1px);background-size:100% 74px}
 .drawing-board canvas{position:relative;z-index:1;display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
-.writing-guide{position:absolute;inset:0;display:grid;place-items:center;color:#856f52;font:150px/1 Georgia,"Noto Sans Devanagari","Noto Sans Telugu",serif;opacity:.18;pointer-events:none}
+.writing-guide{position:absolute;inset:0;display:grid;place-items:center;color:#856f52;font:150px/1 Georgia,"Nirmala UI","Noto Sans Devanagari","Noto Sans Telugu","Noto Sans Tamil","Noto Sans Kannada","Noto Sans Malayalam","Noto Sans Bengali",serif;opacity:.18;pointer-events:none}
 .writing-guide[hidden]{display:none}
 .writing-controls{display:flex;gap:8px;flex-wrap:wrap;margin:11px 0}
 .writing-controls button{padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:#fffaf1;color:var(--ink);font-weight:800}
@@ -135,7 +135,7 @@ h1,h2,h3,p{margin-top:0}
   --shadow:0 16px 40px rgba(27,57,52,.10);
 }
 @media(prefers-reduced-motion:reduce){.lesson-mascot{animation:none!important}}
-body{background:var(--paper);font-family:"Trebuchet MS","Baloo 2",system-ui,sans-serif}
+body{background:var(--paper);font-family:"Trebuchet MS","Baloo 2",system-ui,"Nirmala UI","Noto Sans Tamil","Noto Sans Kannada","Noto Sans Malayalam","Noto Sans Bengali",sans-serif}
 .shell{max-width:1120px}
 .topbar{height:72px;border-bottom:1px solid var(--line)}
 .brand-mark{width:40px;height:40px;border:2px solid var(--ink);border-radius:50%;background:var(--saffron)}
@@ -258,8 +258,22 @@ body{background:var(--paper);font-family:"Trebuchet MS","Baloo 2",system-ui,sans
 .route-map:before{width:650px;height:650px;left:-280px;top:-210px}
 .route-map:after{width:800px;height:800px;right:-440px;bottom:-510px}
 .route-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.india-shape{fill:#fff9e6;stroke:#9bbaa8;stroke-width:3}
-.route-line{fill:none;stroke:#577b82;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:3 10}
+.india-shape{fill:#fff9e6;stroke:#9bbaa8;stroke-width:3;vector-effect:non-scaling-stroke}
+.route-line,.route-ties{fill:none;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.route-line{stroke:#577b82;stroke-width:3;stroke-linecap:round;stroke-dasharray:8 8}
+.route-map[data-mode="railway"] .route-line{stroke:#3f5c5a;stroke-width:8;stroke-linecap:butt;stroke-dasharray:none}
+.route-ties{stroke:#fff9e6;stroke-width:4;stroke-dasharray:9 9}
+.route-map:not([data-mode="railway"]) .route-ties{display:none}
+.route-plane{position:absolute;z-index:1;width:30px;height:30px;margin:-15px 0 0 -15px;pointer-events:none}
+@media(max-width:760px){.route-plane{width:22px;height:22px;margin:-11px 0 0 -11px}}
+.route-plane svg{display:block;width:100%;height:100%;fill:var(--saffron);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.beta-badge{margin:12px 0 0;padding:8px 14px;border:2px dashed #a86a12;border-radius:12px;background:#fff3d1;color:#6e4307;font-size:13px;font-weight:800;text-align:center}
+.beta-badge[hidden]{display:none}
+.change-language-icon{display:none}
+.welcome-cancel{margin-left:10px;min-height:48px}
+.welcome-cancel[hidden]{display:none}
+@media(max-width:760px){.change-language-text{display:none}.change-language-icon{display:inline}.top-actions{gap:8px}}
+@media(max-width:420px){.topbar{gap:8px}.brand{font-size:19px}.top-actions{gap:6px}.top-actions button{padding:7px 9px;font-size:12px;white-space:nowrap}}
 .route-hubs{position:absolute;inset:0}
 .route-hub{position:absolute;display:flex;align-items:center;gap:9px;width:160px;padding:4px;border:0;background:transparent;color:var(--ink);text-align:left;transform:translate(-25px,-50%)}
 .route-hub[data-side="left"]{flex-direction:row-reverse;text-align:right;transform:translate(calc(-100% + 25px),-50%)}
@@ -389,8 +403,8 @@ body{background:var(--paper);font-family:"Trebuchet MS","Baloo 2",system-ui,sans
   .route-panel-head{padding:17px 15px 12px}.route-panel-head h2{font-size:19px}
   .route-legend{gap:7px;font-size:9px}
   .route-map{display:block;height:clamp(380px,120vw,460px);min-height:0}
-  .route-hub{width:112px;gap:5px;transform:translate(-50px,-50%)}
-  .route-hub[data-side="left"]{transform:translate(calc(-100% + 28px),-50%)}
+  .route-hub{width:112px;gap:5px;transform:translate(-21px,-50%)}
+  .route-hub[data-side="left"]{transform:translate(calc(-100% + 21px),-50%)}
   .hub-pin{flex-basis:34px;width:34px;height:34px;border-width:2px;font-size:13px}
   .hub-copy strong{font-size:11px}
   .hub-copy small{font-size:8px;letter-spacing:0}
@@ -469,6 +483,7 @@ body{background:var(--paper);font-family:"Trebuchet MS","Baloo 2",system-ui,sans
     <p class="welcome-sub">Follow a route made for your language pair, collect lesson tickets, and build your passport one phrase at a time.</p>
     <div id="language-grid" class="language-grid" role="radiogroup" aria-label="Choose a complete lesson language pair"></div>
     <button id="welcome-continue" class="welcome-continue" type="button" disabled>Continue</button>
+    <button id="welcome-cancel" class="quiet-button welcome-cancel" type="button" onclick="closeWelcome()" hidden>Cancel</button>
   </div>
 </section>
 <div class="shell">
@@ -481,8 +496,10 @@ body{background:var(--paper);font-family:"Trebuchet MS","Baloo 2",system-ui,sans
   <div class="top-actions">
     <span class="pair-label">LEARNING</span>
     <button id="pair-switch" class="pair-button" onclick="switchPair()">Hindi <span aria-hidden="true">↔</span> Telugu</button>
+    <button id="change-language" class="quiet-button" type="button" aria-label="Change language" onclick="openWelcome(true)"><span class="change-language-text">Change language</span><span class="change-language-icon" aria-hidden="true">🌐</span></button>
   </div>
 </header>
+<p id="beta-badge" class="beta-badge" hidden>Beta: machine translated — these phrases haven’t been reviewed by a fluent speaker.</p>
 <nav class="main-tabs" aria-label="Learning sections" role="tablist">
   <button class="main-tab" id="map-tab" type="button" role="tab" aria-controls="map-view" aria-selected="true" onclick="setMainTab('map')">Journey</button>
   <button class="main-tab" id="path-tab" type="button" role="tab" aria-controls="path-view" aria-selected="false" onclick="setMainTab('path')">Recap &amp; mistakes</button>
@@ -564,14 +581,15 @@ body{background:var(--paper);font-family:"Trebuchet MS","Baloo 2",system-ui,sans
       </div>
       <div id="route-map" class="route-map" aria-label="Illustrative map of your learning journey">
         <svg class="route-art" viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true">
-          <path class="india-shape" d="M468 38 520 45 558 29 600 42 633 65 681 72 706 102 686 134 705 160 684 197 701 226 674 258 658 300 636 347 617 390 594 441 574 478 548 443 536 407 514 370 491 335 472 298 458 259 442 224 448 188 432 154 440 118 425 88Z"/>
-          <polyline id="route-line" class="route-line" points=""/>
+          <path class="india-shape" d="M468 38 520 45 558 29 600 42 633 65 681 72 706 102 686 134 705 160 684 197 745 210 800 205 870 215 885 250 868 285 805 290 745 285 700 300 668 345 662 400 685 500 650 530 600 535 560 540 535 505 525 450 514 370 491 335 472 298 458 259 442 224 448 188 432 154 440 118 425 88Z"/>
+          <path id="route-line" class="route-line" d=""/>
+          <path id="route-ties" class="route-ties" d=""/>
         </svg>
         <div id="route-hubs" class="route-hubs"></div>
       </div>
       <div id="mobile-itinerary" class="mobile-itinerary" aria-label="Journey destinations"></div>
       <div id="journey-status" class="journey-status" role="status" aria-live="polite"></div>
-      <div class="journey-key"><span class="journey-available">●</span> Reviewed lesson content <span class="journey-upcoming">●</span> More lesson content is being prepared</div>
+      <div class="journey-key"><span class="journey-available">●</span> <span id="journey-key-available">Reviewed lesson content</span> <span class="journey-upcoming">●</span> More lesson content is being prepared</div>
     </section>
     <aside class="journey-sidebar" aria-label="Your travel collection">
       <section class="guide-card" aria-label="Vee, your travel buddy">
@@ -605,7 +623,7 @@ body{background:var(--paper);font-family:"Trebuchet MS","Baloo 2",system-ui,sans
   <header class="script-intro">
     <div class="eyebrow">Two scripts, shared sounds</div>
     <h1>Meet the letters, one sound at a time.</h1>
-    <p>Explore familiar sound families in Devanagari and Telugu Lipi side by side. Their letters are different, and some sounds don’t match exactly—but learning one can help you notice patterns in the other. Select a letter to hear it; correct writing checks save your progress on this device.</p>
+    <p id="script-description"></p>
   </header>
   <div class="script-filter" role="group" aria-label="Filter letters">
     <button type="button" data-script-filter="all" aria-pressed="true" onclick="renderScriptTiles('all')">All letters</button>
@@ -614,13 +632,13 @@ body{background:var(--paper);font-family:"Trebuchet MS","Baloo 2",system-ui,sans
     <button type="button" data-script-filter="signs" aria-pressed="false" onclick="renderScriptTiles('signs')">Other signs</button>
   </div>
   <p id="script-progress-summary" role="status" aria-live="polite"></p>
-  <div id="script-tiles" class="script-grid" role="group" aria-label="Devanagari and Telugu letter tiles"></div>
+  <div id="script-tiles" class="script-grid" role="group" aria-label="Letter tiles"></div>
   <section class="script-practice" aria-labelledby="script-practice-title">
     <div>
       <div class="eyebrow">Listen and notice</div>
       <div class="script-model">
-        <span id="model-deva" lang="hi">अ</span>
-        <span id="model-telugu" lang="te">అ</span>
+        <span id="model-mother" lang="hi">अ</span>
+        <span id="model-target" lang="te">అ</span>
       </div>
       <h2 id="script-practice-title">Sound <span id="model-sound">a</span></h2>
       <p id="model-description">Choose a letter tile to see its sound in both scripts.</p>
@@ -751,55 +769,33 @@ const SPEECH_MASTERY_THRESHOLD = 0.6;
 const LETTER_AUDIO_CACHE = new Map();
 let scriptProgress = {learnedGlyphs: []};
 const SCRIPT_TILES = [
-  {group:'vowels',deva:'अ',telugu:'అ',sound:'a'},
-  {group:'vowels',deva:'आ',telugu:'ఆ',sound:'ā'},
-  {group:'vowels',deva:'इ',telugu:'ఇ',sound:'i'},
-  {group:'vowels',deva:'ई',telugu:'ఈ',sound:'ī'},
-  {group:'vowels',deva:'उ',telugu:'ఉ',sound:'u'},
-  {group:'vowels',deva:'ऊ',telugu:'ఊ',sound:'ū'},
-  {group:'vowels',deva:'ऋ',telugu:'ఋ',sound:'ṛ / ri'},
-  {group:'vowels',deva:'ए',telugu:'ఏ',sound:'ē'},
-  {group:'vowels',deva:'ऐ',telugu:'ఐ',sound:'ai'},
-  {group:'vowels',deva:'ओ',telugu:'ఓ',sound:'ō'},
-  {group:'vowels',deva:'औ',telugu:'ఔ',sound:'au'},
-  {group:'consonants',deva:'क',telugu:'క',sound:'ka'},
-  {group:'consonants',deva:'ख',telugu:'ఖ',sound:'kha'},
-  {group:'consonants',deva:'ग',telugu:'గ',sound:'ga'},
-  {group:'consonants',deva:'घ',telugu:'ఘ',sound:'gha'},
-  {group:'consonants',deva:'ङ',telugu:'ఙ',sound:'ṅa'},
-  {group:'consonants',deva:'च',telugu:'చ',sound:'ca'},
-  {group:'consonants',deva:'छ',telugu:'ఛ',sound:'cha'},
-  {group:'consonants',deva:'ज',telugu:'జ',sound:'ja'},
-  {group:'consonants',deva:'झ',telugu:'ఝ',sound:'jha'},
-  {group:'consonants',deva:'ञ',telugu:'ఞ',sound:'ña'},
-  {group:'consonants',deva:'ट',telugu:'ట',sound:'ṭa'},
-  {group:'consonants',deva:'ठ',telugu:'ఠ',sound:'ṭha'},
-  {group:'consonants',deva:'ड',telugu:'డ',sound:'ḍa'},
-  {group:'consonants',deva:'ढ',telugu:'ఢ',sound:'ḍha'},
-  {group:'consonants',deva:'ण',telugu:'ణ',sound:'ṇa'},
-  {group:'consonants',deva:'त',telugu:'త',sound:'ta'},
-  {group:'consonants',deva:'थ',telugu:'థ',sound:'tha'},
-  {group:'consonants',deva:'द',telugu:'ద',sound:'da'},
-  {group:'consonants',deva:'ध',telugu:'ధ',sound:'dha'},
-  {group:'consonants',deva:'न',telugu:'న',sound:'na'},
-  {group:'consonants',deva:'प',telugu:'ప',sound:'pa'},
-  {group:'consonants',deva:'फ',telugu:'ఫ',sound:'pha'},
-  {group:'consonants',deva:'ब',telugu:'బ',sound:'ba'},
-  {group:'consonants',deva:'भ',telugu:'భ',sound:'bha'},
-  {group:'consonants',deva:'म',telugu:'మ',sound:'ma'},
-  {group:'consonants',deva:'य',telugu:'య',sound:'ya'},
-  {group:'consonants',deva:'र',telugu:'ర',sound:'ra'},
-  {group:'consonants',deva:'ल',telugu:'ల',sound:'la'},
-  {group:'consonants',deva:'व',telugu:'వ',sound:'va / wa'},
-  {group:'consonants',deva:'श',telugu:'శ',sound:'śa'},
-  {group:'consonants',deva:'ष',telugu:'ష',sound:'ṣa'},
-  {group:'consonants',deva:'स',telugu:'స',sound:'sa'},
-  {group:'consonants',deva:'ह',telugu:'హ',sound:'ha'},
-  {group:'signs',deva:'ं',telugu:'ం',sound:'anusvāra'},
-  {group:'signs',deva:'ः',telugu:'ః',sound:'visarga'}
-];
+  ['vowels','अ:a आ:ā इ:i ई:ī उ:u ऊ:ū ऋ:ṛ/ri ए:ē ऐ:ai ओ:ō औ:au'],
+  ['consonants','क:ka ख:kha ग:ga घ:gha ङ:ṅa च:ca छ:cha ज:ja झ:jha ञ:ña ट:ṭa ठ:ṭha ड:ḍa ढ:ḍha ण:ṇa त:ta थ:tha द:da ध:dha न:na प:pa फ:pha ब:ba भ:bha म:ma य:ya र:ra ल:la व:va/wa श:śa ष:ṣa स:sa ह:ha'],
+  ['signs','ं:anusvāra ः:visarga']
+].flatMap(([group, letters]) => letters.split(' ').map(letter => {
+  const [deva, sound] = letter.split(':');
+  return {group, deva, sound};
+}));
+// Indic Unicode blocks share one layout, so a letter is the Devanagari code point plus an offset.
+const SCRIPTS = {
+  'hi-IN': {name:'Devanagari', start:0x0900},
+  'bn-IN': {name:'Bengali', start:0x0980},
+  'ta-IN': {name:'Tamil', start:0x0B80},
+  'te-IN': {name:'Telugu', start:0x0C00},
+  'kn-IN': {name:'Kannada', start:0x0C80},
+  'ml-IN': {name:'Malayalam', start:0x0D00}
+};
+function glyphFor(tile, language){
+  const glyph = String.fromCodePoint(tile.deva.codePointAt(0) - 0x0900 + SCRIPTS[language].start);
+  // Tamil has no aspirated or voiced series and does not use these two signs.
+  return /\p{Cn}/u.test(glyph) || (language === 'ta-IN' && tile.group === 'signs') ? null : glyph;
+}
 const SPEAKERS_BY_TARGET = {
   'te-IN': ['tarun_te_narration', 'kavitha_te_conversation'],
+  'ta-IN': ['meenakshi_ta_narration', 'gokul_ta_narration'],
+  'kn-IN': ['chaitra_kn_conversation', 'chetan_kn_conversation'],
+  'ml-IN': ['anagha_ml_companion', 'midhun_ml_companion'],
+  'bn-IN': ['roopa_bn_conversational', 'arnab_bn_conversation'],
   'hi-IN': [
     'simran_hi_social_energetic',
     'suman_hi_companion',
@@ -827,34 +823,35 @@ function setMainTab(tab){
 function renderScriptTiles(filter='all'){
   const tiles = document.getElementById('script-tiles');
   tiles.replaceChildren();
+  const {target, mother_tongue: mother} = LESSONS;
+  const available = SCRIPT_TILES.filter(tile => glyphFor(tile, target));
   const learnedGlyphs = new Set(scriptProgress.learnedGlyphs);
-  const learnedCount = SCRIPT_TILES.filter(tile =>
-    learnedGlyphs.has(LESSONS?.target === 'hi-IN' ? tile.deva : tile.telugu)
-  ).length;
+  const learnedCount = available.filter(tile => learnedGlyphs.has(glyphFor(tile, target))).length;
   document.getElementById('script-progress-summary').textContent =
-    `${learnedCount} of ${SCRIPT_TILES.length} ${LESSONS?.target_name || 'target-language'} script characters learned on this device. A correct writing check marks a character as learned.`;
+    `${learnedCount} of ${available.length} ${LESSONS.target_name} script characters learned on this device. A correct writing check marks a character as learned.`;
   document.querySelectorAll('[data-script-filter]').forEach(button => {
     button.setAttribute('aria-pressed', String(button.dataset.scriptFilter === filter));
+    button.hidden = button.dataset.scriptFilter !== 'all' &&
+      !available.some(tile => tile.group === button.dataset.scriptFilter);
   });
-  SCRIPT_TILES.filter(tile => filter === 'all' || tile.group === filter).forEach(tile => {
+  available.filter(tile => filter === 'all' || tile.group === filter).forEach(tile => {
     const button = document.createElement('button');
     button.type = 'button';
-    const learned = learnedGlyphs.has(LESSONS?.target === 'hi-IN' ? tile.deva : tile.telugu);
+    const learned = learnedGlyphs.has(glyphFor(tile, target));
     button.className = `script-tile${learned ? ' is-learned' : ''}`;
     button.setAttribute('aria-pressed', String(tile === activeScriptTile));
     button.setAttribute(
       'aria-label',
-      `${tile.sound}: Devanagari ${tile.deva}, Telugu ${tile.telugu}${learned ? ', learned' : ''}`
+      `${tile.sound}: ${[mother, target].map(language => `${SCRIPTS[language].name} ${glyphFor(tile, language) || 'has no letter'}`).join(', ')}${learned ? ', learned' : ''}`
     );
     const glyphs = document.createElement('span');
     glyphs.className = 'tile-glyphs';
-    const dev = document.createElement('span');
-    dev.lang = 'hi';
-    dev.textContent = tile.deva;
-    const tel = document.createElement('span');
-    tel.lang = 'te';
-    tel.textContent = tile.telugu;
-    glyphs.append(dev, tel);
+    for(const language of [mother, target]){
+      const glyph = document.createElement('span');
+      glyph.lang = language.split('-')[0];
+      glyph.textContent = glyphFor(tile, language) || '–';
+      glyphs.appendChild(glyph);
+    }
     const sound = document.createElement('span');
     sound.className = 'tile-sound';
     sound.textContent = tile.sound;
@@ -900,13 +897,16 @@ function saveScriptProgress(nextProgress){
 }
 function selectScriptTile(tile){
   activeScriptTile = tile;
-  document.getElementById('model-deva').textContent = tile.deva;
-  document.getElementById('model-telugu').textContent = tile.telugu;
+  const {target, mother_tongue: mother} = LESSONS;
+  for(const [id, language] of [['model-mother', mother], ['model-target', target]]){
+    const model = document.getElementById(id);
+    model.lang = language.split('-')[0];
+    model.textContent = glyphFor(tile, language) || '–';
+  }
   document.getElementById('model-sound').textContent = tile.sound;
   document.getElementById('model-description').textContent =
     'Listen to the letter, trace the guide, then write it from memory.';
-  document.getElementById('writing-guide').textContent =
-    LESSONS.target === 'hi-IN' ? tile.deva : tile.telugu;
+  document.getElementById('writing-guide').textContent = glyphFor(tile, target);
   document.getElementById('writing-language-note').textContent =
     `Writing practice: ${LESSONS.target_name} script`;
   document.getElementById('script-check-status').textContent = '';
@@ -966,7 +966,7 @@ function toggleWritingGuide(){
 async function playLetter(tile=activeScriptTile){
   if(!tile || !LESSONS) return;
   const language = LESSONS.target;
-  const glyph = language === 'hi-IN' ? tile.deva : tile.telugu;
+  const glyph = glyphFor(tile, language);
   const cacheKey = `${language}:${glyph}`;
   let audioB64 = LETTER_AUDIO_CACHE.get(cacheKey);
   try {
@@ -1005,18 +1005,15 @@ async function playLetter(tile=activeScriptTile){
   }
 }
 function writingMismatchMessage(recognized, expected, language){
-  const isOtherIndicScript = Array.from(recognized).some(character => {
-    const codePoint = character.codePointAt(0);
-    return language === 'te-IN'
-      ? codePoint >= 0x0C80 && codePoint <= 0x0CFF
-      : codePoint >= 0x0C00 && codePoint <= 0x0C7F;
-  });
-  if(isOtherIndicScript){
-    const recognizedScript = language === 'te-IN' ? 'Kannada' : 'Telugu';
-    const expectedScript = language === 'te-IN' ? 'Telugu' : 'Devanagari';
-    return `Sarvam read “${recognized}” in ${recognizedScript}; this exercise expects ${expectedScript} “${expected}”. They can look similar but belong to different scripts. Try the ${expectedScript} form.`;
+  const expectedScript = SCRIPTS[language].name;
+  const other = Object.entries(SCRIPTS).find(([code, script]) => code !== language &&
+    Array.from(recognized).some(character => {
+      const codePoint = character.codePointAt(0);
+      return codePoint >= script.start && codePoint < script.start + 0x80;
+    }));
+  if(other){
+    return `Sarvam read “${recognized}” in ${other[1].name}; this exercise expects ${expectedScript} “${expected}”. They can look similar but belong to different scripts. Try the ${expectedScript} form.`;
   }
-  const expectedScript = language === 'te-IN' ? 'Telugu' : 'Devanagari';
   return `Sarvam read “${recognized}”, not the ${expectedScript} guide “${expected}”. Compare them and try again.`;
 }
 async function checkWriting(){
@@ -1032,7 +1029,7 @@ async function checkWriting(){
   }
   const language = LESSONS.target;
   const tile = activeScriptTile;
-  const glyph = language === 'hi-IN' ? tile.deva : tile.telugu;
+  const glyph = glyphFor(tile, language);
   button.disabled = true;
   status.textContent = 'Sending your writing to Sarvam Vision for recognition. This can take a few seconds…';
   try {
@@ -1073,7 +1070,7 @@ async function checkWriting(){
     }
     status.textContent = result.correct
       ? result.close_match
-        ? `Sarvam read “${result.recognized_text}”; that’s close enough to the Telugu guide “${glyph}”. Progress is saved on this device.`
+        ? `Sarvam read “${result.recognized_text}”; that’s close enough to the ${SCRIPTS[language].name} guide “${glyph}”. Progress is saved on this device.`
         : `Sarvam read “${result.recognized_text}” — that matches. Progress saved on this device. Nice work!`
       : result.recognized_text
         ? writingMismatchMessage(result.recognized_text, glyph, language)
@@ -1407,7 +1404,7 @@ function renderRewards(){
   if(!pairProgress.flightTickets.length){
     const empty = document.createElement('p');
     empty.className = 'empty-collection';
-    empty.textContent = 'Choose a lesson to receive your first flight ticket.';
+    empty.textContent = `Choose a lesson to receive your first flight ticket.`;
     ticketList.appendChild(empty);
     return;
   }
@@ -1448,6 +1445,85 @@ function createHubPin(state, index){
   return pin;
 }
 
+function isFlightRoute(){
+  return LESSONS.journey.mode === 'flight';
+}
+
+// Short flight routes are zoomed so neighbouring stops don't pile up; the outline zooms too.
+function fitRoute(hubs){
+  const xs = hubs.map(hub => hub.map_x);
+  const ys = hubs.map(hub => hub.map_y);
+  const scale = isFlightRoute()
+    ? Math.max(1, Math.min(
+        560 / (Math.max(...xs) - Math.min(...xs) || 1),
+        400 / (Math.max(...ys) - Math.min(...ys) || 1)
+      ))
+    : 1;
+  const shiftX = scale > 1 ? 500 - (Math.min(...xs) + Math.max(...xs)) / 2 * scale : 0;
+  const shiftY = scale > 1 ? 260 - (Math.min(...ys) + Math.max(...ys)) / 2 * scale : 0;
+  document.querySelector('.india-shape').setAttribute(
+    'transform', `translate(${shiftX} ${shiftY}) scale(${scale})`
+  );
+  return hubs.map(hub => ({
+    ...hub,
+    map_x: hub.map_x * scale + shiftX,
+    map_y: hub.map_y * scale + shiftY
+  }));
+}
+
+// Control point that bows each flight hop sideways into an arc.
+function arcControl(from, to){
+  return {
+    x:(from.map_x + to.map_x) / 2 + (to.map_y - from.map_y) * 0.35,
+    y:(from.map_y + to.map_y) / 2 - (to.map_x - from.map_x) * 0.35
+  };
+}
+
+function renderRouteLine(hubs){
+  const flight = isFlightRoute();
+  document.getElementById('route-map').dataset.mode = flight ? 'flight' : 'railway';
+  const path = hubs.map((hub, index) => {
+    if(!index) return `M ${hub.map_x} ${hub.map_y}`;
+    if(!flight) return `L ${hub.map_x} ${hub.map_y}`;
+    const control = arcControl(hubs[index - 1], hub);
+    return `Q ${control.x} ${control.y} ${hub.map_x} ${hub.map_y}`;
+  }).join(' ');
+  document.getElementById('route-line').setAttribute('d', path);
+  document.getElementById('route-ties').setAttribute('d', flight ? '' : path);
+}
+
+// The plane sits halfway along the hop that leads to the next stop.
+function createRoutePlane(hubs, nextHub){
+  const nextIndex = nextHub
+    ? hubs.findIndex(hub => hub.lesson_id === nextHub.lesson_id)
+    : hubs.length - 1;
+  const to = hubs[Math.max(nextIndex, 1)];
+  const from = hubs[Math.max(nextIndex, 1) - 1];
+  const control = arcControl(from, to);
+  const plane = document.createElement('span');
+  plane.className = 'route-plane';
+  plane.setAttribute('aria-hidden', 'true');
+  plane.style.left = `${(from.map_x + 2 * control.x + to.map_x) / 40}%`;
+  plane.style.top = `${(from.map_y + 2 * control.y + to.map_y) / 4 / 520 * 100}%`;
+  plane.dataset.dx = to.map_x - from.map_x;
+  plane.dataset.dy = to.map_y - from.map_y;
+  plane.innerHTML = '<svg viewBox="0 0 36 36"><path d="M18 3 22 15l10 5v4l-10-2-2 9-3-1-1-8-8 3-2-2 8-7-2-12z"/></svg>';
+  return plane;
+}
+
+// The map stretches to fit, so the plane's heading depends on its rendered size.
+function orientRoutePlane(){
+  const map = document.getElementById('route-map');
+  const plane = map.querySelector('.route-plane');
+  if(!plane || !map.clientWidth) return;
+  const angle = Math.atan2(
+    plane.dataset.dy * map.clientHeight / 520,
+    plane.dataset.dx * map.clientWidth / 1000
+  );
+  plane.style.transform = `rotate(${angle + Math.PI / 2}rad)`;
+}
+new ResizeObserver(orientRoutePlane).observe(document.getElementById('route-map'));
+
 function renderJourney(){
   const route = LESSONS.journey;
   const hubs = route.hubs;
@@ -1466,19 +1542,26 @@ function renderJourney(){
       ? `${nextHub.context} I’ll help you collect a ticket and passport stamp when you finish.`
       : 'You’ve collected every stamp for the lessons available today. More destinations will open when their phrases are ready.';
 
-  const map = document.getElementById('route-map');
   const mapHubs = document.getElementById('route-hubs');
   mapHubs.replaceChildren();
-  const points = hubs.map(hub => `${hub.map_x},${hub.map_y}`).join(' ');
-  const routeLine = map.querySelector('#route-line');
-  if(routeLine) routeLine.setAttribute('points', points);
-  for(const [index, hub] of hubs.entries()){
+  const mapPositions = fitRoute(hubs);
+  renderRouteLine(mapPositions);
+  if(isFlightRoute()){
+    mapHubs.appendChild(createRoutePlane(mapPositions, nextHub));
+    orientRoutePlane();
+  }
+  document.getElementById('journey-key-available').textContent =
+    isFlightRoute() ? 'Beta lesson content' : 'Reviewed lesson content';
+  for(const [index, hub] of mapPositions.entries()){
     const state = getHubState(hub);
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'route-hub';
     button.dataset.state = state;
     button.dataset.side = index % 2 ? 'right' : 'left';
+    // Keep labels of zoomed stops from running off either edge.
+    if(isFlightRoute() && hub.map_x < 350) button.dataset.side = 'right';
+    if(isFlightRoute() && hub.map_x > 650) button.dataset.side = 'left';
     button.style.left = `${hub.map_x / 10}%`;
     button.style.top = `${hub.map_y / 520 * 100}%`;
     button.disabled = state !== 'next' && state !== 'completed';
@@ -1550,6 +1633,14 @@ async function load(motherTongue='hi-IN', target='te-IN'){
   wrap.replaceChildren();
   document.getElementById('pair-switch').innerHTML =
     `${LESSONS.mother_tongue_name} <span aria-hidden="true">↔</span> ${LESSONS.target_name}`;
+  document.getElementById('beta-badge').hidden = !isFlightRoute();
+  // Offered for every pair; describe the two scripts being compared.
+  document.getElementById('script-description').textContent =
+    `Explore ${SCRIPTS[motherTongue].name} and ${SCRIPTS[target].name} letters side by side. Their letters are different, and some sounds don’t match exactly. Select a letter to hear it in ${LESSONS.target_name}; correct writing checks save your progress on this device.`;
+  OWN_PHRASE = undefined;
+  document.getElementById('try-result').hidden = true;
+  document.getElementById('try-status').textContent = '';
+  document.getElementById('try-target').lang = target.split('-')[0];
   document.getElementById('try-prompt').textContent = `Your phrase in ${LESSONS.mother_tongue_name}`;
   document.getElementById('phrase-input').placeholder =
     `Type a phrase in ${LESSONS.mother_tongue_name}`;
@@ -1560,9 +1651,9 @@ async function load(motherTongue='hi-IN', target='te-IN'){
     div.hidden = index !== 0;
     div.innerHTML = `<div class="pronunciation-label">Pronunciation guide</div>
       <div class="translit" id="t-${node.id}">${node.pronunciation_hint || node.sound_focus}</div>
-      <div class="meaning">${node.meaning}</div>
+      <div class="meaning" lang="${motherTongue.split('-')[0]}">${node.meaning}</div>
       ${node.parallel_note ? `<div class="parallel-note"><strong>Language bridge</strong><br>${node.parallel_note}</div>` : ''}
-      <div class="big target-script" id="s-${node.id}">${node.target_text}</div>
+      <div class="big target-script" id="s-${node.id}" lang="${target.split('-')[0]}">${node.target_text}</div>
       <button onclick="play('${node.id}')">▶ Listen</button>
       <button onclick="record('${node.id}')">🎤 Say it back</button>
       <div class="phrase-navigation">
@@ -1589,9 +1680,6 @@ async function switchPair(){
   switchButton.disabled = true;
   try {
     await load(pair.mother_tongue, pair.target);
-    OWN_PHRASE = undefined;
-    document.getElementById('try-result').hidden = true;
-    document.getElementById('try-status').textContent = '';
   } catch(error) {
     document.getElementById('journey-status').textContent = error.message;
   } finally {
@@ -1613,7 +1701,8 @@ async function loadLessonPairs(){
     option.className = 'language-option';
     option.setAttribute('role', 'radio');
     option.setAttribute('aria-checked', 'false');
-    option.innerHTML = `<strong>${pair.mother_tongue_name} → ${pair.target_name}</strong><span>Complete lesson route</span>`;
+    option.dataset.pair = `${pair.mother_tongue}:${pair.target}`;
+    option.innerHTML = `<strong>${pair.mother_tongue_name} → ${pair.target_name}</strong><span>${pair.beta ? 'Beta: machine translated' : 'Railway journey'}</span>`;
     option.addEventListener('click', () => {
       chosenMotherTongue = pair.mother_tongue;
       chosenTarget = pair.target;
@@ -1628,7 +1717,13 @@ async function loadLessonPairs(){
   }
 }
 
-function openWelcome(){
+function openWelcome(canCancel=false){
+  document.getElementById('welcome-cancel').hidden = !canCancel;
+  if(canCancel && LESSONS){
+    document.querySelector(
+      `.language-option[data-pair="${LESSONS.mother_tongue}:${LESSONS.target}"]`
+    )?.click();
+  }
   document.getElementById('welcome').hidden = false;
   document.body.style.overflow = 'hidden';
 }
@@ -1824,6 +1919,7 @@ function renderRecap(){
     if(node){
       const target = document.createElement('p');
       target.className = 'recap-target';
+      target.lang = LESSONS.target.split('-')[0];
       target.textContent = node.target_text;
       card.appendChild(target);
       const hint = document.createElement('p');
@@ -2304,6 +2400,7 @@ async function record(id){
       fd.append('file',new Blob(chunks,{type:'audio/webm'}),'clip.webm');
       const response=await fetch(
         `/api/listen?target=${encodeURIComponent(node.sound_focus)}`+
+        (isFlightRoute() ? `&native_text=${encodeURIComponent(node.target_text)}` : '')+
         `&target_language=${encodeURIComponent(LESSONS.target)}`+
         `&mother_tongue=${encodeURIComponent(LESSONS.mother_tongue)}`,
         {method:'POST',body:fd});
@@ -2696,7 +2793,6 @@ fetch('/api/health').then(response => response.json()).then(health => {
   }
 }).catch(error => console.error('Could not check API health', error));
 initializeWritingCanvas();
-renderScriptTiles();
 loadLessonPairs().then(async () => {
   const savedMotherTongue = localStorage.getItem('vantena-mother-tongue');
   const savedTarget = localStorage.getItem('vantena-target-language');

@@ -2,6 +2,7 @@ import importlib
 import base64
 from copy import deepcopy
 import os
+import unicodedata
 import unittest
 from unittest.mock import patch
 
@@ -368,7 +369,7 @@ class SpeechMatchScoreTests(unittest.TestCase):
         self.assertEqual(data["units"][0]["nodes"][0]["pronunciation_hint"], "नमस्कारम्")
         self.assertEqual(
             [len(unit["nodes"]) for unit in data["units"]],
-            [5, 5, 5],
+            [5, 5, 5, 3, 3],
         )
 
     def test_lessons_endpoint_builds_telugu_to_hindi_response(self):
@@ -412,7 +413,7 @@ class SpeechMatchScoreTests(unittest.TestCase):
         )
         self.assertEqual(
             [hub["available"] for hub in hindi_to_telugu["hubs"]],
-            [True, False, True, True, False, True],
+            [True] * 6,
         )
 
     def test_pair_without_a_valid_journey_is_not_offered_or_served(self):
@@ -427,13 +428,12 @@ class SpeechMatchScoreTests(unittest.TestCase):
                 "/api/lessons?mother_tongue=te-IN&target=hi-IN"
             )
 
-        self.assertEqual(
-            {
-                (pair["mother_tongue"], pair["target"])
-                for pair in pairs_response.json()
-            },
-            {("hi-IN", "te-IN")},
-        )
+        offered = {
+            (pair["mother_tongue"], pair["target"])
+            for pair in pairs_response.json()
+        }
+        self.assertIn(("hi-IN", "te-IN"), offered)
+        self.assertNotIn(("te-IN", "hi-IN"), offered)
         self.assertEqual(lessons_response.status_code, 404)
 
     def test_pair_with_unknown_journey_concept_is_not_offered(self):
@@ -482,20 +482,126 @@ class SpeechMatchScoreTests(unittest.TestCase):
         self.assertEqual(lessons_response.status_code, 404)
 
     def test_supported_language_without_curated_lesson_data_is_unavailable(self):
+        # Pronunciation hints only exist to and from Hindi.
         with TestClient(app_module.app) as client:
             response = client.get(
-                "/api/lessons?mother_tongue=hi-IN&target=ta-IN"
+                "/api/lessons?mother_tongue=te-IN&target=ta-IN"
             )
-            pairs_response = client.get("/api/lesson-pairs")
 
         self.assertEqual(response.status_code, 404)
+
+    def test_offered_pairs_flag_flight_routes_as_beta(self):
+        with TestClient(app_module.app) as client:
+            pairs = client.get("/api/lesson-pairs").json()
+            journeys = {
+                (pair["mother_tongue"], pair["target"]): client.get(
+                    f"/api/lessons?mother_tongue={pair['mother_tongue']}"
+                    f"&target={pair['target']}"
+                ).json()["journey"]
+                for pair in pairs
+            }
+
+        others = ("ta-IN", "kn-IN", "ml-IN", "bn-IN")
+        beta = {("hi-IN", code) for code in others} | {(code, "hi-IN") for code in others}
+        railway = {("hi-IN", "te-IN"), ("te-IN", "hi-IN")}
+        self.assertEqual(set(journeys), beta | railway)
+        for pair in pairs:
+            key = (pair["mother_tongue"], pair["target"])
+            self.assertEqual(pair["beta"], key in beta)
+            self.assertEqual(journeys[key].get("mode") == "flight", key in beta)
+
+    def test_listen_endpoint_scores_against_native_phrase_when_romanization_is_wrong(self):
+        with (
+            patch("app.sarvam.listen", side_effect=["idu eshtu", "ಇದು ಎಷ್ಟು"]) as listen,
+            patch("app.sarvam.tutor_feedback", return_value="Tip") as feedback,
+            TestClient(app_module.app) as client,
+        ):
+            response = client.post(
+                "/api/listen?target=Eha kitna&target_language=kn-IN&native_text=ಇದು ಎಷ್ಟು?",
+                files={"file": ("clip.webm", b"audio", "audio/webm")},
+            )
+
+        self.assertEqual(response.json()["score"], 1.0)
+        self.assertEqual(response.json()["heard"], "idu eshtu")
+        self.assertEqual(listen.call_args.kwargs["mode"], "transcribe")
+        self.assertEqual(feedback.call_args.args[:2], ("ಇದು ಎಷ್ಟು?", "ಇದು ಎಷ್ಟು"))
+
+    def test_listen_endpoint_keeps_lesson_score_if_native_transcription_fails(self):
+        with (
+            patch("app.sarvam.listen", side_effect=["namaste", RuntimeError("down")]),
+            patch("app.sarvam.tutor_feedback", return_value="Tip"),
+            TestClient(app_module.app) as client,
+            self.assertLogs("app", "WARNING"),
+        ):
+            response = client.post(
+                "/api/listen?target=namaste&target_language=kn-IN&native_text=ನಮಸ್ತೆ",
+                files={"file": ("clip.webm", b"audio", "audio/webm")},
+            )
+
+        self.assertEqual(response.json()["score"], 1.0)
+
+    def test_beta_hints_and_romanizations_use_only_the_expected_script(self):
+        scripts = {
+            "hi-IN": "DEVANAGARI", "ta-IN": "TAMIL", "kn-IN": "KANNADA",
+            "ml-IN": "MALAYALAM", "bn-IN": "BENGALI",
+        }
+        for unit in app_module.LESSON_DATA["units"]:
+            for concept in unit["concepts"]:
+                for language in ("ta-IN", "kn-IN", "ml-IN", "bn-IN"):
+                    entry = concept["languages"][language]
+                    self.assertTrue(entry["romanization"].isascii(), concept["id"])
+                    hints = (
+                        ("hi-IN", entry["pronunciation_hints"]["hi-IN"]),
+                        (language, concept["languages"]["hi-IN"]["pronunciation_hints"][language]),
+                    )
+                    for script, hint in hints:
+                        stray = [
+                            char for char in hint
+                            if char.isalpha()
+                            and not unicodedata.name(char).startswith(scripts[script])
+                        ]
+                        self.assertEqual(stray, [], f"{concept['id']} {language}: {hint}")
+
+    def test_script_practice_checks_each_new_script(self):
+        image_data = base64.b64encode(b"\x89PNG\r\n\x1a\npractice").decode("ascii")
+        cases = [
+            ("ta-IN", "க", "க", True, False),
+            ("bn-IN", "ক", "ক", True, False),
+            ("ml-IN", "ക", "ക", True, False),
+            ("kn-IN", "ಖ", "ఖ", True, True),
+            ("kn-IN", "ಖ", "గ", False, False),
+        ]
+        with TestClient(app_module.app) as client:
+            for language, expected, recognized, correct, close in cases:
+                with patch("app.sarvam.read_handwriting", return_value=recognized):
+                    result = client.post(
+                        "/api/script-practice/check",
+                        json={
+                            "image_data": f"data:image/png;base64,{image_data}",
+                            "language_code": language,
+                            "expected_character": expected,
+                        },
+                    ).json()
+                self.assertEqual(
+                    (result["correct"], result["close_match"]), (correct, close), language
+                )
+
+    def test_flight_routes_name_their_stops_in_travel_order(self):
+        with TestClient(app_module.app) as client:
+            cities = [
+                [
+                    hub["city"]
+                    for hub in client.get(
+                        f"/api/lessons?mother_tongue={mother}&target={target}"
+                    ).json()["journey"]["hubs"]
+                ]
+                for mother, target in (("hi-IN", "bn-IN"), ("bn-IN", "hi-IN"))
+            ]
+
         self.assertEqual(
-            {
-                (pair["mother_tongue"], pair["target"])
-                for pair in pairs_response.json()
-            },
-            {("hi-IN", "te-IN"), ("te-IN", "hi-IN")},
+            cities[0], ["Delhi", "Agra", "Lucknow", "Varanasi", "Patna", "Kolkata"]
         )
+        self.assertEqual(cities[1], cities[0][::-1])
 
     def test_lessons_reject_identical_language_pair(self):
         with TestClient(app_module.app) as client:
