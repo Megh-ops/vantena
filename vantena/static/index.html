@@ -180,7 +180,7 @@ body{background:var(--paper);font-family:"Trebuchet MS","Baloo 2",system-ui,"Nir
 
 .call-demo-button{margin-top:14px}
 .call-card{max-width:560px;margin:22px auto 70px;padding:22px;border:3px solid var(--ink);border-radius:30px;background:var(--card);box-shadow:8px 8px 0 rgba(23,57,52,.10);text-align:center}
-.call-head{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left}
+.call-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;text-align:left}
 .call-head button{white-space:nowrap}
 .call-head h1{margin:0;font-size:24px;letter-spacing:-.03em}
 .call-head p{margin:2px 0 0;color:var(--muted);font-size:12px;font-weight:800}
@@ -559,7 +559,7 @@ body{background:var(--paper);font-family:"Trebuchet MS","Baloo 2",system-ui,"Nir
       <div class="map-kicker"><span aria-hidden="true">✈</span> Your language journey</div>
       <h1 id="journey-heading">Your next destination</h1>
       <p id="journey-subtitle">A route shaped around the language you’re learning.</p>
-      <button id="call-demo-button" class="quiet-button call-demo-button" type="button" onclick="openCall('demo')" hidden>📞 Call Ammamma</button>
+      <button id="call-demo-button" class="quiet-button call-demo-button" type="button" onclick="openCall('demo')" hidden>📞 Call</button>
     </div>
     <div class="journey-summary" aria-label="Journey rewards">
       <div class="summary-pill"><strong id="ticket-total">0</strong><span>Flight tickets</span></div>
@@ -683,7 +683,7 @@ body{background:var(--paper);font-family:"Trebuchet MS","Baloo 2",system-ui,"Nir
   <div class="call-card">
     <header class="call-head">
       <div>
-        <h1 id="call-heading">Call Ammamma</h1>
+        <h1 id="call-heading">Phone call</h1>
         <p id="call-progress" aria-live="polite"></p>
       </div>
       <button class="quiet-button" type="button" onclick="leaveCall()">← Journey</button>
@@ -1606,8 +1606,9 @@ function renderJourney(){
     if(!button.disabled) button.addEventListener('click', () => startJourneyStop(hub));
     mobileRoute.appendChild(button);
   }
-  document.getElementById('call-demo-button').hidden =
-    !(LESSONS.mother_tongue === 'hi-IN' && LESSONS.target === 'te-IN');
+  const callDemo = document.getElementById('call-demo-button');
+  callDemo.textContent = `📞 Call ${grandmotherLabel()}`;
+  callDemo.hidden = false;
   renderRewards();
 }
 
@@ -1793,10 +1794,10 @@ function startJourneyStop(stop){
     document.getElementById('boarding-subtitle').textContent =
       `${LESSONS.mother_tongue_name} → ${LESSONS.target_name} · ${stop.phrase_count}-turn phone call`;
     document.getElementById('boarding-note-heading').textContent =
-      isComplete ? 'Call again?' : 'Ammamma is waiting';
+      isComplete ? 'Call again?' : `${grandmotherName()} is waiting`;
     document.getElementById('boarding-message').textContent =
       isComplete
-        ? 'Your finale pass is stamped. Call Ammamma again whenever you like.'
+        ? `Your finale pass is stamped. Call ${grandmotherName()} again whenever you like.`
         : 'Finish all the turns of the call to stamp your pass.';
     document.getElementById('board-lesson').textContent = 'Start call →';
   }
@@ -1963,7 +1964,7 @@ function renderRecap(){
     heading.textContent = `${hub.city} · ${hub.title}`;
     const detail = document.createElement('p');
     detail.textContent = hub.activity === 'call'
-      ? 'Phone call with Ammamma completed.'
+      ? `Phone call with ${grandmotherName()} completed.`
       : `${hub.concept_ids.length} phrases completed.`;
     const action = document.createElement('button');
     action.type = 'button';
@@ -2431,6 +2432,12 @@ const CALL_SLOW_PACE = 0.7;
 const CALL_RECORD_MS = 4000;
 let callSession = null;
 
+function grandmotherName(){
+  return LESSONS.grandmother.romanization;
+}
+function grandmotherLabel(){
+  return `${LESSONS.grandmother.text} (${grandmotherName()})`;
+}
 function setCallState(state, label=''){
   const portrait = document.getElementById('call-portrait');
   portrait.classList.remove('is-speaking', 'is-listening', 'is-happy');
@@ -2469,16 +2476,20 @@ function leaveCall(){
 }
 async function loadCallArt(){
   const portrait = document.getElementById('call-portrait');
-  if(portrait.querySelector('svg')) return;
+  const label = () => portrait.querySelector('svg')?.setAttribute(
+    'aria-label', `${grandmotherName()}, a smiling grandmother with a grey bun, glasses and a cotton saree`
+  );
+  if(portrait.querySelector('svg')) return label();
   try {
     const response = await fetch('ammamma.svg');
     if(!response.ok) throw new Error(`Artwork request failed (${response.status})`);
     const art = new DOMParser().parseFromString(await response.text(), 'image/svg+xml').documentElement;
     if(art.nodeName !== 'svg') throw new Error('Artwork is not a valid SVG');
     portrait.replaceChildren(document.importNode(art, true));
+    label();
   } catch(error) {
-    console.error('Could not load Ammamma artwork', error);
-    portrait.textContent = '👵 Ammamma';
+    console.error('Could not load grandmother artwork', error);
+    portrait.textContent = `👵 ${grandmotherLabel()}`;
   }
 }
 async function openCall(mode){
@@ -2499,12 +2510,18 @@ async function openCall(mode){
   document.getElementById('call-continue').hidden = true;
   document.getElementById('call-controls').hidden = true;
   document.getElementById('call-progress').textContent = '';
+  document.getElementById('call-heading').textContent = `Call ${grandmotherLabel()}`;
+  document.getElementById('call-line').lang = LESSONS.target.slice(0, 2);
+  document.getElementById('call-meaning').lang = LESSONS.mother_tongue.slice(0, 2);
   setCallState('', 'Calling…');
   setCallMessage('');
   window.scrollTo({top:0, behavior:'smooth'});
   loadCallArt();
   try {
-    const response = await fetch('/api/call?mother_tongue=hi-IN&target=te-IN');
+    const response = await fetch(
+      `/api/call?mother_tongue=${encodeURIComponent(LESSONS.mother_tongue)}`+
+      `&target=${encodeURIComponent(LESSONS.target)}`
+    );
     if(!response.ok) throw await responseError(response, 'Could not load the call');
     const data = await response.json();
     if(session !== callSession) return;
@@ -2536,7 +2553,7 @@ function showCallTurn(session){
   document.getElementById('call-hint').hidden = true;
   document.getElementById('call-continue').hidden = true;
   setCallControlsDisabled(false);
-  setCallMessage(`Your reply, in Telugu: “${turn.reply.meaning}”`);
+  setCallMessage(`Your reply, in ${LESSONS.target_name}: “${turn.reply.meaning}”`);
   sayCallLine(session, false);
 }
 async function sayCallLine(session, slow){
@@ -2545,14 +2562,14 @@ async function sayCallLine(session, slow){
   const isStale = () => session !== callSession || token !== session.playToken;
   const audioFailed = error => {
     if(isStale()) return;
-    console.error('Could not play Ammamma', error);
+    console.error('Could not play the call line', error);
     setCallState('', 'Your turn');
     setCallMessage(
-      `Ammamma’s voice is unavailable (${error.message}). Read her line, then reply or continue.`
+      `${grandmotherName()}’s voice is unavailable (${error.message}). Read her line, then reply or continue.`
     );
     document.getElementById('call-continue').hidden = false;
   };
-  setCallState('speaking', slow ? 'Ammamma is repeating slowly…' : 'Ammamma is speaking…');
+  setCallState('speaking', `${grandmotherName()} is ${slow ? 'repeating slowly' : 'speaking'}…`);
   try {
     const key = `${session.index}:${slow}`;
     let audio = session.audioCache.get(key);
@@ -2562,7 +2579,7 @@ async function sayCallLine(session, slow){
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({
           text: session.turns[session.index].line.text,
-          language_code: 'te-IN',
+          language_code: LESSONS.target,
           speaker: session.speaker,
           ...(slow ? {pace: CALL_SLOW_PACE} : {})
         })
@@ -2625,13 +2642,15 @@ async function toggleCallMic(){
       session.stream = null;
       document.getElementById('call-mic').textContent = '🎤 Reply';
       document.getElementById('call-mic').disabled = true;
-      setCallState('', 'Ammamma is listening closely…');
+      setCallState('', `${grandmotherName()} is listening closely…`);
       try {
         const form = new FormData();
         form.append('file', new Blob(chunks, {type: 'audio/webm'}), 'clip.webm');
         const response = await fetch(
           `/api/listen?target=${encodeURIComponent(turn.reply.romanization)}`+
-          '&target_language=te-IN&mother_tongue=hi-IN',
+          (isFlightRoute() ? `&native_text=${encodeURIComponent(turn.reply.text)}` : '')+
+          `&target_language=${encodeURIComponent(LESSONS.target)}`+
+          `&mother_tongue=${encodeURIComponent(LESSONS.mother_tongue)}`,
           {method: 'POST', body: form});
         if(!response.ok) throw await responseError(response, 'Speech check failed');
         const result = await response.json();
@@ -2664,7 +2683,7 @@ function handleCallResult(session, result){
     session.managed.push(turn.reply);
     session.resolved = true;
     document.getElementById('call-hint').hidden = true;
-    setCallState('happy', 'Ammamma is happy!');
+    setCallState('happy', `${grandmotherName()} is happy!`);
     setCallMessage(`✓ ${match}`);
     session.advanceTimer = setTimeout(() => advanceCallTurn(session), 1800);
     return;

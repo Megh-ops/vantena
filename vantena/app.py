@@ -52,6 +52,15 @@ for code, cities in FLIGHT_STOPS.items():
             hub["city"] = city
 with (DATA_DIR / "call_ammamma.json").open(encoding="utf-8") as source:
     CALL_DATA = json.load(source)
+# Every route ends with a phone call to the grandmother of the language being learned.
+for pair, journey in LESSON_DATA["journeys"].items():
+    name = CALL_DATA["grandmothers"][pair.split(":")[1]]["romanization"]
+    journey["hubs"][-1].update(
+        activity="call",
+        concept_ids=[],
+        title="Your spoken journey",
+        context=f"Finish with a phone call to {name} that brings the journey together.",
+    )
 PASS_THRESHOLD = 0.30
 LANGUAGE_NAMES = {
     "hi-IN": "Hindi",
@@ -238,6 +247,7 @@ def lessons(mother_tongue: str = "hi-IN", target: str = "te-IN"):
         "target": target,
         "target_name": LANGUAGE_NAMES[target],
         "units": units,
+        "grandmother": CALL_DATA["grandmothers"][target],
         "journey": {
             **LESSON_DATA["journeys"][f"{mother_tongue}:{target}"],
             "hubs": [
@@ -340,42 +350,47 @@ def lesson_pair_is_complete(mother_tongue: str, target: str) -> bool:
     return has_playable_hub
 
 def build_call_phrase(entry, mother_tongue, target):
-    if "concept_ids" not in entry:
-        return {**entry, "needs_review": entry.get("needs_review", False)}
-
     concepts = {
-        concept["id"]: concept
+        concept["id"]: concept["languages"]
         for unit in LESSON_DATA["units"]
         for concept in unit["concepts"]
     }
-    selected = [concepts[concept_id]["languages"] for concept_id in entry["concept_ids"]]
+    selected = [
+        concepts.get(phrase_id) or CALL_DATA["phrases"][phrase_id]
+        for phrase_id in entry["concept_ids"]
+    ]
     joiner = entry.get("joiner", " ")
     return {
         "text": joiner.join(item[target]["text"] for item in selected),
         "romanization": " ".join(item[target]["romanization"] for item in selected),
         "meaning": joiner.join(item[mother_tongue]["text"] for item in selected),
+        # Only replies need a hint; her lines have none.
         "hint": joiner.join(
-            item[target]["pronunciation_hints"][mother_tongue] for item in selected
+            item[target].get("pronunciation_hints", {}).get(mother_tongue, "")
+            for item in selected
         ),
-        "needs_review": False,
+        "needs_review": any(phrase_id not in concepts for phrase_id in entry["concept_ids"]),
     }
 
 @app.get("/api/call")
 def call(mother_tongue: str = "hi-IN", target: str = "te-IN"):
-    if (mother_tongue, target) != (CALL_DATA["mother_tongue"], CALL_DATA["target"]):
-        raise HTTPException(
-            status_code=404,
-            detail="Call Ammamma is available for Hindi → Telugu only",
-        )
+    if not lesson_pair_is_complete(mother_tongue, target):
+        raise HTTPException(status_code=404, detail="Call not found for this pair")
+    origin = LESSON_DATA["journeys"][f"{mother_tongue}:{target}"]["origin"]
+    from_origin = {"concept_ids": [CALL_DATA["origin_replies"][origin]]}
     return {
         "mother_tongue": mother_tongue,
         "target": target,
-        "speaker": CALL_DATA["speaker"],
+        "speaker": CALL_DATA["speakers"][target],
         "turns": [
             {
                 "id": turn["id"],
                 "line": build_call_phrase(turn["line"], mother_tongue, target),
-                "reply": build_call_phrase(turn["reply"], mother_tongue, target),
+                "reply": build_call_phrase(
+                    from_origin if turn["reply"].get("from_origin") else turn["reply"],
+                    mother_tongue,
+                    target,
+                ),
             }
             for turn in CALL_DATA["turns"]
         ],

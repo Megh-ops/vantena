@@ -46,7 +46,7 @@ Bengali follow flight routes, drawn as dashed arcs with a plane, and are
 labelled **Beta: machine translated** because their phrases have not had a
 fluent-speaker review. The maps are schematic, not travel schedules, and the
 intermediate cities on flight routes are placeholders. Script practice covers
-all six languages; the Ammamma call is Hindi → Telugu only.
+all six languages.
 
 For beta pairs, a recording is also transcribed in the target's native script
 and compared with the native phrase; the closer of the two matches counts,
@@ -95,24 +95,27 @@ counterparts and OCR variants that differ only by a dependent vowel mark
 count as close matches and save progress; unrelated letters and different
 vowel marks still need another try.
 
-## Call Ammamma (Hindi → Telugu)
+## Phone call finale
 
-The finale at Hyderabad is a four-turn phone call with a Telugu grandmother. It
-unlocks after the Nagpur lesson; the **Call Ammamma** button on the Journey
-screen opens it at any time as a demo that does not save progress.
+Every route ends with a four-turn phone call with a grandmother, named in the
+language being learned: नानी (Nani), అమ్మమ్మ (Ammamma), பாட்டி (Paati),
+ಅಜ್ಜಿ (Ajji), അമ്മൂമ്മ (Ammoomma) or দিদা (Dida). It replaces the final stop
+and unlocks after the stop before it; the **Call** button on the Journey screen
+opens it at any time as a demo that does not save progress.
 
-Each turn plays her line with Bulbul (Kavitha) and records the reply through the
-same Saaras check and 30% text-match threshold as the lessons. A miss makes her
-repeat slowly and shows a hint; after two misses the learner can continue. If
-speech or the microphone fails, the call can still be continued. Finishing all
-turns (spoken or continued) stamps the finale ticket and passport; ending early
-does not.
+Each turn plays her line with a Bulbul voice for that language and records the
+reply through the same Saaras check and 30% text-match threshold as the
+lessons. A miss makes her repeat slowly and shows a hint; after two misses the
+learner can continue. If speech or the microphone fails, the call can still be
+continued. Finishing all turns (spoken or continued) stamps the finale ticket
+and passport; ending early does not.
 
-Turns live in `data/call_ammamma.json`, which either references existing concept
-ids or holds new text marked `needs_review`. The new Telugu lines, and the use
-of the formal మీరు by a grandmother, still need a fluent speaker's review. The
-artwork is in `static/ammamma.svg` and can be replaced if it keeps the
-`am-eyes-open`, `am-eyes-happy`, `am-mouth-rest` and `am-mouth-talk` classes.
+Turns live in `data/call_ammamma.json`, which references lesson concept ids or
+its own `phrases`. Those phrases are marked `needs_review`: they, and the formal
+address used by the grandmother, still need a fluent speaker's review. All
+languages share the artwork in `static/ammamma.svg`, which can be replaced if it
+keeps the `am-eyes-open`, `am-eyes-happy`, `am-mouth-rest` and `am-mouth-talk`
+classes.
 
 ## Sarvam AI integration
 

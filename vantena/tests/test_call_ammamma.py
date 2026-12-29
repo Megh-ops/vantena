@@ -28,29 +28,41 @@ class CallAmmammaTests(unittest.TestCase):
                 self.assertTrue(turn["reply"][field].strip())
             self.assertTrue(turn["reply"]["hint"].strip())
 
-    def test_call_is_hindi_to_telugu_only(self):
+    def test_every_pair_has_a_complete_call(self):
+        pairs = self.client.get("/api/lesson-pairs").json()
+        self.assertEqual(len(pairs), 10)
+        for pair in pairs:
+            params = {"mother_tongue": pair["mother_tongue"], "target": pair["target"]}
+            with self.subTest(**params):
+                turns = self.client.get("/api/call", params=params).json()["turns"]
+                self.assertEqual(len(turns), 4)
+                for turn in turns:
+                    for field in ("text", "romanization", "meaning"):
+                        self.assertTrue(turn["line"][field].strip())
+                        self.assertTrue(turn["reply"][field].strip())
+                    self.assertTrue(turn["reply"]["hint"].strip())
+
+                lessons = self.client.get("/api/lessons", params=params).json()
+                finale = lessons["journey"]["hubs"][-1]
+                self.assertEqual(finale["activity"], "call")
+                self.assertTrue(finale["available"])
+                self.assertEqual(finale["phrase_count"], 4)
+                name = lessons["grandmother"]["romanization"]
+                self.assertIn(name, finale["context"])
+
+    def test_call_reply_names_the_route_origin(self):
+        turns = self.client.get(
+            "/api/call", params={"mother_tongue": "ta-IN", "target": "hi-IN"}
+        ).json()["turns"]
+
+        self.assertEqual(turns[1]["reply"]["text"], "मैं चेन्नई से आया हूँ")
+
+    def test_call_rejects_unknown_pairs(self):
         response = self.client.get(
-            "/api/call", params={"mother_tongue": "te-IN", "target": "hi-IN"}
+            "/api/call", params={"mother_tongue": "te-IN", "target": "ta-IN"}
         )
 
         self.assertEqual(response.status_code, 404)
-
-    def test_hyderabad_finale_is_a_playable_call_only_for_hindi_to_telugu(self):
-        def hubs(mother_tongue, target):
-            response = self.client.get(
-                "/api/lessons",
-                params={"mother_tongue": mother_tongue, "target": target},
-            )
-            return response.json()["journey"]["hubs"]
-
-        finale = hubs("hi-IN", "te-IN")[-1]
-        self.assertEqual(finale["id"], "hyderabad")
-        self.assertEqual(finale["activity"], "call")
-        self.assertTrue(finale["available"])
-        self.assertEqual(finale["phrase_count"], 4)
-        self.assertFalse(
-            any(hub.get("activity") == "call" for hub in hubs("te-IN", "hi-IN"))
-        )
 
     def test_slow_repeat_passes_pace_to_speech(self):
         with patch("app.sarvam.speak", return_value="audio-data") as speak:

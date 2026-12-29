@@ -1,7 +1,28 @@
 {
-  "mother_tongue": "hi-IN",
-  "target": "te-IN",
-  "speaker": "kavitha_te_conversation",
+  "grandmothers": {
+    "hi-IN": {"text": "नानी", "romanization": "Nani"},
+    "te-IN": {"text": "అమ్మమ్మ", "romanization": "Ammamma"},
+    "ta-IN": {"text": "பாட்டி", "romanization": "Paati"},
+    "kn-IN": {"text": "ಅಜ್ಜಿ", "romanization": "Ajji"},
+    "ml-IN": {"text": "അമ്മൂമ്മ", "romanization": "Ammoomma"},
+    "bn-IN": {"text": "দিদা", "romanization": "Dida"}
+  },
+  "speakers": {
+    "hi-IN": "simran_hi_social_energetic",
+    "te-IN": "kavitha_te_conversation",
+    "ta-IN": "meenakshi_ta_narration",
+    "kn-IN": "chaitra_kn_conversation",
+    "ml-IN": "anagha_ml_companion",
+    "bn-IN": "roopa_bn_conversational"
+  },
+  "origin_replies": {
+    "Delhi": "from-delhi",
+    "Hyderabad": "intro-from-hyderabad",
+    "Chennai": "from-chennai",
+    "Bengaluru": "from-bengaluru",
+    "Kochi": "from-kochi",
+    "Kolkata": "from-kolkata"
+  },
   "turns": [
     {
       "id": "call-greeting",
@@ -11,33 +32,59 @@
     {
       "id": "call-journey",
       "line": {"concept_ids": ["intro-where-from"]},
-      "reply": {
-        "text": "నేను ఢిల్లీ నుండి వచ్చాను",
-        "romanization": "nenu dhilli nundi vachchaanu",
-        "meaning": "मैं दिल्ली से आया हूँ",
-        "hint": "नेनु ढिल्ली नुंडि वच्चानु",
-        "needs_review": true
-      }
+      "reply": {"from_origin": true}
     },
     {
       "id": "call-food",
-      "line": {
-        "text": "భోజనం ఎలా ఉంది?",
-        "romanization": "bhojanam elaa undi",
-        "meaning": "खाना कैसा है?",
-        "needs_review": true
-      },
+      "line": {"concept_ids": ["food-question"]},
       "reply": {"concept_ids": ["food-tasty"]}
     },
     {
       "id": "call-goodbye",
-      "line": {
-        "text": "జాగ్రత్తగా రండి, మళ్ళీ ఫోన్ చేయండి.",
-        "romanization": "jaagrattagaa randi, mallee phone cheyandi",
-        "meaning": "ध्यान से आइए, फिर फ़ोन कीजिए।",
-        "needs_review": true
-      },
+      "line": {"concept_ids": ["safe-journey"]},
       "reply": {"concept_ids": ["greet-thanks"]}
     }
-  ]
+  ],
+  "phrases": {
+    "food-question": {
+      "hi-IN": {"text": "खाना कैसा है?", "romanization": "khaana kaisa hai"},
+      "te-IN": {"text": "భోజనం ఎలా ఉంది?", "romanization": "bhojanam elaa undi"},
+      "ta-IN": {"text": "சாப்பாடு எப்படி இருக்கு?", "romanization": "saappaadu eppadi irukku"},
+      "kn-IN": {"text": "ಊಟ ಹೇಗಿದೆ?", "romanization": "oota hegide"},
+      "ml-IN": {"text": "ഭക്ഷണം എങ്ങനെയുണ്ട്?", "romanization": "bhakshanam enganeyundu"},
+      "bn-IN": {"text": "খাবার কেমন হয়েছে?", "romanization": "khabar kemon hoyechhe"}
+    },
+    "safe-journey": {
+      "hi-IN": {"text": "ध्यान से आइए, फिर फ़ोन कीजिए।", "romanization": "dhyaan se aaiye, phir phone kijiye"},
+      "te-IN": {"text": "జాగ్రత్తగా రండి, మళ్ళీ ఫోన్ చేయండి.", "romanization": "jaagrattagaa randi, mallee phone cheyandi"},
+      "ta-IN": {"text": "பத்திரமா வாங்க, மறுபடியும் கூப்பிடுங்க.", "romanization": "pathirama vaanga, marupadiyum koopidunga"},
+      "kn-IN": {"text": "ಹುಷಾರಾಗಿ ಬನ್ನಿ, ಮತ್ತೆ ಕರೆ ಮಾಡಿ.", "romanization": "hushaaraagi banni, matte kare maadi"},
+      "ml-IN": {"text": "സൂക്ഷിച്ചു വരണേ, വീണ്ടും വിളിക്കണേ.", "romanization": "sookshichu varane, veendum vilikkane"},
+      "bn-IN": {"text": "সাবধানে আসবেন, আবার ফোন করবেন।", "romanization": "sabdhane ashben, abar phone korben"}
+    },
+    "from-delhi": {
+      "hi-IN": {"text": "मैं दिल्ली से आया हूँ", "romanization": "main dilli se aaya hoon"},
+      "te-IN": {"text": "నేను ఢిల్లీ నుండి వచ్చాను", "romanization": "nenu dhilli nundi vachchaanu", "pronunciation_hints": {"hi-IN": "नेनु ढिल्ली नुंडि वच्चानु"}},
+      "ta-IN": {"text": "நான் டெல்லியில இருந்து வந்திருக்கேன்", "romanization": "naan Delhi-la irundhu vandhirukken", "pronunciation_hints": {"hi-IN": "नान डेल्लियिल इरुन्दु वन्दिरुक्केन"}},
+      "kn-IN": {"text": "ನಾನು ದೆಹಲಿಯಿಂದ ಬಂದಿದ್ದೀನಿ", "romanization": "naanu Dehaliyinda bandiddeeni", "pronunciation_hints": {"hi-IN": "नानु देहलियिंद बंदिद्दीनि"}},
+      "ml-IN": {"text": "ഞാൻ ഡൽഹിയിൽ നിന്നാണ് വന്നത്", "romanization": "njaan Delhiyil ninnaanu vannathu", "pronunciation_hints": {"hi-IN": "ञान डल्हियिल निन्नाणु वन्नतु"}},
+      "bn-IN": {"text": "আমি দিল্লি থেকে এসেছি", "romanization": "ami Dilli theke esechhi", "pronunciation_hints": {"hi-IN": "आमि दिल्लि थेके एशेछि"}}
+    },
+    "from-chennai": {
+      "hi-IN": {"text": "मैं चेन्नई से आया हूँ", "romanization": "main chennai se aaya hoon", "pronunciation_hints": {"ta-IN": "மைன் சென்னை ஸே ஆயா ஹூன்"}},
+      "ta-IN": {"text": "நான் சென்னையில இருந்து வந்திருக்கேன்", "romanization": "naan Chennai-la irundhu vandhirukken"}
+    },
+    "from-bengaluru": {
+      "hi-IN": {"text": "मैं बेंगलुरु से आया हूँ", "romanization": "main bengaluru se aaya hoon", "pronunciation_hints": {"kn-IN": "ಮೈಂ ಬೆಂಗಳೂರು ಸೇ ಆಯಾ ಹೂಂ"}},
+      "kn-IN": {"text": "ನಾನು ಬೆಂಗಳೂರಿನಿಂದ ಬಂದಿದ್ದೀನಿ", "romanization": "naanu Bengalurininda bandiddeeni"}
+    },
+    "from-kochi": {
+      "hi-IN": {"text": "मैं कोच्चि से आया हूँ", "romanization": "main kochi se aaya hoon", "pronunciation_hints": {"ml-IN": "മൈം കൊച്ചി സേ ആയാ ഹൂം"}},
+      "ml-IN": {"text": "ഞാൻ കൊച്ചിയിൽ നിന്നാണ് വന്നത്", "romanization": "njaan Kochiyil ninnaanu vannathu"}
+    },
+    "from-kolkata": {
+      "hi-IN": {"text": "मैं कोलकाता से आया हूँ", "romanization": "main kolkata se aaya hoon", "pronunciation_hints": {"bn-IN": "ম্যায়ঁ কলকাতা সে আয়া হুঁ"}},
+      "bn-IN": {"text": "আমি কলকাতা থেকে এসেছি", "romanization": "ami Kolkata theke esechhi"}
+    }
+  }
 }
