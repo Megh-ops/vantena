@@ -82,6 +82,25 @@ counterparts and OCR variants that differ only by a dependent vowel mark
 count as close matches and save progress; unrelated letters and different
 vowel marks still need another try.
 
+## Call Ammamma (Hindi → Telugu)
+
+The finale at Hyderabad is a four-turn phone call with a Telugu grandmother. It
+unlocks after the Nagpur lesson; the **Call Ammamma** button on the Journey
+screen opens it at any time as a demo that does not save progress.
+
+Each turn plays her line with Bulbul (Kavitha) and records the reply through the
+same Saaras check and 30% text-match threshold as the lessons. A miss makes her
+repeat slowly and shows a hint; after two misses the learner can continue. If
+speech or the microphone fails, the call can still be continued. Finishing all
+turns (spoken or continued) stamps the finale ticket and passport; ending early
+does not.
+
+Turns live in `data/call_ammamma.json`, which either references existing concept
+ids or holds new text marked `needs_review`. The new Telugu lines, and the use
+of the formal మీరు by a grandmother, still need a fluent speaker's review. The
+artwork is in `static/ammamma.svg` and can be replaced if it keeps the
+`am-eyes-open`, `am-eyes-happy`, `am-mouth-rest` and `am-mouth-talk` classes.
+
 ## Sarvam AI integration
 
 - **Bulbul v4 Flash:** target-phrase text-to-speech. Telugu uses Tarun
@@ -126,7 +145,7 @@ language identification, not pronunciation correctness.
 - Listen, speak, encouraging text feedback with optional audio playback,
   and target-script reveal after a qualifying transcript match.
 
-Additional city lessons, a final spoken roleplay, meaning checks, phrase
+Additional city lessons, a Telugu → Hindi finale, meaning checks, phrase
 building, and image-based lessons are future work. Lesson unlocks and
 device-local tickets, completion/mastery stamps, recap mistakes, and
 script-writing progress are implemented.

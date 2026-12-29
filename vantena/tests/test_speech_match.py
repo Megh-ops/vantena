@@ -412,7 +412,7 @@ class SpeechMatchScoreTests(unittest.TestCase):
         )
         self.assertEqual(
             [hub["available"] for hub in hindi_to_telugu["hubs"]],
-            [True, False, True, True, False, False],
+            [True, False, True, True, False, True],
         )
 
     def test_pair_without_a_valid_journey_is_not_offered_or_served(self):

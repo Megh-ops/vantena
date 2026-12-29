@@ -178,6 +178,44 @@ body{background:var(--paper);font-family:"Trebuchet MS","Baloo 2",system-ui,sans
 .writing-controls button{border:2px solid var(--ink)}
 .writing-controls .check-writing{background:var(--leaf);border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
 
+.call-demo-button{margin-top:14px}
+.call-card{max-width:560px;margin:22px auto 70px;padding:22px;border:3px solid var(--ink);border-radius:30px;background:var(--card);box-shadow:8px 8px 0 rgba(23,57,52,.10);text-align:center}
+.call-head{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left}
+.call-head button{white-space:nowrap}
+.call-head h1{margin:0;font-size:24px;letter-spacing:-.03em}
+.call-head p{margin:2px 0 0;color:var(--muted);font-size:12px;font-weight:800}
+.call-portrait{width:min(320px,100%);margin:16px auto 8px;border:5px solid transparent;border-radius:36px}
+.call-portrait svg{display:block;width:100%;height:auto}
+.call-state-label{min-height:20px;margin:0 0 8px;color:var(--leaf);font-size:13px;font-weight:900}
+.call-caption{padding:14px;border-radius:18px;background:#fff7dc}
+.call-caption p{margin:3px 0}
+.call-line{font-size:25px}
+.call-roman,.call-meaning{color:var(--muted)}
+.call-hint{margin-top:10px;padding:12px;border:2px dashed #2e3473;border-radius:16px;font-size:14px;line-height:1.6}
+.call-message{min-height:22px;margin:12px 0;font-size:14px;line-height:1.5}
+.call-controls{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.call-controls button{min-height:48px;padding:10px 18px;border:2px solid var(--ink);border-radius:999px;background:#fffaf1;color:var(--ink);font-weight:900}
+.call-controls .call-mic{background:var(--leaf);color:#fff}
+.call-controls .call-end{background:#b3261e;color:#fff}
+.call-controls button[hidden],.call-hint[hidden],.call-caption[hidden]{display:none}
+.call-summary{text-align:left}
+.call-summary h2{margin:18px 0 6px;font-size:19px}
+.call-summary li{margin:6px 0;line-height:1.5}
+.call-portrait .am-eyes-open{transform-box:fill-box;transform-origin:center;animation:am-blink 4.2s infinite}
+.call-portrait.is-speaking{animation:am-pulse-speak 1.3s ease-out infinite;border-color:#f6b53c}
+.call-portrait.is-speaking .am-mouth-rest{opacity:0}
+.call-portrait.is-speaking .am-mouth-talk{opacity:1;transform-box:fill-box;transform-origin:center;animation:am-talk .34s ease-in-out infinite alternate}
+.call-portrait.is-listening{animation:am-pulse-listen 1.3s ease-out infinite;border-color:#1f8a86}
+.call-portrait.is-happy{border-color:#d93a76;animation:am-bounce .5s ease-in-out 2}
+.call-portrait.is-happy .am-eyes-open{opacity:0;animation:none}
+.call-portrait.is-happy .am-eyes-happy{opacity:1}
+@keyframes am-blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
+@keyframes am-talk{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+@keyframes am-pulse-speak{0%{box-shadow:0 0 0 0 rgba(246,181,60,.7)}100%{box-shadow:0 0 0 16px rgba(246,181,60,0)}}
+@keyframes am-pulse-listen{0%{box-shadow:0 0 0 0 rgba(31,138,134,.7)}100%{box-shadow:0 0 0 16px rgba(31,138,134,0)}}
+@keyframes am-bounce{50%{transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){.call-portrait,.call-portrait *{animation:none!important}.call-portrait.is-speaking .am-mouth-talk{transform:none}}
+
 .welcome{position:fixed;z-index:100;inset:0;display:grid;place-items:center;padding:24px;background:rgba(251,250,244,.96)}
 .welcome[hidden]{display:none}
 .welcome-card{width:min(760px,100%);max-height:calc(100vh - 48px);overflow:auto;text-align:center;border:3px solid var(--ink);border-radius:32px;background:#fff;padding:34px 42px 38px;box-shadow:12px 12px 0 rgba(23,57,52,.12)}
@@ -504,6 +542,7 @@ body{background:var(--paper);font-family:"Trebuchet MS","Baloo 2",system-ui,sans
       <div class="map-kicker"><span aria-hidden="true">✈</span> Your language journey</div>
       <h1 id="journey-heading">Your next destination</h1>
       <p id="journey-subtitle">A route shaped around the language you’re learning.</p>
+      <button id="call-demo-button" class="quiet-button call-demo-button" type="button" onclick="openCall('demo')" hidden>📞 Call Ammamma</button>
     </div>
     <div class="journey-summary" aria-label="Journey rewards">
       <div class="summary-pill"><strong id="ticket-total">0</strong><span>Flight tickets</span></div>
@@ -620,6 +659,33 @@ body{background:var(--paper);font-family:"Trebuchet MS","Baloo 2",system-ui,sans
       <p id="boarding-message"></p>
       <button id="board-lesson" class="primary-button" type="button" onclick="beginJourneyLesson()">Start lesson →</button>
     </aside>
+  </div>
+</section>
+<section id="call-view" class="view" aria-labelledby="call-heading" hidden>
+  <div class="call-card">
+    <header class="call-head">
+      <div>
+        <h1 id="call-heading">Call Ammamma</h1>
+        <p id="call-progress" aria-live="polite"></p>
+      </div>
+      <button class="quiet-button" type="button" onclick="leaveCall()">← Journey</button>
+    </header>
+    <div id="call-portrait" class="call-portrait"></div>
+    <p id="call-state-label" class="call-state-label" aria-live="polite"></p>
+    <div id="call-caption" class="call-caption" aria-live="polite" hidden>
+      <p id="call-line" class="call-line" lang="te"></p>
+      <p id="call-roman" class="call-roman"></p>
+      <p id="call-meaning" class="call-meaning" lang="hi"></p>
+    </div>
+    <div id="call-hint" class="call-hint" aria-live="polite" hidden></div>
+    <p id="call-message" class="call-message" role="status" aria-live="polite"></p>
+    <div id="call-controls" class="call-controls">
+      <button id="call-replay" type="button" onclick="replayCallLine()">🔊 Replay</button>
+      <button id="call-mic" class="call-mic" type="button" onclick="toggleCallMic()">🎤 Reply</button>
+      <button id="call-continue" type="button" onclick="skipCallTurn()" hidden>Continue →</button>
+      <button id="call-end" class="call-end" type="button" onclick="showCallSummary()">End call</button>
+    </div>
+    <div id="call-summary" class="call-summary" hidden></div>
   </div>
 </section>
 <section id="lesson-view" class="view" role="tabpanel" aria-labelledby="path-tab" hidden>
@@ -746,6 +812,7 @@ const SPEAKERS_BY_TARGET = {
 function setMainTab(tab){
   const showPathTab = tab === 'path';
   const showMapTab = tab === 'map';
+  closeCall();
   document.getElementById('path-view').hidden = !showPathTab;
   document.getElementById('lesson-view').hidden = true;
   document.getElementById('boarding-view').hidden = true;
@@ -1147,14 +1214,15 @@ function savePairProgress(nextProgress){
 function makeTicketForHub(hub){
   const routePosition = LESSONS.journey.hubs.indexOf(hub);
   const nextHub = LESSONS.journey.hubs[routePosition + 1];
+  const isArrival = hub.activity === 'call';
   return {
     lessonId: hub.lesson_id,
     city: hub.city,
     title: hub.title,
-    origin: hub.city,
-    destination: nextHub?.city || LESSONS.journey.destination,
+    origin: isArrival ? LESSONS.journey.hubs[routePosition - 1].city : hub.city,
+    destination: isArrival ? hub.city : nextHub?.city || LESSONS.journey.destination,
     ticketCode: `VNT-${String(routePosition + 1).padStart(3, '0')}`,
-    phraseCount: hub.concept_ids.length,
+    phraseCount: hub.phrase_count || hub.concept_ids.length,
     status: 'ready',
     issuedAt: new Date().toISOString(),
     completedAt: null
@@ -1304,6 +1372,7 @@ function renderRewards(){
     label.textContent = hub.city;
     stamp.append(mark, label);
     stamps.appendChild(stamp);
+    if(hub.activity === 'call') continue;
 
     const masteryStamp = document.createElement('div');
     masteryStamp.className = `passport-stamp${masteryEarned ? ' earned mastery-stamp' : ' mastery-stamp'}`;
@@ -1454,6 +1523,8 @@ function renderJourney(){
     if(!button.disabled) button.addEventListener('click', () => startJourneyStop(hub));
     mobileRoute.appendChild(button);
   }
+  document.getElementById('call-demo-button').hidden =
+    !(LESSONS.mother_tongue === 'hi-IN' && LESSONS.target === 'te-IN');
   renderRewards();
 }
 
@@ -1582,7 +1653,8 @@ function startJourneyStop(stop){
   activeLessonNodes = LESSONS.units
     .flatMap(unit => unit.nodes)
     .filter(node => conceptIds.has(node.id));
-  if(!activeLessonNodes.length) return;
+  const isCall = stop.activity === 'call';
+  if(!isCall && !activeLessonNodes.length) return;
 
   let ticket = pairProgress.flightTickets.find(item =>
     item.lessonId === stop.lesson_id
@@ -1622,6 +1694,17 @@ function startJourneyStop(stop){
     isComplete
       ? 'Review lesson →'
       : 'Start lesson →';
+  if(isCall){
+    document.getElementById('boarding-subtitle').textContent =
+      `${LESSONS.mother_tongue_name} → ${LESSONS.target_name} · ${stop.phrase_count}-turn phone call`;
+    document.getElementById('boarding-note-heading').textContent =
+      isComplete ? 'Call again?' : 'Ammamma is waiting';
+    document.getElementById('boarding-message').textContent =
+      isComplete
+        ? 'Your finale pass is stamped. Call Ammamma again whenever you like.'
+        : 'Finish all the turns of the call to stamp your pass.';
+    document.getElementById('board-lesson').textContent = 'Start call →';
+  }
   document.getElementById('path-view').hidden = true;
   document.getElementById('map-view').hidden = true;
   document.getElementById('script-view').hidden = true;
@@ -1642,6 +1725,10 @@ function beginJourneyLesson(){
   if(!stop) {
     document.getElementById('boarding-message').textContent =
       'Choose a destination from your journey map first.';
+    return;
+  }
+  if(stop.activity === 'call'){
+    openCall('journey');
     return;
   }
   const conceptIds = new Set(stop.concept_ids);
@@ -1779,10 +1866,12 @@ function renderRecap(){
     const heading = document.createElement('h4');
     heading.textContent = `${hub.city} · ${hub.title}`;
     const detail = document.createElement('p');
-    detail.textContent = `${hub.concept_ids.length} phrases completed.`;
+    detail.textContent = hub.activity === 'call'
+      ? 'Phone call with Ammamma completed.'
+      : `${hub.concept_ids.length} phrases completed.`;
     const action = document.createElement('button');
     action.type = 'button';
-    action.textContent = 'Review lesson →';
+    action.textContent = hub.activity === 'call' ? 'Call again →' : 'Review lesson →';
     action.addEventListener('click', () => startJourneyStop(hub));
     card.append(heading, detail, action);
     completedList.appendChild(card);
@@ -2240,6 +2329,365 @@ async function record(id){
     }
   };
   rec.start(); setTimeout(()=>rec.stop(),3000); // TODO: tap-to-stop
+}
+const CALL_SLOW_PACE = 0.7;
+const CALL_RECORD_MS = 4000;
+let callSession = null;
+
+function setCallState(state, label=''){
+  const portrait = document.getElementById('call-portrait');
+  portrait.classList.remove('is-speaking', 'is-listening', 'is-happy');
+  if(state) portrait.classList.add(`is-${state}`);
+  document.getElementById('call-state-label').textContent = label;
+}
+function setCallMessage(text){
+  document.getElementById('call-message').textContent = text;
+}
+function stopCallAudio(session){
+  session.playToken += 1;
+  if(session.audio) session.audio.pause();
+  session.audio = null;
+}
+function stopCallMedia(session){
+  stopCallAudio(session);
+  clearTimeout(session.advanceTimer);
+  clearTimeout(session.recordTimer);
+  if(session.recorder){
+    session.recorder.onstop = null;
+    if(session.recorder.state !== 'inactive') session.recorder.stop();
+  }
+  if(session.stream) session.stream.getTracks().forEach(track => track.stop());
+  session.recorder = null;
+  session.stream = null;
+}
+function closeCall(){
+  if(callSession) stopCallMedia(callSession);
+  callSession = null;
+  document.getElementById('call-view').hidden = true;
+}
+function leaveCall(){
+  renderJourney();
+  showJourney();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+async function loadCallArt(){
+  const portrait = document.getElementById('call-portrait');
+  if(portrait.querySelector('svg')) return;
+  try {
+    const response = await fetch('ammamma.svg');
+    if(!response.ok) throw new Error(`Artwork request failed (${response.status})`);
+    const art = new DOMParser().parseFromString(await response.text(), 'image/svg+xml').documentElement;
+    if(art.nodeName !== 'svg') throw new Error('Artwork is not a valid SVG');
+    portrait.replaceChildren(document.importNode(art, true));
+  } catch(error) {
+    console.error('Could not load Ammamma artwork', error);
+    portrait.textContent = '👵 Ammamma';
+  }
+}
+async function openCall(mode){
+  closeCall();
+  const session = {
+    mode, turns: [], index: 0, attempts: 0, managed: [], practise: [],
+    playToken: 0, audio: null, audioCache: new Map(), busy: false, resolved: false,
+    recorder: null, stream: null, advanceTimer: null, recordTimer: null
+  };
+  callSession = session;
+  for(const id of ['path-view', 'map-view', 'script-view', 'boarding-view', 'lesson-view']){
+    document.getElementById(id).hidden = true;
+  }
+  document.getElementById('call-view').hidden = false;
+  document.getElementById('call-summary').hidden = true;
+  document.getElementById('call-caption').hidden = true;
+  document.getElementById('call-hint').hidden = true;
+  document.getElementById('call-continue').hidden = true;
+  document.getElementById('call-controls').hidden = true;
+  document.getElementById('call-progress').textContent = '';
+  setCallState('', 'Calling…');
+  setCallMessage('');
+  window.scrollTo({top:0, behavior:'smooth'});
+  loadCallArt();
+  try {
+    const response = await fetch('/api/call?mother_tongue=hi-IN&target=te-IN');
+    if(!response.ok) throw await responseError(response, 'Could not load the call');
+    const data = await response.json();
+    if(session !== callSession) return;
+    session.turns = data.turns;
+    session.speaker = data.speaker;
+    document.getElementById('call-controls').hidden = false;
+    showCallTurn(session);
+  } catch(error) {
+    if(session !== callSession) return;
+    setCallState('');
+    setCallMessage(`${error.message}. Go back to the journey and try again.`);
+  }
+}
+function setCallControlsDisabled(disabled){
+  document.getElementById('call-mic').disabled = disabled;
+  document.getElementById('call-replay').disabled = disabled;
+}
+function showCallTurn(session){
+  const turn = session.turns[session.index];
+  session.attempts = 0;
+  session.busy = false;
+  session.resolved = false;
+  document.getElementById('call-progress').textContent =
+    `Turn ${session.index + 1} of ${session.turns.length}`;
+  document.getElementById('call-caption').hidden = false;
+  document.getElementById('call-line').textContent = turn.line.text;
+  document.getElementById('call-roman').textContent = turn.line.romanization;
+  document.getElementById('call-meaning').textContent = turn.line.meaning;
+  document.getElementById('call-hint').hidden = true;
+  document.getElementById('call-continue').hidden = true;
+  setCallControlsDisabled(false);
+  setCallMessage(`Your reply, in Telugu: “${turn.reply.meaning}”`);
+  sayCallLine(session, false);
+}
+async function sayCallLine(session, slow){
+  stopCallAudio(session);
+  const token = session.playToken;
+  const isStale = () => session !== callSession || token !== session.playToken;
+  const audioFailed = error => {
+    if(isStale()) return;
+    console.error('Could not play Ammamma', error);
+    setCallState('', 'Your turn');
+    setCallMessage(
+      `Ammamma’s voice is unavailable (${error.message}). Read her line, then reply or continue.`
+    );
+    document.getElementById('call-continue').hidden = false;
+  };
+  setCallState('speaking', slow ? 'Ammamma is repeating slowly…' : 'Ammamma is speaking…');
+  try {
+    const key = `${session.index}:${slow}`;
+    let audio = session.audioCache.get(key);
+    if(!audio){
+      const response = await fetch('/api/speak', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          text: session.turns[session.index].line.text,
+          language_code: 'te-IN',
+          speaker: session.speaker,
+          ...(slow ? {pace: CALL_SLOW_PACE} : {})
+        })
+      });
+      if(!response.ok) throw await responseError(response, 'Speech generation failed');
+      audio = (await response.json()).audio_b64;
+      session.audioCache.set(key, audio);
+    }
+    if(isStale()) return;
+    session.audio = new Audio(`data:audio/wav;base64,${audio}`);
+    session.audio.onended = () => {
+      if(!isStale()) setCallState('', 'Your turn');
+    };
+    await session.audio.play();
+  } catch(error) {
+    audioFailed(error);
+  }
+}
+function replayCallLine(){
+  if(callSession && !callSession.busy) sayCallLine(callSession, callSession.attempts > 0);
+}
+function callSpeechFailed(session, message){
+  session.busy = false;
+  setCallControlsDisabled(false);
+  document.getElementById('call-mic').textContent = '🎤 Reply';
+  document.getElementById('call-continue').hidden = false;
+  setCallState('', 'Your turn');
+  setCallMessage(`${message}. Try again, or continue without speaking.`);
+}
+async function toggleCallMic(){
+  const session = callSession;
+  if(!session) return;
+  if(session.recorder?.state === 'recording'){
+    clearTimeout(session.recordTimer);
+    session.recorder.stop();
+    return;
+  }
+  if(session.busy) return;
+  session.busy = true;
+  stopCallAudio(session);
+  setCallControlsDisabled(true);
+  document.getElementById('call-continue').hidden = true;
+  const turnIndex = session.index;
+  const turn = session.turns[turnIndex];
+  const isStale = () => session !== callSession || session.ended || turnIndex !== session.index;
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({audio: true});
+    if(isStale()){
+      stream.getTracks().forEach(track => track.stop());
+      return;
+    }
+    session.stream = stream;
+    const recorder = new MediaRecorder(stream);
+    const chunks = [];
+    session.recorder = recorder;
+    recorder.ondataavailable = event => chunks.push(event.data);
+    recorder.onstop = async () => {
+      stream.getTracks().forEach(track => track.stop());
+      session.recorder = null;
+      session.stream = null;
+      document.getElementById('call-mic').textContent = '🎤 Reply';
+      document.getElementById('call-mic').disabled = true;
+      setCallState('', 'Ammamma is listening closely…');
+      try {
+        const form = new FormData();
+        form.append('file', new Blob(chunks, {type: 'audio/webm'}), 'clip.webm');
+        const response = await fetch(
+          `/api/listen?target=${encodeURIComponent(turn.reply.romanization)}`+
+          '&target_language=te-IN&mother_tongue=hi-IN',
+          {method: 'POST', body: form});
+        if(!response.ok) throw await responseError(response, 'Speech check failed');
+        const result = await response.json();
+        if(typeof result.passed !== 'boolean' || typeof result.score !== 'number'){
+          throw new Error('Speech check returned an invalid result');
+        }
+        if(!isStale()) handleCallResult(session, result);
+      } catch(error) {
+        console.error('Could not check the call reply', error);
+        if(!isStale()) callSpeechFailed(session, error.message);
+      }
+    };
+    recorder.start();
+    document.getElementById('call-mic').disabled = false;
+    document.getElementById('call-mic').textContent = '⏹ Done speaking';
+    setCallState('listening', 'Listening…');
+    session.recordTimer = setTimeout(() => {
+      if(recorder.state === 'recording') recorder.stop();
+    }, CALL_RECORD_MS);
+  } catch(error) {
+    console.error('Microphone unavailable for the call', error);
+    if(session.stream) session.stream.getTracks().forEach(track => track.stop());
+    if(!isStale()) callSpeechFailed(session, `Microphone unavailable: ${error.message}`);
+  }
+}
+function handleCallResult(session, result){
+  const turn = session.turns[session.index];
+  const match = `Text match: ${formatMatchPercentage(result.score)}`;
+  if(result.passed){
+    session.managed.push(turn.reply);
+    session.resolved = true;
+    document.getElementById('call-hint').hidden = true;
+    setCallState('happy', 'Ammamma is happy!');
+    setCallMessage(`✓ ${match}`);
+    session.advanceTimer = setTimeout(() => advanceCallTurn(session), 1800);
+    return;
+  }
+  session.busy = false;
+  session.attempts += 1;
+  setCallControlsDisabled(false);
+  const hint = document.getElementById('call-hint');
+  const say = document.createElement('strong');
+  say.textContent = `Hint — say: ${turn.reply.hint}`;
+  const detail = document.createElement('div');
+  detail.textContent = `${turn.reply.romanization} · ${turn.reply.text}`;
+  hint.replaceChildren(say, detail);
+  hint.hidden = false;
+  document.getElementById('call-continue').hidden = session.attempts < 2;
+  setCallMessage(
+    `She didn’t catch that (heard: ${result.heard || 'nothing'}). ${match}.`+
+    (session.attempts < 2 ? ' Try once more.' : ' Try again, or continue the call.')
+  );
+  sayCallLine(session, true);
+}
+function advanceCallTurn(session){
+  if(session !== callSession) return;
+  stopCallMedia(session);
+  session.index += 1;
+  if(session.index < session.turns.length) showCallTurn(session);
+  else showCallSummary();
+}
+function skipCallTurn(){
+  const session = callSession;
+  if(!session || session.resolved) return;
+  session.practise.push(session.turns[session.index].reply);
+  advanceCallTurn(session);
+}
+function completeCallJourney(){
+  const hub = LESSONS.journey.hubs.find(item => item.activity === 'call');
+  const ticket = pairProgress.flightTickets.find(item => item.lessonId === hub.lesson_id);
+  if(!ticket) throw new Error('Your finale ticket is missing. Open Hyderabad from the journey again.');
+  if(pairProgress.completedLessonIds.includes(hub.lesson_id)) return ticket;
+  const completedAt = new Date().toISOString();
+  const completedTicket = {...ticket, status: 'complete', completedAt};
+  savePairProgress({
+    ...pairProgress,
+    completedLessonIds: [...pairProgress.completedLessonIds, hub.lesson_id],
+    flightTickets: pairProgress.flightTickets.map(item =>
+      item.lessonId === hub.lesson_id ? completedTicket : item
+    ),
+    passportStamps: [...pairProgress.passportStamps, {
+      lessonId: hub.lesson_id,
+      city: hub.city,
+      title: hub.title,
+      kind: 'completion',
+      earnedAt: completedAt
+    }],
+    lastPracticeDate: completedAt
+  });
+  renderJourney();
+  renderRecap();
+  return completedTicket;
+}
+function showCallSummary(){
+  const session = callSession;
+  if(!session) return;
+  session.ended = true;
+  stopCallMedia(session);
+  const turn = session.turns[session.index];
+  if(turn && !session.resolved && session.attempts > 0){
+    session.practise.push(turn.reply);
+    session.resolved = true;
+  }
+  const finished = session.turns.length > 0 &&
+    session.managed.length + session.practise.length === session.turns.length;
+  document.getElementById('call-controls').hidden = true;
+  document.getElementById('call-caption').hidden = true;
+  document.getElementById('call-hint').hidden = true;
+  document.getElementById('call-progress').textContent = 'Call ended';
+  setCallState(finished && session.managed.length ? 'happy' : '');
+  setCallMessage(
+    session.mode === 'demo'
+      ? 'Demo call: journey progress is not saved.'
+      : finished ? '' : 'You ended the call early. Finish every turn to stamp your pass.'
+  );
+
+  const summary = document.getElementById('call-summary');
+  summary.replaceChildren();
+  for(const [title, phrases, emptyText] of [
+    ['Phrases you managed', session.managed, 'None yet.'],
+    ['Phrases to practise', session.practise, 'Nothing from this call.']
+  ]){
+    const heading = document.createElement('h2');
+    heading.textContent = title;
+    summary.appendChild(heading);
+    if(!phrases.length){
+      const empty = document.createElement('p');
+      empty.textContent = emptyText;
+      summary.appendChild(empty);
+      continue;
+    }
+    const list = document.createElement('ul');
+    for(const phrase of phrases){
+      const item = document.createElement('li');
+      item.textContent = `${phrase.text} · ${phrase.hint} — ${phrase.meaning}`;
+      list.appendChild(item);
+    }
+    summary.appendChild(list);
+  }
+  if(finished && session.mode === 'journey'){
+    try {
+      summary.appendChild(createTicketElement(completeCallJourney()));
+    } catch(error) {
+      setCallMessage(`Could not save your finale reward: ${error.message}`);
+    }
+  }
+  const again = document.createElement('button');
+  again.type = 'button';
+  again.className = 'primary-button';
+  again.textContent = 'Call again';
+  again.addEventListener('click', () => openCall(session.mode));
+  summary.appendChild(again);
+  summary.hidden = false;
 }
 fetch('/api/health').then(response => response.json()).then(health => {
   if(!health.sarvam_configured) {

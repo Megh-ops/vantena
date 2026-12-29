@@ -15,6 +15,8 @@ app = FastAPI()
 DATA_DIR = Path(__file__).parent / "data"
 with (DATA_DIR / "lessons.json").open(encoding="utf-8") as source:
     LESSON_DATA = json.load(source)
+with (DATA_DIR / "call_ammamma.json").open(encoding="utf-8") as source:
+    CALL_DATA = json.load(source)
 PASS_THRESHOLD = 0.30
 LANGUAGE_NAMES = {
     "hi-IN": "Hindi",
@@ -96,6 +98,7 @@ class SpeakReq(BaseModel):
     text: str
     language_code: str
     speaker: str
+    pace: float | None = Field(default=None, ge=0.5, le=1.5)
 
 class TranslitReq(BaseModel):
     text: str
@@ -191,7 +194,11 @@ def lessons(mother_tongue: str = "hi-IN", target: str = "te-IN"):
             "hubs": [
                 {
                     **hub,
-                    "available": bool(hub["concept_ids"]),
+                    "available": bool(hub["concept_ids"]) or hub.get("activity") == "call",
+                    **(
+                        {"phrase_count": len(CALL_DATA["turns"])}
+                        if hub.get("activity") == "call" else {}
+                    ),
                 }
                 for hub in LESSON_DATA["journeys"][f"{mother_tongue}:{target}"]["hubs"]
             ],
@@ -283,6 +290,48 @@ def lesson_pair_is_complete(mother_tongue: str, target: str) -> bool:
 
     return has_playable_hub
 
+def build_call_phrase(entry, mother_tongue, target):
+    if "concept_ids" not in entry:
+        return {**entry, "needs_review": entry.get("needs_review", False)}
+
+    concepts = {
+        concept["id"]: concept
+        for unit in LESSON_DATA["units"]
+        for concept in unit["concepts"]
+    }
+    selected = [concepts[concept_id]["languages"] for concept_id in entry["concept_ids"]]
+    joiner = entry.get("joiner", " ")
+    return {
+        "text": joiner.join(item[target]["text"] for item in selected),
+        "romanization": " ".join(item[target]["romanization"] for item in selected),
+        "meaning": joiner.join(item[mother_tongue]["text"] for item in selected),
+        "hint": joiner.join(
+            item[target]["pronunciation_hints"][mother_tongue] for item in selected
+        ),
+        "needs_review": False,
+    }
+
+@app.get("/api/call")
+def call(mother_tongue: str = "hi-IN", target: str = "te-IN"):
+    if (mother_tongue, target) != (CALL_DATA["mother_tongue"], CALL_DATA["target"]):
+        raise HTTPException(
+            status_code=404,
+            detail="Call Ammamma is available for Hindi → Telugu only",
+        )
+    return {
+        "mother_tongue": mother_tongue,
+        "target": target,
+        "speaker": CALL_DATA["speaker"],
+        "turns": [
+            {
+                "id": turn["id"],
+                "line": build_call_phrase(turn["line"], mother_tongue, target),
+                "reply": build_call_phrase(turn["reply"], mother_tongue, target),
+            }
+            for turn in CALL_DATA["turns"]
+        ],
+    }
+
 @app.get("/api/lesson-pairs")
 def lesson_pairs():
     return [
@@ -373,7 +422,12 @@ def scenario(
 
 @app.post("/api/speak")
 def speak(req: SpeakReq):
-    return {"audio_b64": sarvam_call(sarvam.speak, req.text, req.language_code, req.speaker)}
+    pace = [] if req.pace is None else [req.pace]
+    return {
+        "audio_b64": sarvam_call(
+            sarvam.speak, req.text, req.language_code, req.speaker, *pace
+        )
+    }
 
 @app.post("/api/transliterate")
 def transliterate(req: TranslitReq):

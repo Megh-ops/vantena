@@ -1,0 +1,43 @@
+{
+  "mother_tongue": "hi-IN",
+  "target": "te-IN",
+  "speaker": "kavitha_te_conversation",
+  "turns": [
+    {
+      "id": "call-greeting",
+      "line": {"concept_ids": ["greet-hello", "greet-how-are-you"], "joiner": "! "},
+      "reply": {"concept_ids": ["greet-i-am-well"]}
+    },
+    {
+      "id": "call-journey",
+      "line": {"concept_ids": ["intro-where-from"]},
+      "reply": {
+        "text": "నేను ఢిల్లీ నుండి వచ్చాను",
+        "romanization": "nenu dhilli nundi vachchaanu",
+        "meaning": "मैं दिल्ली से आया हूँ",
+        "hint": "नेनु ढिल्ली नुंडि वच्चानु",
+        "needs_review": true
+      }
+    },
+    {
+      "id": "call-food",
+      "line": {
+        "text": "భోజనం ఎలా ఉంది?",
+        "romanization": "bhojanam elaa undi",
+        "meaning": "खाना कैसा है?",
+        "needs_review": true
+      },
+      "reply": {"concept_ids": ["food-tasty"]}
+    },
+    {
+      "id": "call-goodbye",
+      "line": {
+        "text": "జాగ్రత్తగా రండి, మళ్ళీ ఫోన్ చేయండి.",
+        "romanization": "jaagrattagaa randi, mallee phone cheyandi",
+        "meaning": "ध्यान से आइए, फिर फ़ोन कीजिए।",
+        "needs_review": true
+      },
+      "reply": {"concept_ids": ["greet-thanks"]}
+    }
+  ]
+}

@@ -32,7 +32,7 @@ def _client():
         )
     return client
 
-def speak(text, language_code, speaker):
+def speak(text, language_code, speaker, pace=0.95):
     """Bulbul v4 Flash TTS -> base64 audio string."""
     resp = _client().text_to_speech.convert(
         text=text,
@@ -40,7 +40,7 @@ def speak(text, language_code, speaker):
         model="bulbul:v4-flash",
         speaker=speaker,
         temperature=0.8,
-        pace=0.95,
+        pace=pace,
     )
     return resp.audios[0]
 

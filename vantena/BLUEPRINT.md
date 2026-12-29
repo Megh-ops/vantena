@@ -43,8 +43,10 @@ implemented behavior.
   for each direction and is not synced between devices.
 - **Mascots:** Vee, an original travel-bird guide, introduces the next
   destination; Ollie the ostrich accompanies learners in lessons.
-- **Not implemented yet:** meaning checks, phrase construction, a final
-  spoken roleplay, account sync, and additional reviewed lesson content.
+- **Call finale:** Hindi → Telugu ends at Hyderabad with a fixed four-turn
+  "Call Ammamma" spoken roleplay, also openable from Journey as a demo.
+- **Not implemented yet:** meaning checks, phrase construction, a Telugu →
+  Hindi finale, account sync, and additional reviewed lesson content.
 
 The interface has Journey, Recap & mistakes, and Learn the scripts tabs.
 The journey is the default home and progression experience; the recap keeps
@@ -359,6 +361,6 @@ script tiles with selection/press audio, device-local writing progress and
 handwriting recognition, and 105B pronunciation cues with optional Bulbul
 audio playback.
 
-Still planned: reviewed phrases for unavailable hubs, a final spoken
-roleplay, additional lesson language pairs, meaning checks, phrase building,
-and optional account-backed progress sync.
+Still planned: reviewed phrases for unavailable hubs, fluent-speaker review of
+the new call lines, a Telugu → Hindi finale, additional lesson language pairs,
+meaning checks, phrase building, and optional account-backed progress sync.

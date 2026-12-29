@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 340" role="img" aria-label="Ammamma, a smiling Telugu grandmother with a grey bun, bindi, glasses and a cotton saree">
+  <!-- Original Vantena artwork. A replacement should keep the classes am-eyes-open,
+       am-eyes-happy, am-mouth-rest and am-mouth-talk so the call screen can animate it. -->
+  <rect width="320" height="340" rx="28" fill="#fff4da"/>
+  <path d="M30 340V150a130 130 0 0 1 260 0v190Z" fill="#f6b53c" opacity=".32"/>
+
+  <!-- bun and hair behind the face -->
+  <circle cx="226" cy="87" r="37" fill="#b9b5b3"/>
+  <path d="M203 78c14-10 34-10 46 5M205 97c13 10 30 10 43-2" fill="none" stroke="#8f8a89" stroke-width="3" stroke-linecap="round"/>
+  <path d="M82 168c-12-78 24-119 79-119s91 43 77 121c-5 31-20 45-20 45H102s-16-16-20-47Z" fill="#aaa6a5"/>
+
+  <!-- blouse and saree -->
+  <path d="M55 340c4-62 33-91 78-98h54c46 7 76 38 80 98Z" fill="#1f8a86"/>
+  <path d="M63 340c12-58 49-89 88-96l116 82v14Z" fill="#d93a76"/>
+  <path d="M151 244c33 15 80 48 116 82" fill="none" stroke="#f6b53c" stroke-width="15" stroke-linecap="round"/>
+  <path d="M151 244c33 15 80 48 116 82" fill="none" stroke="#2e3473" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+
+  <!-- block-print motifs: four-petal stamps -->
+  <defs>
+    <g id="am-motif">
+      <g fill="#fff4da">
+        <ellipse cy="-6" rx="3.2" ry="5"/><ellipse cy="6" rx="3.2" ry="5"/>
+        <ellipse cx="-6" rx="5" ry="3.2"/><ellipse cx="6" rx="5" ry="3.2"/>
+      </g>
+      <circle r="2.4" fill="#2e3473"/>
+    </g>
+  </defs>
+  <use href="#am-motif" x="116" y="296"/>
+  <use href="#am-motif" x="160" y="316"/>
+  <use href="#am-motif" x="150" y="276"/>
+  <use href="#am-motif" x="196" y="313"/>
+  <use href="#am-motif" x="92" y="326"/>
+
+  <!-- neck and necklace -->
+  <path d="M138 214h44v34q-22 20-44 0Z" fill="#b97350"/>
+  <path d="M137 242q23 33 46 0" fill="none" stroke="#f6b53c" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="160" cy="261" r="6" fill="#f6b53c"/>
+
+  <!-- ears, face, earrings -->
+  <circle cx="94" cy="155" r="14" fill="#c9825b"/>
+  <circle cx="226" cy="155" r="14" fill="#c9825b"/>
+  <path d="M97 142c0-43 27-68 63-68s63 25 63 68c0 50-30 86-63 86s-63-36-63-86Z" fill="#cf8b63"/>
+  <path d="M95 147c-1-52 25-82 65-82s68 30 66 82c-12-35-39-39-66-63-25 26-52 30-65 63Z" fill="#bfbcbb"/>
+  <path d="M160 67v17M135 76c-13 10-24 22-30 37M185 76c13 10 24 22 30 37" fill="none" stroke="#8f8a89" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M160 68v17" stroke="#d93a76" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="93" cy="172" r="6" fill="#f6b53c"/>
+  <circle cx="227" cy="172" r="6" fill="#f6b53c"/>
+
+  <!-- bindi, brows -->
+  <circle cx="160" cy="118" r="5.5" fill="#b01e50"/>
+  <path d="M119 126q13-9 27-2M174 124q14-7 27 2" fill="none" stroke="#77706e" stroke-width="3.5" stroke-linecap="round"/>
+
+  <g class="am-eyes-open">
+    <ellipse cx="133" cy="146" rx="5" ry="6" fill="#2b1d1a"/>
+    <ellipse cx="187" cy="146" rx="5" ry="6" fill="#2b1d1a"/>
+    <circle cx="135" cy="144" r="1.6" fill="#fff"/>
+    <circle cx="189" cy="144" r="1.6" fill="#fff"/>
+  </g>
+  <g class="am-eyes-happy" opacity="0" fill="none" stroke="#2b1d1a" stroke-width="4" stroke-linecap="round">
+    <path d="M124 148q9-10 18 0M178 148q9-10 18 0"/>
+  </g>
+
+  <!-- glasses -->
+  <g fill="none" stroke="#2e3473" stroke-width="3.5">
+    <circle cx="133" cy="147" r="20"/>
+    <circle cx="187" cy="147" r="20"/>
+    <path d="M153 144q7-6 14 0M113 145l-17 5M207 145l17 5"/>
+  </g>
+
+  <path d="M160 152q-4 17-8 22 8 6 16 0" fill="none" stroke="#9d5b40" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="151" cy="174" r="2.6" fill="#f6b53c"/>
+  <circle cx="119" cy="180" r="11" fill="#d93a76" opacity=".2"/>
+  <circle cx="201" cy="180" r="11" fill="#d93a76" opacity=".2"/>
+  <path d="M121 195q7 6 8 13M199 195q-7 6-8 13" fill="none" stroke="#a86446" stroke-width="2" stroke-linecap="round"/>
+
+  <g class="am-mouth-rest">
+    <path d="M140 195q20 17 40 0" fill="none" stroke="#7c2e32" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g class="am-mouth-talk" opacity="0">
+    <ellipse cx="160" cy="200" rx="15" ry="11" fill="#7c2e32"/>
+    <path d="M150 207q10-7 20 0-10 6-20 0Z" fill="#e8798a"/>
+  </g>
+</svg>
